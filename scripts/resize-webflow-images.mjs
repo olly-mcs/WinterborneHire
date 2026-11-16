@@ -1,5 +1,5 @@
 // Makes web-sized WebP copies of the saved Webflow images (images/webflow/) in images/webflow-sized/:
-// <name>-600.webp for grids and cards, <name>-1200.webp for product pages. Originals are left untouched.
+// <name>-600.webp for grids and cards, <name>-800.webp for phones, <name>-1200.webp for product pages. Originals are left untouched.
 // Never enlarges an image; skips copies that already exist.
 // Needs sharp:  npm install --no-save sharp  then  node scripts/resize-webflow-images.mjs
 import fs from "node:fs";
@@ -10,7 +10,7 @@ import sharp from "sharp";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const src = path.join(root, "images/webflow");
 const out = path.join(root, "images/webflow-sized");
-const WIDTHS = [600, 1200];
+const WIDTHS = [600, 800, 1200];
 
 let made = 0, before = 0, after = 0;
 for (const dir of fs.readdirSync(src)) {

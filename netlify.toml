@@ -158,6 +158,23 @@
   to = "/bespoke-florals/installations"
   status = 301
 
+# Browser caching (2026-11-16): photos for a week, styles and scripts for an hour, each refreshed in the background
+# once stale. File names aren't versioned, so changed CSS or JS reaches returning visitors within the hour.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
 [[headers]]
   for = "/fonts/*"
   [headers.values]

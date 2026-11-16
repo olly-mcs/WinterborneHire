@@ -115,3 +115,22 @@ if __name__ == "__main__":
             open(path, "w", encoding="utf-8").write(new)
             changed += 1
     print(f"page titles and descriptions: updated {changed} pages" + (f"; not found: {', '.join(missing)}" if missing else ""))
+
+    # last of all, the technical SEO pass (scripts/seo_tech.py): structured data, alt text, images, loading
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seo_tech
+    seo = 0
+    for path in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
+        if os.sep + "node_modules" + os.sep in path or os.sep + "netlify" + os.sep in path:
+            continue
+        rel = os.path.relpath(path, ROOT)[:-5].replace(os.sep, "/")
+        old = open(path, encoding="utf-8").read()
+        new = seo_tech.process(old, rel)
+        if new != old:
+            open(path, "w", encoding="utf-8").write(new)
+            seo += 1
+    print(f"technical SEO pass: updated {seo} pages")
+    # and the sitemap, whose dates follow each page's own content (data/page-dates.json)
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-sitemap.py")], check=True)

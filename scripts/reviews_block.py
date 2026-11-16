@@ -52,6 +52,6 @@ def update(text, key):
     if not BLOCK_RE.search(text):
         return text
     text = BLOCK_RE.sub(lambda m: block(key), text, count=1)
-    if SCRIPT not in text:
+    if 'src="/js/reviews.js"' not in text:  # scripts/seo_tech.py defers it, so look for the file, not the exact tag
         text = text.replace("</body>", SCRIPT + "</body>", 1)
     return text

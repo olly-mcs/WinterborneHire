@@ -227,6 +227,21 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   spacing (rules at the end of `css/bespoke-florals.css`).
 - Titles about 60 characters and meta descriptions 70-160. Product pages get them from `seo_title` / `seo_description`
   in `scripts/build-webflow-content.py`; Bespoke Florals pages from `page()` / `meta_description` in its build script.
+- Technical SEO pass (`scripts/seo_tech.py`, run last by `scripts/apply-page-meta.py` on every build, 2026-11-16):
+  - **Structured data:** the full LocalBusiness block only on the homepage, Contact and Showroom. Every other page gets
+    its own `page-data` block: WebPage plus BreadcrumbList, and a Service on florals, hire and styling pages, linked to
+    the business by `@id`.
+  - **Alt text:** photos with an empty alt get one from the page subject and file name (hover duplicates stay empty).
+  - **Images:** 800px copies are added to srcsets for phones, and the footer PNGs and founders' photo are swapped for WebP.
+  - **Loading:** the header logo loads straight away, the main image is prioritised on image-led pages, page scripts
+    are deferred (not on Showroom, whose booking form runs inline jQuery), and Cinzel loads weights 400-700 only.
+  - **Footer:** shows 01305 889656 first with the mobiles under it, and links to the current Instagram and Facebook.
+  - Resize scripts now write 600, 800 and 1200px copies. Use all three for new photos, or the srcset stays 600/1200.
+- `sitemap.xml` dates follow each page's own content (words and photos between the main heading and the footer), kept
+  in `data/page-dates.json`; site-wide changes don't move them. Every build regenerates the sitemap.
+- `llms.txt` (site root): a plain summary for AI assistants, written only from signed-off titles, descriptions and
+  the homepage FAQ. Update it when services or contact details change.
+- `netlify.toml` caches `/images/*` for a week and `/css/*` and `/js/*` for an hour (file names aren't versioned).
 - Cookie banner (`js/cookies.js`, `css/cookies.css`, added to every page by `scripts/apply-page-meta.py`): Google
   Analytics runs in Google Consent Mode with consent denied, so it sets no cookies until a visitor clicks Accept. The
   choice is kept in localStorage (`winterborne-cookies`) and re-applied in the Google tag on later pages; Reject also
