@@ -126,9 +126,12 @@ def page_data(page, rel):
     desc = meta(page, 'name="description"')
     graph = [{"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title(page), "description": desc,
               "isPartOf": {"@type": "WebSite", "url": SITE + "/", "name": "Winterborne Hire & Styling"},
-              "publisher": BUSINESS, "breadcrumb": {"@id": url + "#breadcrumb"},
+              "publisher": BUSINESS,
               "primaryImageOfPage": {"@type": "ImageObject", "url": main_image(page)}, "inLanguage": "en-GB"}]
+    # the homepage has no trail; a "breadcrumb" pointing at a list that isn't there reads to Google as an empty
+    # BreadcrumbList ("Missing field itemListElement", Search Console, 2026-11-17)
     if rel != "index":
+        graph[0]["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append(breadcrumbs(page, rel))
     kind = service_type(rel)
     if kind and rel not in BUSINESS_PAGES:
