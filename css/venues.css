@@ -659,3 +659,19 @@
 .vn-cta {
   text-align: center;
 }
+
+/* map hover: the drawing lifts inside a still hit area (scripts/venue_art.py), so it can't flicker */
+.vm-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.vm-art,
+.vm-pin,
+.vm-name {
+  pointer-events: none;
+}
+
+.vm-venue .vm-art {
+  transition: transform 0.2s ease;
+}

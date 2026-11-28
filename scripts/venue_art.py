@@ -307,7 +307,10 @@ def venue_map(venues, url_of):
             f'<a class="vm-venue" href="{url_of(v)}" aria-label="Wedding styling at {v["name"]}">'
             f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{lx}" y2="{ly + 4}" stroke="#8a8178" stroke-width="1.2" stroke-dasharray="2 3"/>'
             f'<circle class="vm-pin" cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="#e59775" stroke="#fff" stroke-width="2"/>'
-            f'<g class="vm-art" transform="translate({lx - 33} {ly - 46}) scale(.55)"><g filter="url(#vm-sketch)">{ART[v["icon"]]()}</g></g>'
+            # a still, invisible hit area over the drawing and its name, so the lift on hover can't move the
+            # target out from under the pointer; the drawing is placed by the outer group and lifted by the inner one
+            f'<rect class="vm-hit" x="{lx - 40}" y="{ly - 50}" width="80" height="{80 if len(name_lines) > 1 else 70}" rx="6"/>'
+            f'<g transform="translate({lx - 33} {ly - 46}) scale(.55)"><g class="vm-art"><g filter="url(#vm-sketch)">{ART[v["icon"]]()}</g></g></g>'
             f'<text class="vm-name" x="{lx}" y="{ly + 16}" text-anchor="middle">{text}</text></a>')
     out.append("</svg>")
     return "".join(out)
