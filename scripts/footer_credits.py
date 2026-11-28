@@ -12,20 +12,21 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANCHOR = '<div class="copyrightsml"><strong>Steven&#x27;s farm, Dorchester DT2 9JR</strong></div>'
 
-# (name, website). No website yet: the name shows without a link.
+# (name, link): the photographer's own website, else their directory listing (Bridebook, Rock My Wedding, UKBride)
+# until we have their site. None shows the name without a link.
 PHOTOGRAPHERS = [
-    ("Hollyhock Photography", None),
-    ("Charlotte Byer Photography", None),
+    ("Hollyhock Photography", "https://bridebook.com/uk/wedding-photographers/hollyhock-photography-piddlehinton-dorset-csNg0rbER8"),
+    ("Charlotte Bryer-Ash Photography", "https://bridebook.com/uk/wedding-photographers/charlotte-bryer-ash-photography-poole-dorset-csA8xBEEg0"),
     ("Swains Photography", "https://www.swainsphotography.co.uk/"),
-    ("Sadie Osborne Photography", None),
-    ("Ben Brooke Photography", None),
+    ("Sadie Osborne Photography", "https://bridebook.com/uk/wedding-photographers/sadie-osborne-photography-preston-dorset-csy8JMEZYl"),
+    ("Ben Braybrooke Photography", "https://www.rockmywedding.co.uk/wedding-suppliers/ben-braybrooke-photography"),
     ("Zara Rowlands Photography", "https://www.zararowlandsphotography.co.uk/"),
     ("Bon Amour Wedding Photography", None),
-    ("Emine Weddings", None),
+    ("Emine Weddings", "https://bridebook.com/uk/wedding-photographers/emine-weddings-wimborne-dorset-csNg0rbRR8"),
     ("We Are Found", None),
     ("Robin Goodlad Photography", "https://www.robingoodlad.com/"),
-    ("Shell Laurence Photography", None),
-    ("Daniel Pitts Media", None),
+    ("Shell Lawrence Photography", "https://bridebook.com/uk/wedding-photographers/shell-lawrence-photography-shepton-beauchamp-somerset-csQgvxx1J8"),
+    ("Daniel Pitts Wedding Photo & Video", "https://www.ukbride.co.uk/wedding-photographers/daniel-pitts-wedding-photo-video"),
 ]
 
 
