@@ -2195,19 +2195,19 @@ button.hp-fact-link {
   object-fit: contain;
 }
 
-/* Inline links in homepage copy (venue names in "Why couples choose Winterborne") */
-.hp-inline-link {
-  color: inherit;
+/* Inline links in homepage copy: venue names in "Why couples choose Winterborne", styled like its "Find out more" links */
+.hp-why .hp-body .hp-inline-link {
+  color: #f6f3ee;
   text-decoration: underline;
   text-decoration-color: #e59775;
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
   transition: color 0.2s ease;
 }
 
-.hp-inline-link:hover,
-.hp-inline-link:focus-visible {
-  color: #8a5a44;
+.hp-why .hp-body .hp-inline-link:hover,
+.hp-why .hp-body .hp-inline-link:focus-visible {
+  color: #e59775;
 }
 
 /* Venue banner: a two-column link to Wedding Venues We've Styled (scripts/venue_links.py) */

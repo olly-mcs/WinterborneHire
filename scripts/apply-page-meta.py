@@ -67,6 +67,19 @@ def ensure_analytics(text):
     return text.replace("<head>\n", "<head>\n" + GA_TAG, 1)
 
 
+# stylesheets linked with a short hash of their contents, so a change reaches visitors straight away (/css is cached
+# for an hour, netlify.toml)
+VERSIONED_CSS = ["css/site.css"]
+
+
+def ensure_css_versions(text):
+    import hashlib
+    for path in VERSIONED_CSS:
+        v = hashlib.sha1(open(os.path.join(ROOT, path), "rb").read()).hexdigest()[:8]
+        text = re.sub(r'href="/' + re.escape(path) + r'(?:\?v=[0-9a-f]+)?"', f'href="/{path}?v={v}"', text)
+    return text
+
+
 def ensure_cookie_banner(text):
     if "</head>" not in text or "</body>" not in text:
         return text
@@ -97,7 +110,7 @@ if __name__ == "__main__":
         if os.sep + "node_modules" + os.sep in path or os.sep + "netlify" + os.sep in path:
             continue
         old = open(path, encoding="utf-8").read()
-        new = ensure_cookie_banner(ensure_site_name(ensure_robots(ensure_analytics(old))))
+        new = ensure_css_versions(ensure_cookie_banner(ensure_site_name(ensure_robots(ensure_analytics(old)))))
         if new != old:
             open(path, "w", encoding="utf-8").write(new)
             tagged += 1
