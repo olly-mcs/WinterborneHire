@@ -8,6 +8,7 @@ NOINDEX tag below, take "wedding-venues" out of SKIP in scripts/build-sitemap.py
 
 Run:  python3 scripts/build-venues.py   (it then runs scripts/apply-page-meta.py, which also refreshes the sitemap)
 """
+import hashlib
 import html
 import os
 import re
@@ -20,13 +21,22 @@ from venues_data import VENUES  # noqa: E402
 import venue_art  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 SITE = "https://www.winterbornehireandstyling.co.uk"
 HUB = "/wedding-venues"
 HUB_NAME = "Wedding Venues We've Styled"
 NOINDEX = '  <meta name="robots" content="noindex">\n'
+
+
+def version(path):
+    """A short hash of a file, added to its link so browsers fetch it again whenever it changes (/css and /js are
+    cached for an hour, netlify.toml)."""
+    return hashlib.sha1(open(os.path.join(ROOT, path), "rb").read()).hexdigest()[:8]
+
+
 CSS = ('  <link href="/css/bespoke-product.css" rel="stylesheet" type="text/css">\n'
-       '  <link href="/css/venues.css" rel="stylesheet" type="text/css">\n')
-JS = '  <script src="/js/venues.js" type="text/javascript" defer></script>\n'
+       f'  <link href="/css/venues.css?v={version("css/venues.css")}" rel="stylesheet" type="text/css">\n')
+JS = f'  <script src="/js/venues.js?v={version("js/venues.js")}" type="text/javascript" defer></script>\n'
 e = lambda s: html.escape(s, quote=True)
 
 
