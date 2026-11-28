@@ -7,6 +7,11 @@
   var fail = wrap.querySelector(".w-form-fail");
   var button = form.querySelector('input[type="submit"]');
 
+  // venue pages link here with ?venue=Name, so the enquiry arrives with the venue filled in
+  var venue = new URLSearchParams(location.search).get("venue");
+  var venueField = form.querySelector('[name="Venue-Location"]');
+  if (venue && venueField && !venueField.value) venueField.value = venue.slice(0, 120);
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var label = button.value;

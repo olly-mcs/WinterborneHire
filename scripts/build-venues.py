@@ -10,6 +10,7 @@ Run:  python3 scripts/build-venues.py   (it then runs scripts/apply-page-meta.py
 """
 import hashlib
 import html
+import json
 import math
 import os
 import re
@@ -55,7 +56,7 @@ HEAD = TPL[:TPL.index('  <section class="bf-hero"')]
 FOOT = TPL[TPL.index('  <div class="badgesection">'):]
 
 
-def page(title, desc, path, body):
+def page(title, desc, path, body, head=""):
     s = re.sub(r"<title>.*?</title>", f"<title>{e(title)}</title>", HEAD, count=1)
     for attr in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
         s = re.sub(r'<meta content="[^"]*" ' + re.escape(attr) + ">", f'<meta content="{e(desc)}" {attr}>', s, count=1)
@@ -65,7 +66,7 @@ def page(title, desc, path, body):
                f'<link href="{SITE}{path}" rel="canonical">', s, count=1)
     # the template is a live page: drop its own page data and current-menu marks
     s = re.sub(r'  <script type="application/ld\+json" id="page-data">.*?</script>\n', "", s, flags=re.S)
-    s = s.replace("</head>", NOINDEX + CSS + "</head>", 1)
+    s = s.replace("</head>", NOINDEX + CSS + head + "</head>", 1)
     s = s.replace(' aria-current="page"', "").replace(" w--current", "")
     return s + body + FOOT
 
@@ -155,6 +156,29 @@ def wedding_card(w):
     return f'<li class="vn-wed">' + (f'<a href="{link}" class="vn-wed-link">{inner}</a>' if link else inner) + "</li>"
 
 
+def page_title(link):
+    """A site page's own heading, for linking to it by name."""
+    path = link.split("#")[0].strip("/")
+    for f in (path + ".html", path + "/index.html"):
+        f = os.path.join(ROOT, f)
+        if os.path.exists(f):
+            m = re.search(r"<h1\b[^>]*>(.*?)</h1>", open(f, encoding="utf-8").read(), re.S)
+            if m:
+                t = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).split())
+                return t[:1].upper() + t[1:].lower() if t.isupper() else t
+    return None
+
+
+def place_data(v):
+    """The venue as a place (its own address, not ours), for search engines."""
+    place = {"@context": "https://schema.org", "@type": "Place", "name": v["name"], "address": v["address"],
+             "geo": {"@type": "GeoCoordinates", "latitude": v["lat"], "longitude": v["lon"]}}
+    if v.get("website"):
+        place["url"] = v["website"]
+    return ('  <script type="application/ld+json" id="venue-place">\n'
+            + json.dumps(place, indent=2, ensure_ascii=False) + "\n  </script>\n")
+
+
 def venue(v, others):
     name = v["name"]
     hero = (photo(v["hero"][0], v["hero"][1], "(max-width: 991px) 100vw, 50vw", priority=True, width=1200)
@@ -169,13 +193,24 @@ def venue(v, others):
         weddings.append(f'<li class="vn-wed vn-wed-next"><a href="/showroom" class="vn-wed-link"><div class="vn-wed-media vn-wed-art">'
                         f'{venue_art.illustration(v["icon"])}</div><p class="vn-wed-title">Your wedding at {e(v["short"])}?</p>'
                         f'<p class="vn-wed-text">Book a showroom visit and we\'ll start planning.</p></a></li>')
+    used = []
+    for w in v["weddings"]:
+        link = w[4] if len(w) > 4 else None
+        if link and link.startswith("/bespoke-florals/") and link not in [u for u, _ in used] and page_title(link):
+            used.append((link, page_title(link)))
+    florals_used = (f'<p class="vn-used"><span>Florals in these photos:</span> '
+                    + " ".join(f'<a href="{u}" class="vn-chip">{e(t)}</a>' for u, t in used) + "</p>") if used else ""
     considerations = "".join(f'<li class="vn-con"><h3 class="vn-con-title">{e(t)}</h3><p>{e(p)}</p></li>' for t, p in v["considerations"])
-    details = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in [("Address", v["address"])] + v["details"])
+    details = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in [("Venue address", v["address"])] + v["details"])
+    if v.get("website"):
+        host = re.sub(r"^https?://(www\.)?", "", v["website"]).split("/")[0]
+        details += (f'<div><dt>Venue website</dt><dd><a href="{e(v["website"])}" target="_blank" rel="noopener">{e(host)}</a></dd></div>')
     q = quote_plus(v["map_query"])
     # photos of weddings at the venue, when the site has some
     weddings_section = (f'''  <section class="vn-section" aria-labelledby="vn-weds">
     <h2 id="vn-weds" class="vn-h2">Weddings at {e(name)}</h2>
     <ul class="vn-weds" role="list">{"".join(weddings)}</ul>
+    {florals_used}
   </section>
 ''' if weddings else "")
     more = "".join(f'<li><a href="{url(o)}" class="vn-more-link">{venue_art.illustration(o["icon"], cls="vn-more-art")}'
@@ -208,6 +243,7 @@ def venue(v, others):
     <div class="vn-about">
       <div class="vn-about-text">
         <dl class="vn-details">{details}</dl>
+        <p class="vn-where-note">This is the venue's own address. We're based at our showroom near Dorchester, open by appointment.</p>
       </div>
       <div class="vn-mapbox is-loaded">
         <iframe src="https://maps.google.com/maps?q={q}&amp;z=14&amp;output=embed" title="Map of {e(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -218,7 +254,8 @@ def venue(v, others):
   <section class="vn-section vn-plan" aria-labelledby="vn-plan">
     <h2 id="vn-plan" class="vn-h2">Planning a wedding at {e(name)}</h2>
     {"".join(f"<p>{e(p)}</p>" for p in v["planning"])}
-    <div class="vn-buttons"><a href="/showroom" class="hp-button">Book a showroom visit</a><a href="/contact-us" class="hp-button hp-button-outline">Ask us a question</a></div>
+    <p class="vn-used"><span>How we can help:</span> <a href="/bespoke-florals" class="vn-chip">Bespoke faux florals</a> <a href="/dorset-wedding-styling" class="vn-chip">Wedding styling</a> <a href="/wedding-prop-hire-collection" class="vn-chip">Prop hire</a> <a href="/our-testimonials" class="vn-chip">Real weddings</a></p>
+    <div class="vn-buttons"><a href="/showroom" class="hp-button">Book a showroom visit</a><a href="/contact-us?venue={quote_plus(name)}" class="hp-button hp-button-outline">Ask us about {e(v["short"])}</a></div>
   </section>
   <section class="vn-section vn-more" aria-labelledby="vn-more">
     <h2 id="vn-more" class="vn-h2">Nearby wedding venues we've styled</h2>
@@ -227,8 +264,9 @@ def venue(v, others):
   </section>
   </main>
 '''
-    desc = f"Wedding styling at {name}: how we work at the venue, weddings we've styled there and what to consider when planning your florals and styling."
-    write(f"wedding-venues/{v['slug']}.html", page(f"Wedding Styling at {name} | Winterborne", desc, url(v), body))
+    desc = (f"Bespoke wedding styling and faux flowers at {name}, {v['county']}. "
+            + ("Explore real weddings styled by Winterborne." if v["weddings"] else "See how we'd style your wedding there."))
+    write(f"wedding-venues/{v['slug']}.html", page(f"Wedding Styling at {name} | Winterborne", desc, url(v), body, place_data(v)))
 
 
 def km(a, b):
