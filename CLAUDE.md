@@ -251,7 +251,8 @@ or description there, not in the build scripts. Keep titles to about 60 characte
     `weddings` (Abbots Court: 20, photo 1 is also its hero). A photo's 5th field lists the Bespoke Florals pages for the
     florals in it; they show as lozenges (chips) on the photo, named by the product page's heading. Photos taken
     from a Bespoke Florals page get that page's chip automatically. Alt text uses the product names (pillars, not
-    columns; podium arrangements; foliage chandeliers). No testimonial, no panel; no photos, no gallery. Photos open full screen
+    columns; podium arrangements). Only tag a product you're sure of: Abbots Court's hanging greenery hoops are
+    not our Chandeliers. No testimonial, no panel; no photos, no gallery. Photos open full screen
     (`js/venues.js`).
   - 20 venues (Morden Lake removed, Symondsbury Tithe Barn added). Larmer Tree Gardens and Orchardleigh are `further=True`: an outlined pin on the map and a separate
     "Further afield" group on the hub. Venues with no photos yet use their drawing as the hero and skip the weddings grid.
