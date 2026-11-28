@@ -3,7 +3,7 @@ last step of every build, so these hold whatever a build script writes. It chang
 the footer's contact numbers and social links. Every step is idempotent: running it twice changes nothing.
 
 - Business details: one main phone number (01305 889656) first in the footer, the mobiles under it; the footer's
-  old Instagram and Facebook links point at the current accounts.
+  old Instagram and Facebook links point at the current accounts; the "Site by DT1" credit is removed.
 - Structured data: the full LocalBusiness block stays on the homepage, Contact and Showroom only. Every other page
   gets its own block instead: a WebPage with its BreadcrumbList, and a Service for florals, hire and styling pages,
   each linked to the business by its @id.
@@ -225,7 +225,12 @@ def loading(page, rel):
     return page.replace(*FONTS)
 
 
+# the web designer's credit in the footer, removed (Olly, 2026-11-28)
+CREDIT = re.compile(r'\s*<div class="copyrightsml">\s*<a href="https://www\.dt-1\.co\.uk"><strong>Site by DT1</strong></a>\s*</div>')
+
+
 def details(page):
+    page = CREDIT.sub("", page)
     page = page.replace(FOOTER_OLD, FOOTER_NEW)
     for old, new in SOCIAL.items():
         page = page.replace(old, new)
