@@ -38,6 +38,7 @@ def version(path):
 
 CSS = ('  <link href="/css/bespoke-product.css" rel="stylesheet" type="text/css">\n'
        f'  <link href="/css/venues.css?v={version("css/venues.css")}" rel="stylesheet" type="text/css">\n')
+JS = f'  <script src="/js/venues.js?v={version("js/venues.js")}" type="text/javascript" defer></script>\n'
 e = lambda s: html.escape(s, quote=True)
 
 
@@ -68,7 +69,7 @@ def page(title, desc, path, body, head=""):
     s = re.sub(r'  <script type="application/ld\+json" id="page-data">.*?</script>\n', "", s, flags=re.S)
     s = s.replace("</head>", NOINDEX + CSS + head + "</head>", 1)
     s = s.replace(' aria-current="page"', "").replace(" w--current", "")
-    return s + body + FOOT
+    return s + body + FOOT.replace("</body>", JS + "</body>", 1)
 
 
 def url(v):
@@ -147,14 +148,130 @@ def hub():
                                       "from country houses and castles to farms and gardens.", HUB, body))
 
 
+# ---------------- photos and testimonials from the rest of the site ----------------
+
+# other names a venue goes by in photo file names, alt text and testimonials
+ALIASES = {"abbotsbury-subtropical-gardens": ["subtropical gardens", "sub tropical gardens"],
+           "gorwell-farm": ["gorwell"], "moor-farm-barn": ["moor farm"], "lulworth-castle": ["lulworth"],
+           "minterne-house": ["minterne"], "kingston-maurward": ["kingston courtyard aisle"],
+           "the-shrubbery-hotel": ["shrubbery"], "the-italian-villa": ["italian villa"]}
+
+
+def norm(text):
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text.lower()).split())
+
+
+def mentions(v, text):
+    text = norm(text)
+    for term in [norm(v["name"])] + ALIASES.get(v["slug"], []):
+        if re.search(r"\b" + re.escape(term) + r"\b", text) or term.replace(" ", "") in text.replace(" ", ""):
+            return True
+    return False
+
+
+def image_base(src):
+    """/images/x/y-600.webp or /images/x/y.jpg -> x/y (testimonial JPGs keep their .jpg), if it has sized copies."""
+    m = re.match(r"/images/(.+?)(?:-(?:600|800|1200|p-\d+))?\.(webp|jpe?g|png)$", src)
+    if not m:
+        return None
+    base = m.group(1)
+    if not all(os.path.exists(os.path.join(ROOT, "images", f"{base}-{w}.webp")) for w in (600, 800, 1200)):
+        return None
+    return base + (".jpg" if m.group(2).startswith("jp") and base.startswith("testimonials/") else "")
+
+
+def attr(tag, name):
+    m = re.search(r'\b' + name + r'="([^"]*)"', tag)
+    return html.unescape(m.group(1)) if m else ""
+
+
+def read_testimonials():
+    page = open(os.path.join(ROOT, "our-testimonials.html"), encoding="utf-8").read()
+    stories, cards = [], []
+    for m in re.finditer(r'<article class="tm" id="([^"]+)".*?</article>', page, re.S):
+        a = m.group(0)
+        q = re.search(r'<blockquote class="tm-quote">(.*?)</blockquote>', a, re.S)
+        venue = re.search(r'<p class="tm-meta"><span>(.*?)</span>', a)
+        names = re.search(r'<h2[^>]*class="tm-names"[^>]*>(.*?)</h2>', a, re.S)
+        imgs = [(image_base(attr(t, "src")), attr(t, "alt")) for t in re.findall(r"<img\b[^>]*>", a)]
+        stories.append(dict(id=m.group(1), venue=html.unescape(venue.group(1)) if venue else "",
+                            names=" ".join(html.unescape(re.sub(r"<[^>]+>", "", names.group(1))).split()) if names else "",
+                            quote=q.group(1).strip() if q else "", photos=[(b, al) for b, al in imgs if b]))
+    for li in re.findall(r'<li class="kw-card">.*?</li>', page, re.S):
+        img = re.search(r"<img\b[^>]*>", li)
+        q = re.search(r'<blockquote class="kw-quote">(.*?)</blockquote>', li, re.S)
+        meta = re.search(r'<p class="kw-meta">(.*?)</p>', li)
+        names = re.search(r'<h3 class="kw-names">(.*?)</h3>', li)
+        base = image_base(attr(img.group(0), "src")) if img else None
+        cards.append(dict(venue=html.unescape(meta.group(1)) if meta else "", names=html.unescape(names.group(1)) if names else "",
+                          quote=q.group(1).strip() if q else "", photo=(base, attr(img.group(0), "alt")) if base else None,
+                          position=attr(img.group(0), "style") if img else ""))
+    return stories, cards
+
+
+def site_photos():
+    """(base, alt, page url) for every photo on the site's own pages, outside the venue pages."""
+    found = []
+    for dirpath, dirs, files in os.walk(ROOT):
+        rel_dir = os.path.relpath(dirpath, ROOT)
+        if rel_dir.split(os.sep)[0] in ("node_modules", ".git", "wedding-venues", "scripts", "images"):
+            dirs[:] = []
+            continue
+        for f in files:
+            if not f.endswith(".html") or f in ("404.html", "wedding-venues.html", "our-testimonials.html"):
+                continue
+            rel = os.path.normpath(os.path.join(rel_dir, f[:-5]))
+            link = "/" + re.sub(r"/?index$", "", rel)
+            body = open(os.path.join(dirpath, f), encoding="utf-8").read()
+            body = body[body.find("<body"):]
+            for t in re.findall(r"<img\b[^>]*>", body):
+                base = image_base(attr(t, "src"))
+                if base:
+                    found.append((base, attr(t, "alt"), link if link != "/." else "/"))
+    return found
+
+
+STORIES, CARDS = read_testimonials()
+PHOTOS = site_photos()
+
+
+def testimonial(v):
+    """The venue's featured story from the testimonials page, else a kind-words review there, else nothing."""
+    for st in STORIES:
+        if mentions(v, st["venue"]) and st["quote"]:
+            return dict(names=st["names"], quote=st["quote"], photo=st["photos"][0] if st["photos"] else None,
+                        position="", link=f"/our-testimonials#{st['id']}", more=f"Read {st['names']}'s story")
+    for c in CARDS:
+        if mentions(v, c["venue"]) and c["quote"]:
+            return dict(names=c["names"], quote=c["quote"], photo=c["photo"], position=c["position"],
+                        link="/our-testimonials", more="More kind words from our couples")
+    return None
+
+
+def gallery(v, skip):
+    """Real photos from weddings at the venue: its stories, the photos on our florals and hire pages, and reviews."""
+    items, seen = [], set(skip)
+
+    def add(base, alt, link):
+        if base and base not in seen:
+            seen.add(base)
+            items.append((base, alt, link))
+    for st in STORIES:
+        if mentions(v, st["venue"]):
+            for b, al in st["photos"]:
+                add(b, al, f"/our-testimonials#{st['id']}")
+    for spec, alt, _title, _text, link in v["weddings"]:
+        add(spec, alt, link)
+    for b, al, link in PHOTOS:
+        if mentions(v, b.replace("/", " ") + " " + al):
+            add(b, al, link)
+    for c in CARDS:
+        if mentions(v, c["venue"]) and c["photo"]:
+            add(c["photo"][0], f'{c["names"]} at {v["name"]}', "/our-testimonials")
+    return items
+
+
 # ---------------- a venue ----------------
-
-def wedding_card(w):
-    spec, alt, title, text, link = w
-    inner = (f'<div class="vn-wed-media">{photo(spec, alt, "(max-width: 767px) 100vw, 25vw")}</div>'
-             f'<p class="vn-wed-title">{e(title)}</p><p class="vn-wed-text">{e(text)}</p>')
-    return f'<li class="vn-wed">' + (f'<a href="{link}" class="vn-wed-link">{inner}</a>' if link else inner) + "</li>"
-
 
 def page_title(link):
     """A site page's own heading, for linking to it by name."""
@@ -183,36 +300,49 @@ def venue(v, others):
     name = v["name"]
     hero = (photo(v["hero"][0], v["hero"][1], "(max-width: 991px) 100vw, 50vw", priority=True, width=1200)
             if v.get("hero") else f'<div class="vn-hero-art">{venue_art.illustration(v["icon"], f"Illustration of {name}")}</div>')
-    quote = ""
-    if v.get("quote"):
-        q, who, link = v["quote"]
-        cite = f'<a href="{link}">{e(who)}</a>' if link else e(who)
-        quote = f'<figure class="vn-quote"><blockquote><p>{e(q)}</p></blockquote><figcaption>{cite}</figcaption></figure>'
-    weddings = [wedding_card(w) for w in v["weddings"][:4]]
-    if weddings and len(weddings) < 4:
-        weddings.append(f'<li class="vn-wed vn-wed-next"><a href="/showroom" class="vn-wed-link"><div class="vn-wed-media vn-wed-art">'
-                        f'{venue_art.illustration(v["icon"])}</div><p class="vn-wed-title">Your wedding at {e(v["short"])}?</p>'
-                        f'<p class="vn-wed-text">Book a showroom visit and we\'ll start planning.</p></a></li>')
+    tm = testimonial(v)
+    testimonial_section = ""
+    if tm:
+        pic = (f'<div class="vn-tm-photo">{photo(tm["photo"][0], tm["photo"][1], "(max-width: 767px) 100vw, 40vw")}</div>'
+               if tm["photo"] else "")
+        if tm["photo"] and tm["position"]:
+            pic = pic.replace("<img ", f'<img style="{e(tm["position"])}" ', 1)
+        testimonial_section = (
+            f'  <section class="vn-section vn-testimonial" aria-label="What {e(tm["names"])} said">\n'
+            f'    <figure class="vn-tm{"" if pic else " vn-tm-text-only"}">{pic}<div class="vn-tm-body">\n'
+            f'      <blockquote class="vn-tm-quote">{tm["quote"]}</blockquote>\n'
+            f'      <figcaption class="vn-tm-cite"><span class="vn-tm-name">{e(tm["names"])}</span>'
+            f'<span class="vn-tm-where">Married at {e(name)}</span><a href="{tm["link"]}" class="vn-back">{e(tm["more"])}</a></figcaption>\n'
+            f'    </div></figure>\n  </section>\n')
+    # the gallery: every real photo we have from the venue, apart from the ones already above
+    skip = [tm["photo"][0]] if tm and tm["photo"] else []
+    if v.get("hero"):
+        skip.append(v["hero"][0])
+    pics = gallery(v, skip)
     used = []
-    for w in v["weddings"]:
-        link = w[4] if len(w) > 4 else None
-        if link and link.startswith("/bespoke-florals/") and link not in [u for u, _ in used] and page_title(link):
+    for _b, _alt, link in pics:
+        if link.startswith("/bespoke-florals/") and link not in [u for u, _ in used] and page_title(link):
             used.append((link, page_title(link)))
     florals_used = (f'<p class="vn-used"><span>Florals in these photos:</span> '
                     + " ".join(f'<a href="{u}" class="vn-chip">{e(t)}</a>' for u, t in used) + "</p>") if used else ""
+    fairs = any("wedding fair" in w[2].lower() for w in v["weddings"])
+    items = "".join(
+        f'<li class="vn-gal-item"><button type="button" class="vn-gal-open" '
+        f'data-full="/images/{re.sub(r"[.]jpe?g$", "", b)}-1200.webp" data-link="{link}" aria-label="View larger: {e(alt)}">'
+        f'{photo(b, alt, "(max-width: 991px) 50vw, 33vw", width=600)}</button></li>'
+        for b, alt, link in pics)
+    gallery_section = (
+        f'  <section class="vn-section vn-gallery" aria-labelledby="vn-gal">\n'
+        f'    <h2 id="vn-gal" class="vn-h2">{e(name)} Gallery</h2>\n'
+        f'    <p class="vn-sub">Real photos from weddings we\'ve styled at {e(name)}'
+        f'{" and from its wedding fairs" if fairs else ""}, with our florals and styling just as they looked on the day.</p>\n'
+        f'    <ul class="vn-gal" role="list">{items}</ul>\n    {florals_used}\n  </section>\n') if pics else ""
     considerations = "".join(f'<li class="vn-con"><h3 class="vn-con-title">{e(t)}</h3><p>{e(p)}</p></li>' for t, p in v["considerations"])
     details = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in [("Venue address", v["address"])] + v["details"])
     if v.get("website"):
         host = re.sub(r"^https?://(www\.)?", "", v["website"]).split("/")[0]
         details += (f'<div><dt>Venue website</dt><dd><a href="{e(v["website"])}" target="_blank" rel="noopener">{e(host)}</a></dd></div>')
     q = quote_plus(v["map_query"])
-    # photos of weddings at the venue, when the site has some
-    weddings_section = (f'''  <section class="vn-section" aria-labelledby="vn-weds">
-    <h2 id="vn-weds" class="vn-h2">Weddings at {e(name)}</h2>
-    <ul class="vn-weds" role="list">{"".join(weddings)}</ul>
-    {florals_used}
-  </section>
-''' if weddings else "")
     more = "".join(f'<li><a href="{url(o)}" class="vn-more-link">{venue_art.illustration(o["icon"], cls="vn-more-art")}'
                    f'<span>{e(o["name"])}</span></a></li>' for o in others)
     body = f'''  <main class="vn">
@@ -225,16 +355,7 @@ def venue(v, others):
     </div>
     <div class="vn-hero-media">{hero}</div>
   </section>
-  <section class="vn-section vn-experience" aria-labelledby="vn-exp">
-    <div class="vn-cols">
-      <div>
-        <h2 id="vn-exp" class="vn-h2">{"Styling a wedding at" if v.get("further") else "Our experience at"} {e(name)}</h2>
-        {"".join(f"<p>{e(p)}</p>" for p in v["experience"])}
-      </div>
-      {quote}
-    </div>
-  </section>
-{weddings_section}  <section class="vn-section vn-tint" aria-labelledby="vn-cons">
+{testimonial_section}{gallery_section}  <section class="vn-section vn-tint" aria-labelledby="vn-cons">
     <h2 id="vn-cons" class="vn-h2">Styling considerations</h2>
     <ul class="vn-cons" role="list">{considerations}</ul>
   </section>

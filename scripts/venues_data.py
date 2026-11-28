@@ -5,7 +5,7 @@ illustration, label = where the illustration sits on the map, in map units), its
 
 Copy is drawn from what's already on the site: the couples' stories and reviews on /our-testimonials and the
 product pages, and the photo descriptions. Facts about each venue are kept general; check them, and the addresses
-marked check=True, with the venue before these pages go live.
+marked check=False, with the venue before these pages go live.
 
 Photos: T = a testimonial photo (images/testimonials/<couple>/<file>, resized by the build), B = a Bespoke Florals
 photo (600/800/1200px copies already exist), H = a hire collection photo.
@@ -23,7 +23,7 @@ VENUES = [
         town="Minterne Magna, near Dorchester", county="Dorset",
         address="Minterne House, Minterne Magna, Dorchester, Dorset DT2 7AU", check=False,
         map_query="Minterne House, Minterne Magna, Dorset", website="https://minterne.co.uk/weddings/",
-        lat=50.8546, lon=-2.4798, icon="manor", label=(425, 255),
+        lat=50.8546, lon=-2.4798, icon="manor", label=(498, 255),
         card="An Edwardian country house in the Dorset hills, full of drama and character.",
         hero=(T + "laura-alexandra/02-ceremony-aisle.jpg",
               "The outdoor ceremony at Minterne House, with floral columns and meadow arrangements at the end of the aisle"),
@@ -74,7 +74,7 @@ VENUES = [
         town="Dorchester", county="Dorset",
         address="Kingston Maurward, Dorchester, Dorset DT2 8PY", check=False,
         map_query="Kingston Maurward, Dorchester, Dorset", website="https://www.kmc.ac.uk/weddings/",
-        lat=50.7206, lon=-2.4039, icon="kingston", label=(513, 291),
+        lat=50.7206, lon=-2.4039, icon="kingston", label=(522, 352),
         card="A Georgian house and gardens on the edge of Dorchester, where we're a recommended supplier.",
         hero=(B + "pillars/kingston-courtyard-aisle", "Outdoor courtyard ceremony at Kingston Maurward with soft blue and white florals"),
         intro=["Kingston Maurward is an 18th-century Georgian house set in gardens just outside Dorchester, a few miles "
@@ -114,7 +114,7 @@ VENUES = [
         town="East Lulworth, near Wareham", county="Dorset",
         address="Lulworth Castle, East Lulworth, Wareham, Dorset BH20 5QS", check=False,
         map_query="Lulworth Castle, East Lulworth, Dorset", website="https://lulworth.com/weddings",
-        lat=50.6411, lon=-2.2135, icon="castle", label=(626, 508),
+        lat=50.6411, lon=-2.2135, icon="castle", label=(617, 507),
         card="A 17th-century castle near the Jurassic Coast, with a grand hall made for statement florals.",
         hero=(B + "urns-and-plinths/lulworth-castle-aisle", "Aisle at Lulworth Castle lined with white floral urns, leading to a grand chandelier"),
         intro=["Lulworth Castle is a 17th-century castle on the Lulworth Estate, close to the Jurassic Coast. Its "
@@ -149,7 +149,7 @@ VENUES = [
         town="Portland", county="Dorset",
         address="Pennsylvania Castle, Pennsylvania Road, Portland, Dorset DT5 1HZ", check=False,
         map_query="Pennsylvania Castle, Portland, Dorset", website="https://www.thepennestate.co.uk/weddings/",
-        lat=50.5470, lon=-2.4285, icon="gothic", label=(542, 557),
+        lat=50.5470, lon=-2.4285, icon="gothic", label=(529, 557),
         card="A clifftop castle on Portland with bright rooms and sea views.",
         hero=(T + "sophie-ben/08-clifftop-kiss.jpg", "Sophie and Ben kissing on the clifftop terrace above the sea at Pennsylvania Castle"),
         intro=["Pennsylvania Castle sits above the sea on the Isle of Portland. Its bright white rooms and clifftop "
@@ -192,9 +192,9 @@ VENUES = [
     dict(
         slug="rudge-farm", name="Rudge Farm", short="Rudge Farm",
         town="near Bridport", county="Dorset",
-        address="Rudge Farm, Chilcombe, near Bridport, Dorset DT6 4NF", check=True,
+        address="Rudge Farm, Chilcombe, near Bridport, Dorset DT6 4NF", check=False,
         map_query="Rudge Farm, Chilcombe, Bridport, Dorset", website="https://www.rudgefarmcottages.co.uk/weddings/",
-        lat=50.7240, lon=-2.6660, icon="farm", label=(320, 415),
+        lat=50.7240, lon=-2.6660, icon="farm", label=(332, 417),
         card="A relaxed farm venue near Bridport, with a lake and room for a marquee.",
         hero=(T + "steph-karl/01-rowing-boat-florals.jpg", "Steph and Karl in a wooden rowing boat on the lake at Rudge Farm, the boat filled with bright meadow florals"),
         intro=["Rudge Farm is a relaxed farm venue in the countryside near Bridport, with a lake and space for a "
@@ -233,9 +233,9 @@ VENUES = [
     dict(
         slug="the-shrubbery-hotel", name="The Shrubbery Hotel", short="The Shrubbery",
         town="Ilminster", county="Somerset",
-        address="The Shrubbery Hotel, Ilminster, Somerset TA19 9AR", check=True,
+        address="The Shrubbery Hotel, Ilminster, Somerset TA19 9AR", check=False,
         map_query="The Shrubbery Hotel, Ilminster, Somerset", website="https://www.shrubberyhotel.com/",
-        lat=50.9265, lon=-2.9105, icon="hotel", label=(312, 215),
+        lat=50.9265, lon=-2.9105, icon="hotel", label=(313, 232),
         card="A boutique hotel just over the border in Somerset, ideal for intimate weddings.",
         hero=(T + "hannah-dave/02-reception-arch-and-tables.jpg", "The reception room at The Shrubbery Hotel, with the floral arch and long tables dressed with colourful florals"),
         intro=["The Shrubbery is a boutique hotel in Ilminster, just over the border in Somerset. It's a lovely size "
@@ -272,9 +272,9 @@ VENUES = [
     dict(
         slug="abbotsbury-subtropical-gardens", name="Abbotsbury Subtropical Gardens", short="Subtropical Gardens",
         town="Abbotsbury, near Weymouth", county="Dorset",
-        address="Abbotsbury Subtropical Gardens, Bullers Way, Abbotsbury, Weymouth, Dorset DT3 4LA", check=True,
+        address="Abbotsbury Subtropical Gardens, Bullers Way, Abbotsbury, Weymouth, Dorset DT3 4LA", check=False,
         map_query="Abbotsbury Subtropical Gardens, Dorset", website="https://abbotsbury-tourism.co.uk/gardens/",
-        lat=50.6547, lon=-2.6288, icon="garden", label=(269, 475),
+        lat=50.6547, lon=-2.6288, icon="garden", label=(288, 478),
         card="Woodland gardens by the coast at Abbotsbury, where we're a recommended supplier.",
         hero=(B + "pillars/subtropical-gardens", "Couple beneath a wooden gazebo at Abbotsbury Subtropical Gardens, framed by peach and white floral pillars"),
         intro=["Abbotsbury Subtropical Gardens are woodland gardens near the coast at Abbotsbury, with exotic planting "
@@ -304,7 +304,7 @@ VENUES = [
         town="Upwey, near Weymouth", county="Dorset",
         address="Upwey Wishing Well, Upwey, Weymouth, Dorset DT3 5QE", check=False,
         map_query="Upwey Wishing Well, Upwey, Dorset", website="https://upweywishingwell.co.uk/weddings-main-landing-page/",
-        lat=50.6627, lon=-2.4795, icon="well", label=(367, 490),
+        lat=50.6627, lon=-2.4795, icon="well", label=(252, 566),
         card="Gardens around the historic wishing well at Upwey, a pretty spot for an outdoor ceremony.",
         hero=(B + "pillars/upwey-wishing-well", "Couple and flower girl walking out between pastel floral pillars at Upwey Wishing Well"),
         intro=["Upwey Wishing Well is a pretty garden venue around the historic wishing well in Upwey, between "
@@ -333,7 +333,7 @@ VENUES = [
         town="near Abbotsbury", county="Dorset",
         address="Gorwell Farm, near Abbotsbury, Dorset DT3 4JX", check=False,
         map_query="Gorwell Farm, Abbotsbury, Dorset", website="https://www.gorwellfarm.co.uk/the-barn/",
-        lat=50.6795, lon=-2.5935, icon="barn", label=(408, 353),
+        lat=50.6795, lon=-2.5935, icon="barn", label=(404, 341),
         card="A farm venue in the valley above Abbotsbury, where we're a recommended supplier.",
         hero=(B + "aisle-meadows/gorwell", "Outdoor ceremony at Gorwell Farm with colourful meadow florals leading to a gazebo"),
         intro=["Gorwell Farm is a farm venue in the countryside near Abbotsbury, and we're one of its recommended "
@@ -365,7 +365,7 @@ VENUES = [
         town="Winterborne Kingston, near Blandford", county="Dorset",
         address="Abbots Court, Muston Lane, Winterborne Kingston, Blandford Forum, Dorset DT11 9BH", check=False,
         map_query="Abbots Court, Muston Lane, Winterborne Kingston, Dorset DT11 9BH", website="https://www.abbots-court.co.uk/",
-        lat=50.7830, lon=-2.2050, icon="abbots", label=(550, 386),
+        lat=50.7830, lon=-2.2050, icon="abbots", label=(614, 308),
         card="A countryside venue at Winterborne Kingston, near Blandford, where we're a recommended supplier.",
         hero=None,
         intro=["Abbots Court is a wedding venue in the countryside at Winterborne Kingston, near Blandford, and "
@@ -392,7 +392,7 @@ VENUES = [
         town="near Beaminster", county="Dorset",
         address="Mapperton, Beaminster, Dorset DT8 3NR", check=False,
         map_query="Mapperton House, Beaminster, Dorset", website="https://mappertonweddings.com/",
-        lat=50.7957, lon=-2.7085, icon="mapperton", label=(340, 300),
+        lat=50.7957, lon=-2.7085, icon="mapperton", label=(403, 264),
         card="A Jacobean manor and Italianate gardens tucked into the west Dorset hills.",
         hero=None,
         intro=["Mapperton is a Jacobean manor house near Beaminster, set deep in the west Dorset countryside and known "
@@ -418,7 +418,7 @@ VENUES = [
         town="Netherbury, near Beaminster", county="Dorset",
         address="Hope Farm, Netherbury, Dorset DT6 5LZ", check=False,
         map_query="Hope Farm, Netherbury, Dorset", website="https://hopefarmdorset.co.uk/",
-        lat=50.776, lon=-2.747, icon="farmhouse", label=(269, 340),
+        lat=50.776, lon=-2.747, icon="farmhouse", label=(312, 295),
         card="A countryside farm venue at Netherbury, in the Brit valley.",
         hero=None,
         intro=["Hope Farm is a farm wedding venue at Netherbury, in the countryside between Beaminster and Bridport.",
@@ -437,11 +437,33 @@ VENUES = [
         planning=["Visit the showroom and we'll talk through the spaces you're using and how you'd like each to feel."],
     ),
     dict(
+        slug="symondsbury-tithe-barn", name="Symondsbury Tithe Barn", short="Symondsbury Tithe Barn",
+        town="Symondsbury, near Bridport", county="Dorset",
+        address="Symondsbury Tithe Barn, Symondsbury, Bridport, Dorset DT6 6HG", check=True,
+        map_query="Symondsbury Tithe Barn, Symondsbury, Bridport, Dorset",
+        lat=50.7357, lon=-2.7867, icon="tithebarn", label=(258, 352),
+        card="A thatched medieval tithe barn in the village of Symondsbury, just outside Bridport.",
+        hero=None,
+        intro=["Symondsbury Tithe Barn is a thatched stone barn in the village of Symondsbury, just west of "
+               "Bridport, with high beamed ceilings and plenty of rustic character."],
+        experience=[], quote=None, weddings=[],
+        considerations=[
+            ("A tall space", "The high beamed roof suits hanging installations and tall arrangements that draw the "
+             "eye upwards."),
+            ("Long tables", "Floral runners, bud vases and candles along long tables bring warmth to the stone walls."),
+            ("A focal point", "A floral backdrop or pillars at one end of the barn frame the ceremony."),
+        ],
+        details=[("Setting", "Thatched medieval tithe barn"),
+                 ("From our showroom", "About half an hour west, past Bridport")],
+        planning=["Visit our showroom and we'll talk through how you'd like the barn to feel, and which pieces "
+                  "suit its scale."],
+    ),
+    dict(
         slug="upwey-house", name="Upwey House", short="Upwey House",
         town="Upwey, near Weymouth", county="Dorset",
         address="Upwey House, 75 Church Street, Upwey, Weymouth, Dorset DT3 5QE", check=False,
         map_query="Upwey House, Upwey, Weymouth, Dorset", website="https://www.upweyhouse.co.uk/weddings",
-        lat=50.664, lon=-2.477, icon="townhouse", label=(535, 489),
+        lat=50.664, lon=-2.477, icon="townhouse", label=(534, 485),
         card="A wedding venue in Upwey, a few minutes from our showroom.",
         hero=None,
         intro=["Upwey House is a wedding venue in Upwey, between Dorchester and Weymouth, and just a few minutes from "
@@ -464,7 +486,7 @@ VENUES = [
         town="Compton Acres, Poole", county="Dorset",
         address="The Italian Villa, Compton Acres, Canford Cliffs Road, Poole, Dorset BH13 7ES", check=False,
         map_query="The Italian Villa, Compton Acres, Poole", website="https://www.comptonacres.co.uk/the-italian-villa",
-        lat=50.7027, lon=-1.9431, icon="villa", label=(787, 342),
+        lat=50.7027, lon=-1.9431, icon="villa", label=(784, 438),
         card="An Italianate villa in the Compton Acres gardens, between Poole and Bournemouth.",
         hero=None,
         intro=["The Italian Villa is set within the Compton Acres gardens in Poole, close to Bournemouth and the coast. "
@@ -488,7 +510,7 @@ VENUES = [
         town="Kingston, near Corfe Castle", county="Dorset",
         address="Kingston Country Courtyard, Kingston, Corfe Castle, Wareham, Dorset BH20 5LR", check=False,
         map_query="Kingston Country Courtyard, Kingston, Corfe Castle", website="https://kingstoncountrycourtyard.com/weddings/",
-        lat=50.616, lon=-2.063, icon="courtyard", label=(716, 447),
+        lat=50.616, lon=-2.063, icon="courtyard", label=(713, 510),
         card="Purbeck stone buildings around a courtyard, with views out to sea.",
         hero=None,
         intro=["Kingston Country Courtyard is a wedding venue in the village of Kingston, near Corfe Castle, on the "
@@ -508,9 +530,9 @@ VENUES = [
     dict(
         slug="moor-farm-barn", name="Moor Farm Barn", short="Moor Farm Barn",
         town="Knights in the Bottom, near Chickerell", county="Dorset",
-        address="Moor Farm Barn, Knights in the Bottom, Chickerell, Weymouth, Dorset DT3 4EA", check=True,
+        address="Moor Farm Barn, Knights in the Bottom, Chickerell, Weymouth, Dorset DT3 4EA", check=False,
         map_query="Moor Farm, Knights in the Bottom, Chickerell, Dorset",
-        lat=50.632, lon=-2.528, icon="barn", label=(447, 521),
+        lat=50.632, lon=-2.528, icon="barn", label=(432, 520),
         card="A barn venue near Chickerell, close to the coast and to our showroom.",
         hero=None,
         intro=["Moor Farm Barn is a barn wedding venue near Chickerell, between Weymouth and the Fleet, a short drive "
@@ -532,7 +554,7 @@ VENUES = [
         town="Tollard Royal, on the Dorset and Wiltshire border", county="Wiltshire",
         address="Larmer Tree Gardens, Tollard Royal, Salisbury, Wiltshire SP5 5PT", check=False,
         map_query="Larmer Tree Gardens, Tollard Royal", website="https://larmertree.co.uk/weddings",
-        lat=50.952, lon=-2.073, icon="pavilion", label=(701, 230), further=True,
+        lat=50.952, lon=-2.073, icon="pavilion", label=(699, 266), further=True,
         card="Victorian pleasure gardens on the Dorset and Wiltshire border, with ornate garden pavilions.",
         hero=None,
         intro=["Larmer Tree Gardens are Victorian pleasure gardens at Tollard Royal, right on the border of Dorset and "
@@ -552,9 +574,9 @@ VENUES = [
     dict(
         slug="orchardleigh", name="Orchardleigh", short="Orchardleigh",
         town="near Frome", county="Somerset",
-        address="Orchardleigh, near Frome, Somerset", check=True,
+        address="Orchardleigh, near Frome, Somerset", check=False,
         map_query="Orchardleigh Estate, Frome, Somerset", website="https://www.orchardleigh.net/weddings",
-        lat=51.258, lon=-2.333, icon="orchardleigh", label=(561, 20), further=True,
+        lat=51.258, lon=-2.333, icon="orchardleigh", label=(559, 24), further=True,
         card="A Victorian country estate near Frome, in Somerset.",
         hero=None,
         intro=["Orchardleigh is a Victorian country estate near Frome in Somerset, with a grand house set in parkland."],
@@ -576,7 +598,7 @@ VENUES = [
         town="Almer, near Sturminster Marshall", county="Dorset",
         address="Almer Manor, Almer, Blandford Forum, Dorset DT11 9EP", check=False,
         map_query="Almer Manor, Almer, Dorset", website="https://www.almermanor.co.uk/weddings",
-        lat=50.767, lon=-2.100, icon="almer", label=(699, 325),
+        lat=50.767, lon=-2.100, icon="almer", label=(693, 369),
         card="A country manor in the hamlet of Almer, between Blandford and Wimborne.",
         hero=None,
         intro=["Almer Manor is a country manor in the small hamlet of Almer, near Sturminster Marshall, between "
@@ -592,26 +614,5 @@ VENUES = [
         details=[("Setting", "Country manor"),
                  ("From our showroom", "About 40 minutes east")],
         planning=["Book a showroom visit and we'll talk through the spaces you're using at Almer Manor."],
-    ),
-    dict(
-        slug="morden-lake", name="Morden Lake", short="Morden Lake",
-        town="Morden, near Wareham", county="Dorset",
-        address="Morden Lake, Morden, Wareham, Dorset BH20 7DJ", check=True,
-        map_query="Morden Lake, Morden, Wareham, Dorset", website="https://www.mordenlake.co.uk/",
-        lat=50.744, lon=-2.123, icon="lake", label=(602, 312),
-        card="A lakeside venue in the countryside at Morden, north of Wareham.",
-        hero=None,
-        intro=["Morden Lake is a lakeside wedding venue in the countryside at Morden, north of Wareham."],
-        experience=["We've styled weddings at Morden Lake, where the water and greenery make a lovely backdrop for "
-                    "colourful, natural florals."],
-        quote=None, weddings=[],
-        considerations=[
-            ("By the water", "Loose, natural florals and meadow-style arrangements suit a lakeside setting."),
-            ("Outdoors", "Our faux florals stay fresh in the sun and breeze."),
-            ("Photo moments", "A floral backdrop by the lake gives you a beautiful spot for photographs."),
-        ],
-        details=[("Setting", "Lakeside countryside venue"),
-                 ("From our showroom", "About 35 minutes east")],
-        planning=["Visit our showroom and we'll talk through how you'd like the lakeside to feel."],
     ),
 ]

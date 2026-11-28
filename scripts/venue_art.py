@@ -319,10 +319,23 @@ def orchardleigh():
             + f'<ellipse cx="40" cy="88" rx="26" ry="3" fill="#b9d3da"/>')
 
 
+def tithebarn():
+    # a long medieval stone barn with a deep thatched roof and tall cart doors in the middle
+    stone, thatch = "#d9c79f", "#b89a5e"
+    return (ground(58)
+            + f'<rect x="10" y="50" width="100" height="35" fill="{stone}" {LINE}/>'
+            + f'<path d="M4,52 Q8,32 22,28 L98,28 Q112,32 116,52 Z" fill="{thatch}" {LINE}/>'
+            + "".join(f'<line x1="{x}" y1="31" x2="{x - 3}" y2="50" stroke="#8f7442" stroke-width="1"/>' for x in range(20, 104, 9))
+            + f'<path d="M48,85 V62 L60,54 L72,62 V85 Z" fill="{stone}" {LINE}/>'
+            + f'<path d="M52,85 V64 h16 V85 Z" fill="#7d5a44" {LINE}/><line x1="60" y1="64" x2="60" y2="85" {LINE}/>'
+            + "".join(f'<rect x="{x}" y="62" width="3" height="10" fill="#4f4a44"/>' for x in (24, 36, 84, 96))
+            + tree(118, 86, .7))
+
+
 ART = {"kingston": kingston, "abbots": abbots, "castle": lulworth, "gothic": gothic, "farm": farm, "hotel": hotel,
        "garden": garden, "well": well, "barn": barn, "manor": manor, "mapperton": mapperton, "farmhouse": farmhouse,
        "townhouse": townhouse, "villa": villa, "courtyard": courtyard, "pavilion": pavilion, "orchardleigh": orchardleigh,
-       "almer": almer, "lake": lake}
+       "almer": almer, "lake": lake, "tithebarn": tithebarn}
 
 DEFS = ('<filter id="vm-sketch" x="-5%" y="-5%" width="110%" height="110%">'
         '<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="n"/>'
@@ -341,11 +354,11 @@ def illustration(icon, title=None, cls="vn-art"):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # towns for orientation; "end" puts the name to the left of the dot, clear of a venue's line
-TOWNS = [("Sherborne", -2.517, 50.947, "start"), ("Shaftesbury", -2.1956, 51.0059, "start"),
-         ("Bridport", -2.758, 50.7336, "end"),
+TOWNS = [("Sherborne", -2.517, 50.947, "start"), ("Shaftesbury", -2.1956, 51.0059, "below"),
+         ("Bridport", -2.758, 50.7336, "start"),
          ("Lyme Regis", -2.936, 50.725, "below"), ("Dorchester", -2.4369, 50.7154, "end"), ("Weymouth", -2.456, 50.614, "below"),
-         ("Poole", -1.987, 50.715, "end"), ("Bournemouth", -1.88, 50.72, "start"),
-         ("Wareham", -2.112, 50.687, "start")]
+         ("Poole", -1.987, 50.715, "below"), ("Bournemouth", -1.88, 50.72, "start"),
+         ("Wareham", -2.112, 50.687, "end")]
 COUNTY_LABELS = [("Somerset", 360, 92), ("Devon", 222, 432), ("Wiltshire", 700, 82), ("Hampshire", 905, 232)]
 # the part of the projected map that's shown: Dorset with a margin of its neighbours
 VIEW = (176, -64, 812, 672)

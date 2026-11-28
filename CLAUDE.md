@@ -234,7 +234,13 @@ or description there, not in the build scripts. Keep titles to about 60 characte
     Addresses marked `check=True` need confirming with the venue before going live (the rest were checked against the
     venue's own site or Dorset Council's listing, Nov 2026). `website` is the venue's own site, shown under the address.
   - Drawings and the map are in `scripts/venue_art.py`. Kingston Maurward and Abbots Court are drawn from photos.
-  - 20 venues. Larmer Tree Gardens and Orchardleigh are `further=True`: an outlined pin on the map and a separate
+  - Each venue page has a testimonial and a "<Venue> Gallery", both pulled from the rest of the site at build time
+    (`testimonial()` / `gallery()` in `scripts/build-venues.py`): the couple's featured story on
+    `our-testimonials.html` (else a "More kind words" review there), and every photo whose file name, alt text or
+    testimonial names the venue (`ALIASES` adds other spellings). To add photos, put them on the site (or in the
+    venue's `weddings` list) and rebuild. No testimonial, no panel; no photos, no gallery. Photos open full screen
+    (`js/venues.js`).
+  - 20 venues (Morden Lake removed, Symondsbury Tithe Barn added). Larmer Tree Gardens and Orchardleigh are `further=True`: an outlined pin on the map and a separate
     "Further afield" group on the hub. Venues with no photos yet use their drawing as the hero and skip the weddings grid.
   - Map labels: each venue's `label=(x, y)` places its drawing and name. The dotted lines are drawn first, under
     everything, and stop short of their own drawing and name (`leader()` / `label_box()`); trees keep off them. When

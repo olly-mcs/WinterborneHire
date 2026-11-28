@@ -716,3 +716,220 @@
   color: var(--vn-muted);
   font-size: 13px !important;
 }
+
+/* the couple's own words, from the testimonials page */
+.vn-tm {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  margin: 0;
+  border: 1px solid var(--vn-line);
+  background-color: var(--vn-cream);
+}
+
+.vn-tm-text-only {
+  grid-template-columns: 1fr;
+}
+
+.vn-tm-photo {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.vn-tm-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vn-tm-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 48px;
+  border-left: 3px solid var(--vn-peach);
+  text-align: left;
+}
+
+.vn-tm-quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.vn-tm-quote p {
+  margin: 0 0 12px !important;
+  font-size: 16px !important;
+  font-style: italic;
+  line-height: 1.75 !important;
+}
+
+.vn-tm-cite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 10px;
+}
+
+.vn-tm-name {
+  font-family: Cinzel, serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.vn-tm-where {
+  color: var(--vn-muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vn-tm-cite .vn-back {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+
+/* the gallery: every photo at its own shape, in columns */
+.vn-sub {
+  max-width: 720px;
+  margin: -6px 0 26px !important;
+  color: var(--vn-muted);
+}
+
+.vn-gal {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 3;
+  column-gap: 14px;
+}
+
+.vn-gal-item {
+  margin: 0 0 14px;
+  break-inside: avoid;
+}
+
+.vn-gal-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.vn-gal-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s ease;
+}
+
+.vn-gal-open:hover img,
+.vn-gal-open:focus-visible img {
+  transform: scale(1.03);
+}
+
+.vn-look {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: rgba(30, 28, 24, 0.94);
+}
+
+.vn-look[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vn-look::backdrop {
+  background: transparent;
+}
+
+.vn-look-fig {
+  margin: 0;
+  text-align: center;
+}
+
+.vn-look-fig img {
+  max-width: 86vw;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.vn-look-fig figcaption {
+  max-width: 720px;
+  margin: 12px auto 0;
+  padding: 0 16px;
+  color: #f1ece4;
+  font-size: 14px;
+}
+
+.vn-look-link {
+  color: #f2b79c;
+}
+
+.vn-look-close,
+.vn-look-prev,
+.vn-look-next {
+  position: absolute;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 44px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vn-look-close {
+  top: 14px;
+  right: 20px;
+}
+
+.vn-look-prev {
+  left: 14px;
+}
+
+.vn-look-next {
+  right: 14px;
+}
+
+@media screen and (max-width: 767px) {
+  .vn-tm {
+    grid-template-columns: 1fr;
+  }
+
+  .vn-tm-photo {
+    min-height: 260px;
+  }
+
+  .vn-tm-body {
+    padding: 28px 24px;
+    border-top: 3px solid var(--vn-peach);
+    border-left: 0;
+  }
+
+  .vn-gal {
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .vn-gal-item {
+    margin-bottom: 10px;
+  }
+
+  .vn-look-prev,
+  .vn-look-next {
+    top: auto;
+    bottom: 14px;
+  }
+}
