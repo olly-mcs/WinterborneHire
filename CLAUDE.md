@@ -227,9 +227,9 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   spacing (rules at the end of `css/bespoke-florals.css`).
 - Titles about 60 characters and meta descriptions 70-160. Product pages get them from `seo_title` / `seo_description`
   in `scripts/build-webflow-content.py`; Bespoke Florals pages from `page()` / `meta_description` in its build script.
-- **Wedding Venues We've Styled (test pages, 2026-11-28):** `/wedding-venues` (illustrated map of Dorset plus a grid
-  of venues) and `/wedding-venues/<slug>` ("Wedding Styling at <venue>"). They carry a robots noindex, aren't in the
-  sitemap (`SKIP` in `scripts/build-sitemap.py`) and aren't linked from the menu.
+- **Wedding Venues We've Styled (published 2026-11-28):** `/wedding-venues` (illustrated map of Dorset plus a grid
+  of venues) and `/wedding-venues/<slug>` ("Wedding Styling at <venue>"). Indexable and in the sitemap; not in the
+  main menu (linked from the homepage hero, footer and the venue banners).
   - Content is in `scripts/venues_data.py`: copy, photos, address, map pin, drawing and where it sits on the map.
     Addresses marked `check=True` need confirming with the venue before going live (the rest were checked against the
     venue's own site or Dorset Council's listing, Nov 2026). `website` is the venue's own site, shown under the address.
@@ -261,8 +261,7 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   - Each venue page shows its Google map straight away (an embed, lazy-loaded), with an "Open in Google Maps" link.
   - Hub cards lead with a wedding photo, with the venue's drawing inset bottom right; venues with no photos show the
     drawing alone.
-  - Build with `python3 scripts/build-venues.py`. To publish: drop `NOINDEX` there, remove the sitemap skip, and add a
-    menu link.
+  - Build with `python3 scripts/build-venues.py`. To hide the pages again, see the note at the top of that script.
 - Technical SEO pass (`scripts/seo_tech.py`, run last by `scripts/apply-page-meta.py` on every build, 2026-11-16):
   - **Structured data:** the full LocalBusiness block only on the homepage, Contact and Showroom. Every other page gets
     its own `page-data` block: WebPage plus BreadcrumbList, and a Service on florals, hire and styling pages, linked to

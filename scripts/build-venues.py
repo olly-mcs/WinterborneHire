@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Builds the Wedding Venues We've Styled test pages: wedding-venues.html (an illustrated map of Dorset and a grid
+"""Builds the Wedding Venues We've Styled pages: wedding-venues.html (an illustrated map of Dorset and a grid
 of every venue) and wedding-venues/<slug>.html (Wedding Styling at <venue>). Content is in scripts/venues_data.py,
 the map and drawings in scripts/venue_art.py.
 
-They're test pages: kept out of search (robots noindex), the sitemap and the menu. To publish them, remove the
-NOINDEX tag below, take "wedding-venues" out of SKIP in scripts/build-sitemap.py and link them from the menu.
+Published 2026-11-28: indexable and in the sitemap. To hide them again, set NOINDEX below to the robots meta tag
+('  <meta name="robots" content="noindex">\n') and put "wedding-venues" back in SKIP in scripts/build-sitemap.py.
 
 Run:  python3 scripts/build-venues.py   (it then runs scripts/apply-page-meta.py, which also refreshes the sitemap)
 """
@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.winterbornehireandstyling.co.uk"
 HUB = "/wedding-venues"
 HUB_NAME = "Wedding Venues We've Styled"
-NOINDEX = '  <meta name="robots" content="noindex">\n'
+NOINDEX = ""
 
 
 def version(path):
