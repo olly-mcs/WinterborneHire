@@ -679,22 +679,6 @@
   transition: transform 0.2s ease;
 }
 
-/* links to the florals in the photos and to our services, as small chips */
-.vn-used {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  max-width: none !important;
-  margin: 22px 0 0 !important;
-  font-size: 14px !important;
-}
-
-.vn-used span {
-  margin-right: 4px;
-  color: var(--vn-muted);
-}
-
 .vn-chip {
   padding: 6px 14px;
   border: 1px solid var(--vn-line);
@@ -808,8 +792,30 @@
 }
 
 .vn-gal-item {
+  position: relative;
   margin: 0 0 14px;
   break-inside: avoid;
+}
+
+/* the Bespoke Florals products in a photo, as lozenges on its lower edge */
+.vn-gal-chips {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
+
+.vn-gal-chips .vn-chip {
+  padding: 5px 13px;
+  border-color: transparent;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(30, 28, 24, 0.18);
+  font-size: 13px;
+  pointer-events: auto;
 }
 
 .vn-gal-open {

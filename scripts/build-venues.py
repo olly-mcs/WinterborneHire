@@ -273,10 +273,11 @@ def gallery(v, skip):
     """Real photos from weddings at the venue: its stories, the photos on our florals and hire pages, and reviews."""
     items, seen = [], set(skip)
 
-    def add(base, alt, link):
+    def add(base, alt, links):
+        links = [links] if isinstance(links, str) else list(links or [])
         if base and base not in seen:
             seen.add(base)
-            items.append((base, alt, link))
+            items.append((base, alt, [l for l in links if l]))
     for st in STORIES:
         if mentions(v, st["venue"]):
             for b, al in st["photos"]:
@@ -340,24 +341,24 @@ def venue(v, others):
     if v.get("hero"):
         skip.append(v["hero"][0])
     pics = gallery(v, skip)
-    used = []
-    for _b, _alt, link in pics:
-        if link.startswith("/bespoke-florals/") and link not in [u for u, _ in used] and page_title(link):
-            used.append((link, page_title(link)))
-    florals_used = (f'<p class="vn-used"><span>Florals in these photos:</span> '
-                    + " ".join(f'<a href="{u}" class="vn-chip">{e(t)}</a>' for u, t in used) + "</p>") if used else ""
     fairs = any("wedding fair" in w[2].lower() for w in v["weddings"])
+
+    def chips(links):
+        # the Bespoke Florals products in the photo, as lozenges on it
+        out = [f'<a href="{l}" class="vn-chip">{e(page_title(l))}</a>' for l in links
+               if l.startswith("/bespoke-florals/") and page_title(l)]
+        return f'<span class="vn-gal-chips">{"".join(out)}</span>' if out else ""
     items = "".join(
         f'<li class="vn-gal-item"><button type="button" class="vn-gal-open" '
-        f'data-full="/images/{re.sub(r"[.]jpe?g$", "", b)}-1200.webp" data-link="{link}" aria-label="View larger: {e(alt)}">'
-        f'{photo(b, alt, "(max-width: 991px) 50vw, 33vw", width=600)}</button></li>'
-        for b, alt, link in pics)
+        f'data-full="/images/{re.sub(r"[.]jpe?g$", "", b)}-1200.webp" data-link="{links[0] if links else ""}" aria-label="View larger: {e(alt)}">'
+        f'{photo(b, alt, "(max-width: 991px) 50vw, 33vw", width=600)}</button>{chips(links)}</li>'
+        for b, alt, links in pics)
     gallery_section = (
         f'  <section class="vn-section vn-gallery" aria-labelledby="vn-gal">\n'
         f'    <h2 id="vn-gal" class="vn-h2">{e(name)} Gallery</h2>\n'
         f'    <p class="vn-sub">Real photos from weddings we\'ve styled at {e(name)}'
         f'{" and from its wedding fairs" if fairs else ""}, with our florals and styling just as they looked on the day.</p>\n'
-        f'    <ul class="vn-gal" role="list">{items}</ul>\n    {florals_used}\n  </section>\n') if pics else ""
+        f'    <ul class="vn-gal" role="list">{items}</ul>\n  </section>\n') if pics else ""
     considerations = "".join(f'<li class="vn-con"><h3 class="vn-con-title">{e(t)}</h3><p>{e(p)}</p></li>' for t, p in v["considerations"])
     details = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in [("Venue address", v["address"])] + v["details"])
     if v.get("website"):

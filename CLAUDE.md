@@ -248,7 +248,10 @@ or description there, not in the build scripts. Keep titles to about 60 characte
     testimonial names the venue (`ALIASES` adds other spellings). To add photos, put them on the site (or in the
     venue's `weddings` list) and rebuild. Photos supplied for a venue go in `images/venues/<slug>/`, named
     `<venue>-wedding-venue-winterborne-hire-and-styling-<n>` with 600/800/1200px WebP copies, listed in order in its
-    `weddings` (Abbots Court: 20, photo 1 is also its hero). No testimonial, no panel; no photos, no gallery. Photos open full screen
+    `weddings` (Abbots Court: 20, photo 1 is also its hero). A photo's 5th field lists the Bespoke Florals pages for the
+    florals in it; they show as lozenges (chips) on the photo, named by the product page's heading. Photos taken
+    from a Bespoke Florals page get that page's chip automatically. Alt text uses the product names (pillars, not
+    columns; podium arrangements; foliage chandeliers). No testimonial, no panel; no photos, no gallery. Photos open full screen
     (`js/venues.js`).
   - 20 venues (Morden Lake removed, Symondsbury Tithe Barn added). Larmer Tree Gardens and Orchardleigh are `further=True`: an outlined pin on the map and a separate
     "Further afield" group on the hub. Venues with no photos yet use their drawing as the hero and skip the weddings grid.
