@@ -91,7 +91,7 @@
 .vm-showroom text {
   font: 700 8.5px Raleway, sans-serif;
   letter-spacing: 0.14em;
-  fill: #5d6046;
+  fill: #fff;
 }
 
 .vm-name {
@@ -934,24 +934,134 @@
   }
 }
 
-/* "Our showroom" on the map links to the showroom page */
-.vm-showroom text,
-.vm-showroom circle {
+/* "Our showroom" on the map: white on a peach label, black on hover; links to the showroom page */
+.vm-showroom {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.vm-showroom text {
   text-decoration: none;
   transition: fill 0.2s ease;
 }
 
-.vm-showroom {
-  text-decoration: none;
-}
-
 .vm-showroom:hover text,
-.vm-showroom:focus-visible text,
-.vm-showroom:hover circle,
-.vm-showroom:focus-visible circle {
-  fill: #e59775;
+.vm-showroom:focus-visible text {
+  fill: #2b2724;
 }
 
 .vm-showroom:focus {
   outline: none;
+}
+
+.vm-showroom:focus-visible .vm-showroom-pill {
+  stroke: #2b2724;
+  stroke-width: 1;
+}
+
+/* phones: the map scrolls sideways, with arrows and a hint to show it can */
+.vn-map-frame {
+  position: relative;
+}
+
+.vn-map-nav,
+.vn-map-hint {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .vm {
+    width: 820px;
+  }
+
+  .vn-map-scroll {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vn-map-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vn-map-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(43, 39, 36, 0.82);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(30, 28, 24, 0.25);
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+  }
+
+  .vn-map-prev {
+    left: 8px;
+  }
+
+  .vn-map-next {
+    right: 8px;
+  }
+
+  .vn-map-nav[disabled] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .vn-map-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background-color: rgba(43, 39, 36, 0.82);
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .vn-map-hint svg {
+    width: 18px;
+    height: 18px;
+    animation: vn-swipe 1.6s ease-in-out infinite;
+  }
+
+  .vn-map-frame.is-moved .vn-map-hint {
+    opacity: 0;
+  }
+}
+
+@keyframes vn-swipe {
+  0%, 100% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-map-hint svg {
+    animation: none;
+  }
+
+  .vn-map-scroll {
+    scroll-behavior: auto;
+  }
 }

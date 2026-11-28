@@ -50,3 +50,37 @@
     x0 = null;
   });
 })();
+
+// Venues map on phones: it scrolls sideways, so start on the middle of Dorset, show arrows at each side and a
+// "swipe" hint until the map is first moved
+(function () {
+  var frame = document.querySelector(".vn-map-frame");
+  if (!frame) return;
+  var box = frame.querySelector(".vn-map-scroll");
+  var prev = frame.querySelector(".vn-map-prev"), next = frame.querySelector(".vn-map-next");
+  var started = false;
+
+  function update() {
+    var max = box.scrollWidth - box.clientWidth;
+    prev.disabled = box.scrollLeft < 4;
+    next.disabled = box.scrollLeft > max - 4;
+  }
+  function start() {
+    var max = box.scrollWidth - box.clientWidth;
+    if (max <= 0) return;
+    box.style.scrollBehavior = "auto";
+    box.scrollLeft = max * 0.45;
+    box.style.scrollBehavior = "";
+    update();
+  }
+  box.addEventListener("scroll", function () {
+    if (started) frame.classList.add("is-moved");
+    update();
+  }, { passive: true });
+  prev.addEventListener("click", function () { box.scrollBy({ left: -box.clientWidth * 0.6 }); });
+  next.addEventListener("click", function () { box.scrollBy({ left: box.clientWidth * 0.6 }); });
+  window.addEventListener("resize", update);
+  // the scroll that centres the map isn't the visitor's, so the hint stays until they move it themselves
+  start();
+  setTimeout(function () { started = true; }, 100);
+})();

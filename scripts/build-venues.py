@@ -129,7 +129,12 @@ def hub():
       see how we work there.</p>
   </section>
   <section class="vn-map" aria-label="Map of the venues">
-    <div class="vn-map-scroll">{the_map}</div>
+    <div class="vn-map-frame">
+      <div class="vn-map-scroll" tabindex="0" aria-label="Map of the venues; scroll sideways to see it all">{the_map}</div>
+      <button type="button" class="vn-map-nav vn-map-prev" aria-label="Scroll the map left">&#8249;</button>
+      <button type="button" class="vn-map-nav vn-map-next" aria-label="Scroll the map right">&#8250;</button>
+      <p class="vn-map-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Swipe to explore the map</p>
+    </div>
     <p class="vn-map-note">Venue drawings are illustrative. Boundaries contain OS data &copy; Crown copyright and database right.</p>
   </section>
   <section class="vn-all" aria-labelledby="vn-all-title">

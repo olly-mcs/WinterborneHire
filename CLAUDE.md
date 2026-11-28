@@ -239,7 +239,9 @@ or description there, not in the build scripts. Keep titles to about 60 characte
     synopsis) on the pages in `BANNER_PAGES` (Our Services, the four Bespoke Florals sections and the four Hire Collection sections, above the badges). The map is a still snapshot,
     `images/venues-map-banner-{600,800,1200}.webp`; styles in `css/venue-banner.css`, linked from the banner itself. The homepage hero has a
     "Venues we've styled" button, and the venue names in "Why couples choose Winterborne" link to their pages.
-  - "Our showroom" on the map links to `/showroom`.
+  - "Our showroom" on the map is a peach label (white text, black on hover) linking to `/showroom`.
+  - On phones the map scrolls sideways (820px wide), starting on mid-Dorset, with arrows and a "Swipe to explore
+    the map" hint that fades once it's moved (`js/venues.js`).
   - Each venue page has a testimonial and a "<Venue> Gallery", both pulled from the rest of the site at build time
     (`testimonial()` / `gallery()` in `scripts/build-venues.py`): the couple's featured story on
     `our-testimonials.html` (else a "More kind words" review there), and every photo whose file name, alt text or
