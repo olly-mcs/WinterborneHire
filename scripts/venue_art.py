@@ -345,7 +345,7 @@ TOWNS = [("Sherborne", -2.517, 50.947, "start"), ("Shaftesbury", -2.1956, 51.005
          ("Bridport", -2.758, 50.7336, "end"),
          ("Lyme Regis", -2.936, 50.725, "below"), ("Dorchester", -2.4369, 50.7154, "end"), ("Weymouth", -2.456, 50.614, "below"),
          ("Poole", -1.987, 50.715, "end"), ("Bournemouth", -1.88, 50.72, "start"),
-         ("Wareham", -2.112, 50.687, "end")]
+         ("Wareham", -2.112, 50.687, "start")]
 COUNTY_LABELS = [("Somerset", 360, 92), ("Devon", 222, 432), ("Wiltshire", 700, 82), ("Hampshire", 905, 232)]
 # the part of the projected map that's shown: Dorset with a margin of its neighbours
 VIEW = (176, -64, 812, 672)

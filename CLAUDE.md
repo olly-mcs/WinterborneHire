@@ -231,7 +231,8 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   of venues) and `/wedding-venues/<slug>` ("Wedding Styling at <venue>"). They carry a robots noindex, aren't in the
   sitemap (`SKIP` in `scripts/build-sitemap.py`) and aren't linked from the menu.
   - Content is in `scripts/venues_data.py`: copy, photos, address, map pin, drawing and where it sits on the map.
-    Addresses marked `check=True` need confirming with the venue before going live.
+    Addresses marked `check=True` need confirming with the venue before going live (the rest were checked against the
+    venue's own site or Dorset Council's listing, Nov 2026). `website` is the venue's own site, shown under the address.
   - Drawings and the map are in `scripts/venue_art.py`. Kingston Maurward and Abbots Court are drawn from photos.
   - 20 venues. Larmer Tree Gardens and Orchardleigh are `further=True`: an outlined pin on the map and a separate
     "Further afield" group on the hub. Venues with no photos yet use their drawing as the hero and skip the weddings grid.

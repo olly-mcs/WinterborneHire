@@ -254,7 +254,6 @@ def venue(v, others):
   <section class="vn-section vn-plan" aria-labelledby="vn-plan">
     <h2 id="vn-plan" class="vn-h2">Planning a wedding at {e(name)}</h2>
     {"".join(f"<p>{e(p)}</p>" for p in v["planning"])}
-    <p class="vn-used"><span>How we can help:</span> <a href="/bespoke-florals" class="vn-chip">Bespoke faux florals</a> <a href="/dorset-wedding-styling" class="vn-chip">Wedding styling</a> <a href="/wedding-prop-hire-collection" class="vn-chip">Prop hire</a> <a href="/our-testimonials" class="vn-chip">Real weddings</a></p>
     <div class="vn-buttons"><a href="/showroom" class="hp-button">Book a showroom visit</a><a href="/contact-us?venue={quote_plus(name)}" class="hp-button hp-button-outline">Ask us about {e(v["short"])}</a></div>
   </section>
   <section class="vn-section vn-more" aria-labelledby="vn-more">
