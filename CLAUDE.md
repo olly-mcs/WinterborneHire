@@ -309,9 +309,14 @@ homepage cards and panels), or wedding fair photos.
 
 ## Menu
 
-The main menu is Bespoke Florals, Hire Collection, Our Services, Showroom, Testimonials, Contact. The About us dropdown
-(Who we are, The Wedding Blog, Testimonials) is hidden for now and replaced by a plain Testimonials link; both pages are
-still live and in the footer. To bring it back, swap the Testimonials link in every page's menu (marked with an
+The main menu is Bespoke Florals, Hire Collection, Our Services, Showroom, Who we are, Testimonials, Contact. "Who we
+are" is added on every page by `scripts/venue_links.py` (final build pass). The menu stays on one line at every desktop
+width: tighter spacing and type steps at 1440, 1280, 1200 and 1050px (end of `css/bespoke-florals.css`), and the
+menu-bar tab drops its "UK-wide delivery" line below 1200px. The About us dropdown (Who we are, The Wedding Blog,
+Testimonials) stays hidden.
+
+Founders: Dawn Morley-Norris and Christine Mooney (in the LocalBusiness data on Home, Contact and Showroom, the homepage
+"Why couples choose" copy, Who we are and llms.txt). Testimonials and friendly sign-offs keep first names. To bring it back, swap the Testimonials link in every page's menu (marked with an
 "About us dropdown ... hidden for now" comment) for the dropdown markup from git history.
 
 ## Reviews block

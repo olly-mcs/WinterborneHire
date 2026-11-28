@@ -2,6 +2,7 @@
 scripts/apply-page-meta.py, so they hold whatever a build script writes. Idempotent.
 
 - Footer: "Venues we've styled" at the top of the About us column.
+- Main menu: "Who we are" between Showroom and Testimonials (MENU_* below), marked current on its own page.
 - Venue banner: map snapshot on the left (images/venues-map-banner-*.webp, a still of the map taken 2026-11-28;
   retake it if the map changes a lot), title and synopsis on the right, linking to the venues page. Placed on the
   pages in BANNER_PAGES, before the marker given for each. It links css/venue-banner.css itself.
@@ -15,6 +16,10 @@ HUB = "/wedding-venues"
 
 FOOTER_ANCHOR = '<a href="/who-we-are" class="footer-link">Who we are</a>'
 FOOTER_LINK = '<a href="/wedding-venues" class="footer-link">Venues we&#x27;ve styled</a>'
+
+MENU_ANCHOR = re.compile(r'<a href="/our-testimonials"[^>]*class="mainnavstyling w-nav-link')
+MENU_LINK = '<a href="/who-we-are" class="mainnavstyling w-nav-link{cur}"{aria}>Who we are</a>\n          '
+MENU_RE = re.compile(r'<a href="/who-we-are" class="mainnavstyling w-nav-link[^"]*"[^>]*>Who we are</a>\n          ')
 
 # page (path without .html) -> the markup the banner goes in front of
 BADGES = '<div class="badgesection">'
@@ -49,6 +54,12 @@ def banner():
 
 
 def process(page, rel):
+    page = MENU_RE.sub("", page)
+    m = MENU_ANCHOR.search(page)
+    if m:
+        here = rel == "who-we-are"
+        link = MENU_LINK.format(cur=" w--current" if here else "", aria=' aria-current="page"' if here else "")
+        page = page[:m.start()] + link + page[m.start():]
     if FOOTER_ANCHOR in page and FOOTER_LINK not in page:
         page = page.replace(FOOTER_ANCHOR, FOOTER_LINK + "\n              " + FOOTER_ANCHOR)
     page = re.sub(r"<!-- venue-banner:start -->.*?<!-- venue-banner:end -->\n  ", "", page, flags=re.S)
