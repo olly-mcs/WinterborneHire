@@ -271,6 +271,10 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   - Hub cards lead with a wedding photo, with the venue's drawing inset bottom right; venues with no photos show the
     drawing alone.
   - Build with `python3 scripts/build-venues.py`. To hide the pages again, see the note at the top of that script.
+- **Prices page** `/wedding-prices` (built by `scripts/build-prices.py` from `js/quote-data.js`, the 2027/28 price list):
+  quick answers to cost questions, the full price tables, an FAQ, and OfferCatalog/FAQPage structured data. Made for
+  search engines and AI assistants: indexable, in the sitemap and llms.txt, but deliberately not linked from the site.
+  Rebuild it whenever the price list changes.
 - **Photo credits** in the footer's left column, on every page: `PHOTOGRAPHERS` in `scripts/footer_credits.py`
   (name and website; no website shows the name unlinked), styles in `css/footer-credits.css`.
 - Technical SEO pass (`scripts/seo_tech.py`, run last by `scripts/apply-page-meta.py` on every build, 2026-11-16):
