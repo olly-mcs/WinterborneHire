@@ -69,7 +69,19 @@ def ensure_analytics(text):
 
 # stylesheets linked with a short hash of their contents, so a change reaches visitors straight away (/css is cached
 # for an hour, netlify.toml)
-VERSIONED_CSS = ["css/site.css"]
+VERSIONED_CSS = ["css/site.css", "css/bespoke-florals.css"]
+
+# pages kept out of search results: the bouquet shop mock-up and the quote builder (prototypes; the quote builder is
+# where the wish list is sent from, so it stays live) and the 404 page. Search engines still follow their links.
+PAGE_NOINDEX = {"bridal-bouquets-delivery", "quote-builder", "404"}
+PAGE_ROBOTS_TAG = '  <meta name="robots" content="noindex, follow">\n'
+
+
+def ensure_page_robots(text, rel):
+    text = text.replace(PAGE_ROBOTS_TAG, "")
+    if rel in PAGE_NOINDEX and "<head>\n" in text:
+        text = text.replace("<head>\n", "<head>\n" + PAGE_ROBOTS_TAG, 1)
+    return text
 
 
 def ensure_css_versions(text):
@@ -110,7 +122,8 @@ if __name__ == "__main__":
         if os.sep + "node_modules" + os.sep in path or os.sep + "netlify" + os.sep in path:
             continue
         old = open(path, encoding="utf-8").read()
-        new = ensure_css_versions(ensure_cookie_banner(ensure_site_name(ensure_robots(ensure_analytics(old)))))
+        rel = os.path.relpath(path, ROOT)[:-5].replace(os.sep, "/")
+        new = ensure_page_robots(ensure_css_versions(ensure_cookie_banner(ensure_site_name(ensure_robots(ensure_analytics(old))))), rel)
         if new != old:
             open(path, "w", encoding="utf-8").write(new)
             tagged += 1

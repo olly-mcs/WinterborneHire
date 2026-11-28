@@ -161,11 +161,14 @@ Bespoke Florals page. The list is kept in the browser and shared with `/quote-bu
 A design prototype for selling bouquets with UK delivery. `/bridal-bouquets-delivery` (`bridal-bouquets-delivery.html`,
 built by `scripts/build-shop.py` from its `PRODUCTS` list: 6 bridal bouquets and 2 buttonholes, placeholder names,
 copy and prices). "Add to basket" opens a basket panel (`js/shop.js`, `css/shop.css`), kept in the visitor's browser;
-checkout isn't built. Every page has a "UK-wide delivery / Bouquets & buttonholes" block at the right-hand end of the menu bar
+checkout isn't built. Kept out of search (noindex, `PAGE_NOINDEX` in `scripts/apply-page-meta.py`) and not linked from anywhere: the menu-bar tab is a button that opens the enquiry form. Every page has a "UK-wide delivery / Bouquets & buttonholes" block at the right-hand end of the menu bar
 (the menu runs from the left beside it), added by
 `scripts/build-bespoke-florals.py` (set `SHOP_TAB = False` there to remove it everywhere).
 
 ## Quote builder (prototype)
+
+Kept live because the wish list sends through its `quote` form (Netlify only registers forms found in published pages),
+but out of search (noindex). The 404 page is noindex too.
 
 `/quote-builder` lets couples add florals, hire pieces and services, see an estimated range, then save it.
 

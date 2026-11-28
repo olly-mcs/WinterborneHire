@@ -367,9 +367,9 @@ ORDER_DIALOG = (
     '<p class="order-intro">We&#x27;ll get back to you as soon as we can to talk through your bouquets and buttonholes.</p>'
     '<button type="button" class="order-submit" data-order-close>Close</button>'
     '</div></dialog>')
-SHOP_TAB_HTML = ('      <!-- shop-tab:start --><div class="shop-tab"><a href="/bridal-bouquets-delivery" class="shop-pulltab">' + SHOP_LORRY +
+SHOP_TAB_HTML = ('      <!-- shop-tab:start --><div class="shop-tab"><button type="button" class="shop-pulltab" aria-haspopup="dialog">' + SHOP_LORRY +
                  '<span class="shop-pulltab-small">UK-wide delivery</span>'
-                 '<span class="shop-pulltab-big">Bouquets &amp; buttonholes</span></a></div>' + ORDER_DIALOG
+                 '<span class="shop-pulltab-big">Bouquets &amp; buttonholes</span></button></div>' + ORDER_DIALOG
                  + '<script src="/js/bouquet-order.js" defer></script><!-- shop-tab:end -->\n')
 SHOP_TAB_RE = re.compile(r"      <!-- shop-tab:start -->.*?<!-- shop-tab:end -->\n", re.S)
 SHOP_TAB_AFTER = 'class="navbar-3 w-nav">\n'

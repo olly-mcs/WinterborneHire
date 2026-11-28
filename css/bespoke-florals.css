@@ -1146,6 +1146,16 @@ h1.nf-title {
   transition: background-color 0.2s ease;
 }
 
+/* a button (it opens the bouquet enquiry form), so reset the browser's button look */
+button.shop-pulltab {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .shop-pulltab:hover,
 .shop-pulltab:focus-visible {
   background-color: #4a423d;
