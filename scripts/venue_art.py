@@ -483,8 +483,9 @@ def venue_map(venues, url_of):
         out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.4" fill="#9a9187"/>'
                    f'<text class="vm-town" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{ta}">{name.upper()}</text>')
     sx, sy = project(m, SHOWROOM[1], SHOWROOM[2])
-    out.append(f'<g class="vm-showroom"><circle cx="{sx:.1f}" cy="{sy:.1f}" r="5" fill="#898c6b" stroke="#fff" stroke-width="2"/>'
-               f'<text x="{sx + 8:.1f}" y="{sy + 15:.1f}">OUR SHOWROOM</text></g>')
+    out.append(f'<a class="vm-showroom" href="/showroom" aria-label="Our showroom: book a visit">'
+               f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="5" fill="#898c6b" stroke="#fff" stroke-width="2"/>'
+               f'<text x="{sx + 8:.1f}" y="{sy + 15:.1f}">OUR SHOWROOM</text></a>')
     # a boat
     out.append('<g transform="translate(790 520)"><path d="M0,0 L22,0 L18,6 L4,6 Z" fill="#8a6a4f"/><path d="M11,-1 V-22 L22,-3 Z" fill="#fff" stroke="#bcd3da"/></g>')
     # venues: a pin at the real place, a dashed line to the drawing, the drawing and its name. The lines go in

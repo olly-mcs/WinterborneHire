@@ -234,10 +234,12 @@ or description there, not in the build scripts. Keep titles to about 60 characte
     Addresses marked `check=True` need confirming with the venue before going live (the rest were checked against the
     venue's own site or Dorset Council's listing, Nov 2026). `website` is the venue's own site, shown under the address.
   - Drawings and the map are in `scripts/venue_art.py`. Kingston Maurward and Abbots Court are drawn from photos.
-  - **Homepage peel:** the top-right corner of the homepage hero peels back (hover lifts it; click or drag opens it)
-    to show the venues map, fetched from `/wedding-venues` on first touch. On phones it turns the corner and then
-    opens `/wedding-venues`. Inserted by `homepage_peel()` in `scripts/build-venues.py` between `venue-peel` markers;
-    `css/venue-peel.css`, `js/venue-peel.js`.
+  - **Links to the venues page** (`scripts/venue_links.py`, run on every page by `apply-page-meta.py`): "Venues we've
+    styled" at the top of the footer's About us column, and the venue banner (map thumbnail beside a title and
+    synopsis) on the pages in `BANNER_PAGES` (for now Our Services, above the badges). The thumbnail
+    `images/venues-map-thumb.svg` is written by `scripts/build-venues.py` from the map. The homepage hero has a
+    "Venues we've styled" button, and the venue names in "Why couples choose Winterborne" link to their pages.
+  - "Our showroom" on the map links to `/showroom`.
   - Each venue page has a testimonial and a "<Venue> Gallery", both pulled from the rest of the site at build time
     (`testimonial()` / `gallery()` in `scripts/build-venues.py`): the couple's featured story on
     `our-testimonials.html` (else a "More kind words" review there), and every photo whose file name, alt text or

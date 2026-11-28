@@ -933,3 +933,20 @@
     bottom: 14px;
   }
 }
+
+/* "Our showroom" on the map links to the showroom page */
+.vm-showroom text,
+.vm-showroom circle {
+  transition: fill 0.2s ease;
+}
+
+.vm-showroom:hover text,
+.vm-showroom:focus-visible text,
+.vm-showroom:hover circle,
+.vm-showroom:focus-visible circle {
+  fill: #e59775;
+}
+
+.vm-showroom:focus {
+  outline: none;
+}
