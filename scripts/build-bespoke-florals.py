@@ -637,14 +637,24 @@ def gallery(t):
     # itself instead of being cropped to the slider's tall shape
     shots = [(x[0], x[1], x[2] if len(x) > 2 else "") for x in t["gallery"]]
 
+    def slide_img(i, src, alt, attrs=""):
+        # the first photo loads in full straight away; the others start as their 600px copy, and js/bespoke-gallery.js
+        # swaps in the full set as the visitor reaches them (phones were loading every slide in full, 4MB+)
+        if i == 0:
+            return img(src, alt, "(max-width: 991px) 100vw, 50vw", attrs=attrs + ' fetchpriority="high"')
+        small, srcset = img_src(src, 600)
+        if not srcset:
+            return img(src, alt, "(max-width: 991px) 100vw, 50vw", attrs=attrs + ' loading="lazy"')
+        return (f'<img src="{small}" data-srcset="{srcset}" data-sizes="(max-width: 991px) 100vw, 50vw" alt="{e(alt)}"'
+                f'{attrs} loading="lazy" decoding="async">')
+
     def slide(i, src, alt, fit):
-        load = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
         if fit == "fit":
             return (f'<li class="pd-slide pd-slide-fit" id="pd-slide-{i + 1}" aria-label="Photo {i + 1} of {len(shots)}" '
                     f'style="--pd-fit-bg: url(\'{img_src(src, 600)[0]}\')">'
-                    + img(src, alt, "(max-width: 991px) 100vw, 50vw", attrs=' class="pd-fit-photo"' + load))
+                    + slide_img(i, src, alt, ' class="pd-fit-photo"'))
         return (f'<li class="pd-slide" id="pd-slide-{i + 1}" aria-label="Photo {i + 1} of {len(shots)}">'
-                + img(src, alt, "(max-width: 991px) 100vw, 50vw", attrs=load))
+                + slide_img(i, src, alt))
 
     slides = "".join(
         slide(i, src, alt, fit)

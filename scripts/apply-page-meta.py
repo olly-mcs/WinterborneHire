@@ -69,7 +69,9 @@ def ensure_analytics(text):
 
 # stylesheets linked with a short hash of their contents, so a change reaches visitors straight away (/css is cached
 # for an hour, netlify.toml)
-VERSIONED_CSS = ["css/site.css", "css/bespoke-florals.css"]
+# (not css/bespoke-florals.css: the build scripts find pages' stylesheet links by its exact plain tag)
+VERSIONED_CSS = ["css/site.css"]
+UNVERSIONED = ["css/bespoke-florals.css"]
 
 # pages kept out of search results: the bouquet shop mock-up and the quote builder (prototypes; the quote builder is
 # where the wish list is sent from, so it stays live) and the 404 page. Search engines still follow their links.
@@ -84,11 +86,17 @@ def ensure_page_robots(text, rel):
     return text
 
 
+VERSIONED_JS = ["js/bespoke-gallery.js"]
+
+
 def ensure_css_versions(text):
     import hashlib
-    for path in VERSIONED_CSS:
-        v = hashlib.sha1(open(os.path.join(ROOT, path), "rb").read()).hexdigest()[:8]
-        text = re.sub(r'href="/' + re.escape(path) + r'(?:\?v=[0-9a-f]+)?"', f'href="/{path}?v={v}"', text)
+    for path in UNVERSIONED:
+        text = re.sub(r'href="/' + re.escape(path) + r'\?v=[0-9a-f]+"', f'href="/{path}"', text)
+    for attr, paths in (("href", VERSIONED_CSS), ("src", VERSIONED_JS)):
+        for path in paths:
+            v = hashlib.sha1(open(os.path.join(ROOT, path), "rb").read()).hexdigest()[:8]
+            text = re.sub(attr + r'="/' + re.escape(path) + r'(?:\?v=[0-9a-f]+)?"', f'{attr}="/{path}?v={v}"', text)
     return text
 
 

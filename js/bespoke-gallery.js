@@ -14,8 +14,21 @@
       track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
     }
 
+    // full-size photos for the slide in view and its neighbours (the rest start as small copies, see the build script)
+    function sharpen(i) {
+      [i - 1, i, i + 1].forEach(function (j) {
+        var slide = track.children[(j + total) % total];
+        var photo = slide && slide.querySelector("img[data-srcset]");
+        if (!photo) return;
+        photo.sizes = photo.getAttribute("data-sizes");
+        photo.srcset = photo.getAttribute("data-srcset");
+        photo.removeAttribute("data-srcset");
+      });
+    }
+
     function mark(i) {
       current = i;
+      sharpen(i);
       count.textContent = i + 1;
       thumbs.forEach(function (thumb, j) {
         thumb.classList.toggle("is-active", j === i);
@@ -32,6 +45,11 @@
         }
       }
     }
+
+    // as soon as the visitor reaches for the slider, get the next photo ready
+    ["pointerenter", "touchstart", "focusin"].forEach(function (type) {
+      gallery.addEventListener(type, function () { sharpen(current); }, { once: true, passive: true });
+    });
 
     track.addEventListener("scroll", function () {
       var i = Math.round(track.scrollLeft / track.clientWidth);
