@@ -1,0 +1,51 @@
+/* Photo credits in the footer's left column (scripts/footer_credits.py) */
+.footer-credits {
+  margin-top: 22px;
+  color: #f6f3ee;
+  font-family: Raleway, sans-serif;
+  text-align: left;
+}
+
+.footer-credits .footer-credits-title,
+.footer-credits .footer-credits-thanks,
+.footer-credits .footer-credits-list {
+  text-align: left;
+}
+
+.footer-credits .footer-credits-title {
+  margin: 0 0 4px;
+  color: #e59775;
+  font-family: Cinzel, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.footer-credits .footer-credits-thanks {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.footer-credits .footer-credits-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.footer-credits .footer-credits-list a {
+  color: #f6f3ee;
+  text-decoration: underline;
+  text-decoration-color: #e59775;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.footer-credits .footer-credits-list a:hover,
+.footer-credits .footer-credits-list a:focus-visible {
+  color: #e59775;
+}

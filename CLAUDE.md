@@ -268,6 +268,8 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   - Hub cards lead with a wedding photo, with the venue's drawing inset bottom right; venues with no photos show the
     drawing alone.
   - Build with `python3 scripts/build-venues.py`. To hide the pages again, see the note at the top of that script.
+- **Photo credits** in the footer's left column, on every page: `PHOTOGRAPHERS` in `scripts/footer_credits.py`
+  (name and website; no website shows the name unlinked), styles in `css/footer-credits.css`.
 - Technical SEO pass (`scripts/seo_tech.py`, run last by `scripts/apply-page-meta.py` on every build, 2026-11-16):
   - **Structured data:** the full LocalBusiness block only on the homepage, Contact and Showroom. Every other page gets
     its own `page-data` block: WebPage plus BreadcrumbList, and a Service on florals, hire and styling pages, linked to

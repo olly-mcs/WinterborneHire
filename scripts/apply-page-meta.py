@@ -134,13 +134,14 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import seo_tech
     import venue_links
+    import footer_credits
     seo = 0
     for path in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
         if os.sep + "node_modules" + os.sep in path or os.sep + "netlify" + os.sep in path:
             continue
         rel = os.path.relpath(path, ROOT)[:-5].replace(os.sep, "/")
         old = open(path, encoding="utf-8").read()
-        new = seo_tech.process(venue_links.process(old, rel), rel)
+        new = seo_tech.process(footer_credits.process(venue_links.process(old, rel)), rel)
         if new != old:
             open(path, "w", encoding="utf-8").write(new)
             seo += 1
