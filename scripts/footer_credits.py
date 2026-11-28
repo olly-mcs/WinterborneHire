@@ -15,11 +15,17 @@ ANCHOR = '<div class="copyrightsml"><strong>Steven&#x27;s farm, Dorchester DT2 9
 # (name, website). No website yet: the name shows without a link.
 PHOTOGRAPHERS = [
     ("Hollyhock Photography", None),
-    ("Charlotte Byers", None),
+    ("Charlotte Byer Photography", None),
     ("Swains Photography", "https://www.swainsphotography.co.uk/"),
     ("Sadie Osborne Photography", None),
     ("Ben Brooke Photography", None),
     ("Zara Rowlands Photography", "https://www.zararowlandsphotography.co.uk/"),
+    ("Bon Amour Wedding Photography", None),
+    ("Emine Weddings", None),
+    ("We Are Found", None),
+    ("Robin Goodlad Photography", "https://www.robingoodlad.com/"),
+    ("Shell Laurence Photography", None),
+    ("Daniel Pitts Media", None),
 ]
 
 
