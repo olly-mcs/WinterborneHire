@@ -360,7 +360,7 @@ VENUES = [
         map_query="Abbots Court, Muston Lane, Winterborne Kingston, Dorset DT11 9BH", website="https://www.abbots-court.co.uk/",
         lat=50.7830, lon=-2.2050, icon="abbots", label=(614, 308),
         card="A countryside venue at Winterborne Kingston, near Blandford, where we're a recommended supplier.",
-        hero=None,
+        hero=("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-1", "Couple kissing beneath the iron gazebo in the walled garden at Abbots Court, framed by white and pale blue floral columns"),
         intro=["Abbots Court is a wedding venue in the countryside at Winterborne Kingston, near Blandford, and "
                "we're one of its recommended suppliers.",
                "We work closely with couples there on florals and styling that suit their colours and the spaces "
@@ -368,7 +368,29 @@ VENUES = [
         experience=["Lucy and Grant came to us with a clear vision for their day, and we designed florals around it."],
         quote=("Dawn was amazing at listening to the vision we wanted to create for our wedding! Great communication "
                "and the flowers looked so real!", "Lucy & Grant", None),
-        weddings=[],
+        # photos from weddings we've styled there, in gallery order (supplied Nov 2026)
+        weddings=[
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-1", "Couple kissing beneath the iron gazebo in the walled garden at Abbots Court, framed by white and pale blue floral columns", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-2", "Guests watching the first kiss under the gazebo in the walled garden at Abbots Court, lavender lining the aisle", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-3", "Bride and groom beneath the gazebo at Abbots Court, with lilac, white and blue floral columns either side", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-4", "Couple under the gazebo at Abbots Court, framed by peach, orange and white floral columns", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-5", "Bride and groom walking the lavender-lined path from the gazebo at Abbots Court, her bouquet in pink and white", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-6", "The gazebo in the walled garden at Abbots Court dressed with peach and white floral columns, ready for the ceremony", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-7", "Ceremony set up in the walled garden at Abbots Court: chairs with draped sashes and lavender along the aisle to the floral gazebo", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-8", "Reception room at Abbots Court with tall white and blush floral centrepieces, festoon lights and hanging greenery", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-9", "Reception tables at Abbots Court with tall centrepieces in white, peach and green beneath hanging floral hoops", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-10", "Round table set with gold chargers beneath a tall white and peach centrepiece and hanging greenery at Abbots Court", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-11", "Reception room at Abbots Court with floral pillars at the far end, hanging floral hoops and fairy lights", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-12", "Reception tables at Abbots Court with gold chargers, chair sashes and hanging greenery hoops", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-13", "Wide view of the reception room at Abbots Court with tall centrepieces and hanging floral hoops", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-14", "Tables dressed with tall floral centrepieces and hanging greenery in the reception room at Abbots Court", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-15", "Round table at Abbots Court with terracotta napkins and a tall peach and white floral centrepiece", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-16", "Round table with rust napkins, woven chargers and a tall peach and white centrepiece beneath hanging lights at Abbots Court", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-17", "Place settings with black plates, gold chargers and cutlery beneath a tall centrepiece at Abbots Court", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-18", "Place settings at Abbots Court with terracotta napkins on woven chargers and a green table number", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-19", "Top table at Abbots Court with white florals and candles, the couple and their guests seated beneath a floral garland", "Abbots Court", "", ""),
+            ("venues/abbots-court/abbots-court-wedding-venue-winterborne-hire-and-styling-20", "Indoor ceremony in the barn at Abbots Court, with a greenery and white floral arch and petals along the aisle", "Abbots Court", "", ""),
+        ],
         considerations=[
             ("Your vision first", "Every design starts with your colours, flowers and style, then we fit it to the "
              "venue."),

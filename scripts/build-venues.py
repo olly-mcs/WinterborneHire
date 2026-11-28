@@ -76,6 +76,19 @@ def url(v):
     return f"{HUB}/{v['slug']}"
 
 
+def webp_size(path):
+    """Width and height of a WebP file, from its header (lossy VP8, lossless VP8L or extended VP8X)."""
+    with open(path, "rb") as f:
+        head = f.read(30)
+    kind = head[12:16]
+    if kind == b"VP8X":
+        return int.from_bytes(head[24:27], "little") + 1, int.from_bytes(head[27:30], "little") + 1
+    if kind == b"VP8L":
+        bits = int.from_bytes(head[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    return int.from_bytes(head[26:28], "little") & 0x3FFF, int.from_bytes(head[28:30], "little") & 0x3FFF
+
+
 def photo(spec, alt, sizes, cls="", priority=False, width=800):
     """A photo with 600/800/1200px copies: B/H specs are paths without an extension; T specs are testimonial JPGs."""
     base = "/images/" + re.sub(r"\.(jpe?g)$", "", spec, flags=re.I)
@@ -84,8 +97,10 @@ def photo(spec, alt, sizes, cls="", priority=False, width=800):
             raise SystemExit(f"missing image {base}-{w}.webp")
     load = ' fetchpriority="high"' if priority else ' loading="lazy"'
     c = f' class="{cls}"' if cls else ""
+    # the photo's own shape, so the page doesn't jump as photos load (CSS sets the size shown)
+    w, h = webp_size(os.path.join(ROOT, base.lstrip("/") + "-600.webp"))
     return (f'<img{c} src="{base}-{width}.webp" srcset="{base}-600.webp 600w, {base}-800.webp 800w, {base}-1200.webp 1200w" '
-            f'sizes="{sizes}" alt="{e(alt)}"{load} decoding="async">')
+            f'sizes="{sizes}" alt="{e(alt)}" width="{w}" height="{h}"{load} decoding="async">')
 
 
 def cta(heading, text):

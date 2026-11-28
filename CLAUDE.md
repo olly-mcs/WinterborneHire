@@ -246,7 +246,9 @@ or description there, not in the build scripts. Keep titles to about 60 characte
     (`testimonial()` / `gallery()` in `scripts/build-venues.py`): the couple's featured story on
     `our-testimonials.html` (else a "More kind words" review there), and every photo whose file name, alt text or
     testimonial names the venue (`ALIASES` adds other spellings). To add photos, put them on the site (or in the
-    venue's `weddings` list) and rebuild. No testimonial, no panel; no photos, no gallery. Photos open full screen
+    venue's `weddings` list) and rebuild. Photos supplied for a venue go in `images/venues/<slug>/`, named
+    `<venue>-wedding-venue-winterborne-hire-and-styling-<n>` with 600/800/1200px WebP copies, listed in order in its
+    `weddings` (Abbots Court: 20, photo 1 is also its hero). No testimonial, no panel; no photos, no gallery. Photos open full screen
     (`js/venues.js`).
   - 20 venues (Morden Lake removed, Symondsbury Tithe Barn added). Larmer Tree Gardens and Orchardleigh are `further=True`: an outlined pin on the map and a separate
     "Further afield" group on the hub. Venues with no photos yet use their drawing as the hero and skip the weddings grid.
