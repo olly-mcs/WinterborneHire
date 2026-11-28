@@ -36,7 +36,6 @@ def version(path):
 
 CSS = ('  <link href="/css/bespoke-product.css" rel="stylesheet" type="text/css">\n'
        f'  <link href="/css/venues.css?v={version("css/venues.css")}" rel="stylesheet" type="text/css">\n')
-JS = f'  <script src="/js/venues.js?v={version("js/venues.js")}" type="text/javascript" defer></script>\n'
 e = lambda s: html.escape(s, quote=True)
 
 
@@ -67,7 +66,7 @@ def page(title, desc, path, body):
     s = re.sub(r'  <script type="application/ld\+json" id="page-data">.*?</script>\n', "", s, flags=re.S)
     s = s.replace("</head>", NOINDEX + CSS + "</head>", 1)
     s = s.replace(' aria-current="page"', "").replace(" w--current", "")
-    return s + body + FOOT.replace("</body>", JS + "</body>", 1)
+    return s + body + FOOT
 
 
 def url(v):
@@ -100,10 +99,11 @@ def cta(heading, text):
 # ---------------- the hub ----------------
 
 def card(v):
-    pic = (photo(v["hero"][0], v["hero"][1], "(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw")
-           if v.get("hero") else f'<div class="vn-card-art">{venue_art.illustration(v["icon"])}</div>')
+    # every card leads with the venue's drawing; venues we have photos from get a small one in the corner
+    thumb = (f'<span class="vn-card-thumb">{photo(v["hero"][0], v["hero"][1], "120px", width=600)}</span>'
+             if v.get("hero") else "")
     return (f'<li class="vn-card"><a href="{url(v)}" class="vn-card-link">'
-            f'<div class="vn-card-media">{pic}<span class="vn-card-badge">{venue_art.illustration(v["icon"], cls="vn-badge-art")}</span></div>'
+            f'<div class="vn-card-media"><div class="vn-card-art">{venue_art.illustration(v["icon"])}</div>{thumb}</div>'
             f'<div class="vn-card-body"><h3 class="vn-card-name">{e(v["name"])}</h3>'
             f'<p class="vn-card-town">{e(v["town"])}, {e(v["county"])}</p>'
             f'<p class="vn-card-text">{e(v["card"])}</p>'
@@ -203,13 +203,11 @@ def venue(v, others):
     <h2 id="vn-about" class="vn-h2">About the venue</h2>
     <div class="vn-about">
       <div class="vn-about-text">
-        <div class="vn-about-art">{venue_art.illustration(v["icon"], f"Illustration of {name}")}</div>
         <dl class="vn-details">{details}</dl>
       </div>
-      <div class="vn-mapbox" data-map-src="https://maps.google.com/maps?q={q}&amp;z=14&amp;output=embed" data-map-title="Map of {e(name)}">
-        <p class="vn-mapbox-text">{e(v["map_query"])}</p>
-        <button type="button" class="hp-button hp-button-outline vn-map-load">Show the map</button>
-        <p class="vn-mapbox-note">Loads Google Maps, which may set its own cookies. <a href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">Open in Google Maps</a></p>
+      <div class="vn-mapbox is-loaded">
+        <iframe src="https://maps.google.com/maps?q={q}&amp;z=14&amp;output=embed" title="Map of {e(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <p class="vn-mapbox-note"><a href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">Open in Google Maps</a></p>
       </div>
     </div>
   </section>

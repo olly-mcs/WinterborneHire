@@ -205,21 +205,23 @@
   width: 62%;
 }
 
-.vn-card-badge {
+/* a small photo from a wedding there, in the corner of the drawing */
+.vn-card-thumb {
   position: absolute;
   right: 12px;
-  bottom: -26px;
-  width: 74px;
-  height: 58px;
-  padding: 4px;
-  border: 1px solid var(--vn-line);
-  border-radius: 50%;
-  background-color: #fff;
+  bottom: 12px;
+  width: 92px;
+  height: 69px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(30, 28, 24, 0.18);
 }
 
-.vn-badge-art {
+.vn-card-thumb img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .vn-card-body {
@@ -473,11 +475,6 @@
   align-items: start;
 }
 
-.vn-about-art {
-  width: 200px;
-  margin-bottom: 14px;
-}
-
 .vn-details {
   display: grid;
   gap: 14px;
@@ -512,19 +509,22 @@
 }
 
 .vn-mapbox.is-loaded {
+  gap: 0;
   padding: 0;
+}
+
+.vn-mapbox.is-loaded .vn-mapbox-note {
+  align-self: stretch;
+  max-width: none;
+  padding: 10px 14px;
+  background-color: #fff;
+  text-align: right;
 }
 
 .vn-mapbox iframe {
   width: 100%;
   height: 380px;
   border: 0;
-}
-
-.vn-mapbox-text {
-  margin: 0 !important;
-  font-family: Cinzel, serif;
-  font-size: 17px !important;
 }
 
 .vn-mapbox-note {
