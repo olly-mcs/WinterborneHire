@@ -1,0 +1,108 @@
+/* Venue banner: a short two-column link to Wedding Venues We've Styled (scripts/venue_links.py). It links this
+   file itself, so it is styled wherever it is placed. */
+.vb {
+  padding: 48px max(4vw, 20px);
+  background-color: #f6f3ee;
+}
+
+.vb .vb-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: stretch;
+  max-width: 920px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #e3d9d0;
+  background-color: #fff;
+  color: #3a3835;
+  text-decoration: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.vb .vb-inner:hover,
+.vb .vb-inner:focus-visible {
+  box-shadow: 0 12px 32px rgba(30, 28, 24, 0.1);
+}
+
+.vb .vb-map {
+  position: relative;
+  display: block;
+  min-height: 220px;
+  overflow: hidden;
+  background-color: #e4eef1;
+}
+
+.vb .vb-map img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 45%;
+  transition: transform 0.8s ease;
+}
+
+.vb .vb-inner:hover .vb-map img {
+  transform: scale(1.04);
+}
+
+.vb .vb-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px 36px;
+  font-family: Raleway, sans-serif;
+  text-align: left;
+}
+
+.vb .vb-title {
+  display: block;
+  font-family: Cinzel, serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.vb .vb-lead {
+  display: block;
+  color: #66605a;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.vb .vb-more {
+  display: block;
+  color: #8a5a44;
+  font-family: Cinzel, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 767px) {
+  .vb {
+    padding: 36px 20px;
+  }
+
+  .vb .vb-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .vb .vb-map {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .vb .vb-text {
+    padding: 22px 22px 26px;
+  }
+
+  .vb .vb-title {
+    font-size: 21px;
+  }
+}

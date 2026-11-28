@@ -2,8 +2,9 @@
 scripts/apply-page-meta.py, so they hold whatever a build script writes. Idempotent.
 
 - Footer: "Venues we've styled" at the top of the About us column.
-- Venue banner: map thumbnail on the left, title and synopsis on the right, linking to the venues page. Placed on
-  the pages in BANNER_PAGES, before the marker given for each (styles: "Venue banner" in css/site.css).
+- Venue banner: map snapshot on the left (images/venues-map-banner-*.webp, a still of the map taken 2026-11-28;
+  retake it if the map changes a lot), title and synopsis on the right, linking to the venues page. Placed on the
+  pages in BANNER_PAGES, before the marker given for each. It links css/venue-banner.css itself.
 """
 import hashlib
 import os
@@ -23,23 +24,22 @@ SYNOPSIS = ("From Minterne House to Pennsylvania Castle, explore our illustrated
             "we&#x27;ve styled weddings, with real photos, couples&#x27; own words and styling notes for each one.")
 
 
-def thumb_url():
-    path = os.path.join(ROOT, "images", "venues-map-thumb.svg")
-    if not os.path.exists(path):
-        return None
-    return "/images/venues-map-thumb.svg?v=" + hashlib.sha1(open(path, "rb").read()).hexdigest()[:8]
+def version(path):
+    return hashlib.sha1(open(os.path.join(ROOT, path), "rb").read()).hexdigest()[:8]
 
 
 def banner():
-    src = thumb_url()
-    if not src:
-        return ""
-    return ('<!-- venue-banner:start --><section class="vb" aria-labelledby="vb-title"><a href="' + HUB + '" class="vb-inner">'
-            f'<span class="vb-map"><img src="{src}" alt="Illustrated map of Dorset with the wedding venues we&#x27;ve styled" '
-            'width="812" height="672" loading="lazy" decoding="async"></span>'
+    img = "/images/venues-map-banner"
+    return ('<!-- venue-banner:start -->'
+            f'<link href="/css/venue-banner.css?v={version("css/venue-banner.css")}" rel="stylesheet" type="text/css">'
+            f'<section class="vb" aria-labelledby="vb-title"><a href="{HUB}" class="vb-inner">'
+            f'<span class="vb-map"><img src="{img}-800.webp" srcset="{img}-600.webp 600w, {img}-800.webp 800w, {img}-1200.webp 1200w" '
+            'sizes="(max-width: 767px) 100vw, 420px" alt="Illustrated map of Dorset with the wedding venues we&#x27;ve styled" '
+            'loading="lazy" decoding="async"></span>'
             f'<span class="vb-text"><span id="vb-title" class="vb-title">{TITLE}</span>'
             f'<span class="vb-lead">{SYNOPSIS}</span>'
-            '<span class="vb-more">Explore the map<span aria-hidden="true"> &rarr;</span></span></span></a></section><!-- venue-banner:end -->\n  ')
+            '<span class="vb-more">Explore the map<span aria-hidden="true"> &rarr;</span></span></span></a></section>'
+            '<!-- venue-banner:end -->\n  ')
 
 
 def process(page, rel):

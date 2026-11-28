@@ -62,7 +62,6 @@ VENUES = [
              "twice."),
         ],
         details=[("Setting", "Edwardian country house and landscaped gardens"),
-                 ("Ceremonies we've styled", "Outdoor ceremonies in the gardens, and ceremonies inside the house"),
                  ("From our showroom", "A short drive north of Dorchester")],
         planning=["Most couples come to see us around six months to a year before the wedding. We'll talk through "
                   "the house and how you'd like each space to feel, then design florals and choose hire pieces to suit.",
@@ -102,7 +101,6 @@ VENUES = [
              "out well against the pale walls."),
         ],
         details=[("Setting", "Georgian house and gardens"),
-                 ("Ceremonies we've styled", "Courtyard ceremonies, and ceremonies inside the house"),
                  ("From our showroom", "A few miles, just the other side of Dorchester")],
         planning=["As a recommended supplier we know how the venue runs on the day, including set-up and pack-down "
                   "times, so planning is straightforward.",
@@ -139,7 +137,6 @@ VENUES = [
             ("Palette", "White and green feel timeless here; soft colour works too, if it's kept to a few tones."),
         ],
         details=[("Setting", "17th-century castle on the Lulworth Estate"),
-                 ("Ceremonies we've styled", "Indoor ceremonies beneath the chandelier"),
                  ("From our showroom", "About half an hour east, towards Wareham")],
         planning=["Tell us which rooms you're using and your guest numbers, and we'll suggest how many aisle pieces "
                   "you need and which can move on to the reception afterwards."],
@@ -184,7 +181,6 @@ VENUES = [
              "venue in advance."),
         ],
         details=[("Setting", "Clifftop castle on the Isle of Portland"),
-                 ("Ceremonies we've styled", "Indoor ceremonies, with receptions in the castle"),
                  ("From our showroom", "About half an hour south, through Weymouth")],
         planning=["If you're planning from a distance, as Ben and Sophie were, we can do much of the planning by email "
                   "and video call, with a showroom visit when you're next in Dorset."],
@@ -294,7 +290,6 @@ VENUES = [
             ("Palette", "Soft peaches, whites and pinks glow against the green, and brighter colour looks at home too."),
         ],
         details=[("Setting", "Woodland subtropical gardens near the coast"),
-                 ("Ceremonies we've styled", "Outdoor ceremonies at the wooden gazebo"),
                  ("From our showroom", "About 15 minutes west, towards the coast")],
         planning=["As a recommended supplier we're familiar with the gardens. Bring your ideas to the showroom and "
                   "we'll show you pillars and arrangements that suit the gazebo."],
@@ -323,7 +318,6 @@ VENUES = [
             ("Close to us", "We're just a few miles away, so set-up is simple."),
         ],
         details=[("Setting", "Gardens around a historic wishing well"),
-                 ("Ceremonies we've styled", "Outdoor garden ceremonies"),
                  ("From our showroom", "A few minutes away, between Dorchester and Weymouth")],
         planning=["Come and see pillars and arrangements at our showroom and we'll talk through how they'll sit in "
                   "the garden."],
@@ -355,7 +349,6 @@ VENUES = [
             ("Delivery and set-up", "We deliver and install everything, ready for the day."),
         ],
         details=[("Setting", "Countryside farm venue with an outdoor ceremony gazebo"),
-                 ("Ceremonies we've styled", "Outdoor ceremonies"),
                  ("From our showroom", "About 15 minutes west")],
         planning=["As a recommended supplier we know the venue well. Visit the showroom and we'll talk through your "
                   "ceremony and how florals can carry on into the reception."],

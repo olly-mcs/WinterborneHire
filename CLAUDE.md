@@ -236,8 +236,8 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   - Drawings and the map are in `scripts/venue_art.py`. Kingston Maurward and Abbots Court are drawn from photos.
   - **Links to the venues page** (`scripts/venue_links.py`, run on every page by `apply-page-meta.py`): "Venues we've
     styled" at the top of the footer's About us column, and the venue banner (map thumbnail beside a title and
-    synopsis) on the pages in `BANNER_PAGES` (for now Our Services, above the badges). The thumbnail
-    `images/venues-map-thumb.svg` is written by `scripts/build-venues.py` from the map. The homepage hero has a
+    synopsis) on the pages in `BANNER_PAGES` (for now Our Services, above the badges). The map is a still snapshot,
+    `images/venues-map-banner-{600,800,1200}.webp`; styles in `css/venue-banner.css`, linked from the banner itself. The homepage hero has a
     "Venues we've styled" button, and the venue names in "Why couples choose Winterborne" link to their pages.
   - "Our showroom" on the map links to `/showroom`.
   - Each venue page has a testimonial and a "<Venue> Gallery", both pulled from the rest of the site at build time

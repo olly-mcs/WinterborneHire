@@ -118,7 +118,6 @@ def card(v):
 
 def hub():
     the_map = venue_art.venue_map(VENUES, url)
-    map_thumb(the_map)
     order = lambda v: v["name"].replace("The ", "")
     venues = sorted((v for v in VENUES if not v.get("further")), key=order)
     further = sorted((v for v in VENUES if v.get("further")), key=order)
@@ -401,18 +400,6 @@ def km(a, b):
 def nearby(v, n=3):
     """The venues we've styled closest to this one ("further afield" venues aren't ones we've styled)."""
     return sorted((o for o in VENUES if o is not v and not o.get("further")), key=lambda o: km(v, o))[:n]
-
-
-def map_thumb(svg):
-    """A still copy of the map for linking to the venues page from other pages (the venue banner,
-    scripts/venue_links.py): no names, links or hover, so it works as a plain image."""
-    svg = re.sub(r"<text\b.*?</text>", "", svg, flags=re.S)
-    svg = re.sub(r"</?a\b[^>]*>", "", svg)
-    svg = re.sub(r'<rect class="vm-hit"[^>]*/>', "", svg)
-    svg = re.sub(r"<title\b.*?</title>", "", svg, flags=re.S)
-    svg = svg.replace('<svg class="vm" ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
-    svg = re.sub(r' role="group" aria-labelledby="vm-title"', "", svg, count=1)
-    write("images/venues-map-thumb.svg", svg)
 
 
 if __name__ == "__main__":
