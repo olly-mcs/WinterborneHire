@@ -513,6 +513,13 @@ window.HIRE_ITEMS = [
   "max": 1
  },
  {
+  "id": "hire-small-props-other-props--twinkle-light-curtain",
+  "name": "Other Props: Twinkle Light Curtain",
+  "section": "Small Props",
+  "url": "/small-props/other-props",
+  "max": 1
+ },
+ {
   "id": "hire-seating-areas-chairs--peacock-chairs",
   "name": "Chairs: Peacock Chairs",
   "section": "Seating Areas",
@@ -672,54 +679,6 @@ window.HIRE_ITEMS = [
   "section": "Seating Areas",
   "url": "/seating-areas/rugs-and-runners",
   "max": 1
- },
- {
-  "id": "hire-large-props-extra-large-foliage-archway",
-  "name": "Extra Large Foliage Archway",
-  "section": "Large Props",
-  "url": "/large-prop-collection/extra-large-foliage-archway"
- },
- {
-  "id": "hire-large-props-english-garden-floral-urns-plinths",
-  "name": "Large Urns on Plinths",
-  "section": "Large Props",
-  "url": "/large-prop-collection/english-garden-floral-urns-plinths"
- },
- {
-  "id": "hire-large-props-6m-twinkle-light-curtain",
-  "name": "6m twinkle light curtain",
-  "section": "Large Props",
-  "url": "/large-prop-collection/6m-twinkle-light-curtain"
- },
- {
-  "id": "hire-large-props-crescent-moon-floral-backdrop",
-  "name": "Crescent Moon Floral Backdrop",
-  "section": "Large Props",
-  "url": "/large-prop-collection/crescent-moon-floral-backdrop"
- },
- {
-  "id": "hire-large-props-custom-pagoda-installation",
-  "name": "Custom Pagoda Installation",
-  "section": "Large Props",
-  "url": "/large-prop-collection/custom-pagoda-installation"
- },
- {
-  "id": "hire-large-props-xl-straight-pillars",
-  "name": "Floral Pillars",
-  "section": "Large Props",
-  "url": "/large-prop-collection/xl-straight-pillars"
- },
- {
-  "id": "hire-large-props-gold-metal-moongate",
-  "name": "Gold Metal Moongate",
-  "section": "Large Props",
-  "url": "/large-prop-collection/gold-metal-moongate"
- },
- {
-  "id": "hire-large-props-foliage-circular-arch",
-  "name": "Moongate Arch",
-  "section": "Large Props",
-  "url": "/large-prop-collection/foliage-circular-arch"
  }
 ];
 window.HIRE_SECTIONS = [
@@ -1242,6 +1201,11 @@ window.HIRE_SECTIONS = [
       "id": "hire-small-props-other-props--mirrored-gold-trolley",
       "name": "Mirrored Gold Trolley",
       "img": "/images/webflow-sized/small-props/mirrored-gold-metal-trolly-600.webp"
+     },
+     {
+      "id": "hire-small-props-other-props--twinkle-light-curtain",
+      "name": "Twinkle Light Curtain",
+      "img": "/images/webflow-sized/large-props/6m-twinkle-light-curtain-600.webp"
      }
     ]
    }

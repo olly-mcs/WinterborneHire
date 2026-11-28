@@ -13,8 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.winterbornehireandstyling.co.uk"
 
 # Not in the sitemap: the error page, mock-ups and prototypes, and pages hidden from the menu
-SKIP = {"404", "bridal-bouquets-delivery", "quote-builder", "large-props"}
-SKIP_FOLDERS = ("large-prop-collection/",)
+SKIP = {"404", "bridal-bouquets-delivery", "quote-builder"}
+SKIP_FOLDERS = ()
 
 
 DATES = os.path.join(ROOT, "data", "page-dates.json")

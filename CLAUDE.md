@@ -68,7 +68,9 @@ Florals) and the footer's Hire Collection list. Styles: `css/hire-collection.css
 - **Old URLs:** every old product page redirects (301) to the product it was merged into, or to its section if it's no
   longer hired. The build writes these into `netlify.toml` between `# hire-redirects:start` / `end`; don't edit them by
   hand. Old product pages are deleted by the build.
-- **Large Props** is hidden from the menu; its page and products are still live (built by `build-webflow-content.py`).
+- **Large Props** was retired on 2026-11-28: its pages are gone and each product 301-redirects to the Bespoke Florals
+  page that covers it (moongates, pillars, urns & plinths, arbors; `netlify.toml`, "Large Props"). The 6m twinkle light
+  curtain moved to Small Props > Other Props.
 - **Florals & Foliage** is gone (Bespoke Florals covers it). Each old product redirects to its closest Bespoke
   Florals product, or `/bespoke-florals` where there's no match (`netlify.toml`).
 - `js/hire-items.js` (written by the build) names the hire products and options for the wish list; no stock count or
@@ -80,9 +82,8 @@ Florals) and the footer's Hire Collection list. Styles: `css/hire-collection.css
 The Webflow CMS exports (CSV) were converted to `data/webflow-content.json`: Florals & Foliage, Signage, Rugs & Runners,
 Large Props, Small Props, Table Decor, Furniture, the Faux Florals gallery and the older testimonials. `scripts/build-webflow-content.py` builds from it:
 
-- the Large Props product grid and its product pages (`/large-prop-collection/<slug>`), between
-  `<!-- products:start -->` / `<!-- products:end -->` markers (the rest of the hire collection is built from
-  `scripts/hire_products.py`, above; the photos still come from `images/webflow-sized/`);
+- no product pages any more (`COLLECTIONS` is empty since Large Props was retired); the hire collection is built from
+  `scripts/hire_products.py`, above, and its photos still come from `images/webflow-sized/`;
 - the "More kind words" section on `our-testimonials.html` (between `kind-words` markers).
 
 Images: `scripts/fetch-webflow-images.mjs` saves them from Webflow's CDN into `images/webflow/`; the build uses a saved
@@ -210,7 +211,7 @@ header for `/*` in `netlify.toml`. Keep `robots.txt` allowing everything, or cra
 ## SEO
 
 **Sitemap and robots:** `scripts/build-sitemap.py` writes `sitemap.xml` (every published page except the 404, the shop
-mock-up, the quote builder and Large Props) and `robots.txt` (allows everything and points to the sitemap). Run it after
+mock-up and the quote builder, which are also noindex) and `robots.txt` (allows everything and points to the sitemap). Run it after
 adding or removing pages. The Blog and Gallery pages are retired for now and redirect to the homepage
 (`netlify.toml`); the Elfsight widget has been removed from every page.
 

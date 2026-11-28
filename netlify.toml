@@ -36,6 +36,68 @@
   to = "/wedding-venues.html"
   status = 200
 
+# Large Props (retired 2026-11-28): each product goes to the Bespoke Florals page that now covers it; the twinkle
+# light curtain moved to Small Props > Other Props
+[[redirects]]
+  from = "/large-props"
+  to = "/bespoke-florals"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/large-prop-collection"
+  to = "/bespoke-florals"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/large-prop-collection/gold-metal-moongate"
+  to = "/bespoke-florals/the-ceremony/moongates"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/large-prop-collection/crescent-moon-floral-backdrop"
+  to = "/bespoke-florals/the-ceremony/moongates"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/large-prop-collection/foliage-circular-arch"
+  to = "/bespoke-florals/the-ceremony/moongates"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/large-prop-collection/xl-straight-pillars"
+  to = "/bespoke-florals/the-ceremony/pillars"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/large-prop-collection/english-garden-floral-urns-plinths"
+  to = "/bespoke-florals/the-ceremony/urns-and-plinths"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/large-prop-collection/custom-pagoda-installation"
+  to = "/bespoke-florals/installations/arbors"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/large-prop-collection/extra-large-foliage-archway"
+  to = "/bespoke-florals/installations/arbors"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/large-prop-collection/6m-twinkle-light-curtain"
+  to = "/small-props/other-props"
+  status = 301
+  force = true
+
 # Hire collection changes (see CLAUDE.md, "Hire collection"): the section pages and the old product URLs are in
 # the hire-redirects block at the end of this file.
 
@@ -114,7 +176,7 @@
 
 [[redirects]]
   from = "/large-props-filter-test"
-  to = "/large-props"
+  to = "/bespoke-florals"
   status = 301
 
 [[redirects]]

@@ -66,7 +66,7 @@ def modified(page, rel):
     return stored["date"] if stored.get("key") == _sitemap.content_key(page) else date.today().isoformat()
 
 
-HIRE_SECTIONS = ("table-decor", "signage", "small-props", "seating-areas", "large-prop-collection")
+HIRE_SECTIONS = ("table-decor", "signage", "small-props", "seating-areas")
 
 
 def text_of(fragment):
@@ -129,7 +129,7 @@ def main_image(page):
 def service_type(rel):
     if rel.startswith("bespoke-florals"):
         return "Bespoke faux wedding florals"
-    if rel.split("/")[0] in HIRE_SECTIONS or rel in ("wedding-prop-hire-collection", "large-props"):
+    if rel.split("/")[0] in HIRE_SECTIONS or rel == "wedding-prop-hire-collection":
         return "Wedding prop hire"
     if rel == "dorset-wedding-styling":
         return "Wedding styling"

@@ -13,14 +13,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, "data", "webflow-content.json"), encoding="utf-8"))
 e = html.escape
 
-# Large Props, the one hire page still built from the Webflow data (hidden from the menu). The rest of the hire
-# collection (Table Decor, Signage, Small Props, Seating Areas) is built by scripts/build-bespoke-florals.py from
-# scripts/hire_products.py. "sources" lists the data/webflow-content.json collections a page combines (default: its own key).
-COLLECTIONS = {
-    "large-props": {"page": "large-props.html", "title": "Large Props", "label": "large props",
-                    "url": "large-prop-collection",
-                    "tabs": {"All": None, "Archways": "Archways", "Moongates": "Moongates", "Other Decor": "Other Decor"}},
-}
+# Large Props was the last hire page built from the Webflow data. It was retired on 2026-11-28: its products redirect
+# to the matching Bespoke Florals pages and the twinkle light curtain moved to Small Props > Other Props (netlify.toml,
+# "Large Props"). The rest of the hire collection is built by scripts/build-bespoke-florals.py from scripts/hire_products.py.
+COLLECTIONS = {}
 
 
 def collection_items(col):

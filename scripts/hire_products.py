@@ -251,14 +251,17 @@ SECTIONS = [
              dict(slug="other-props", name="Other Props", tag="The little extras that finish the look.",
                   about=["Lots of little extras to style your venue, from the welcome table to the dance floor.",
                          "Choose from log slices, handmade wooden crates, a vintage galvanised tub, glass demijohns and "
-                         "vintage flagons, vintage wooden shelving, gold and silver disco balls and a mirrored gold trolley."],
+                         "vintage flagons, vintage wooden shelving, gold and silver disco balls, a mirrored gold trolley and "
+                         "a 6m twinkle light curtain: a sparkling backdrop for the top table or dance floor, or a quick way "
+                         "to hide a plain wall."],
                   variants=[V("Log Slices", "wf:small-props/log-slices"),
                             V("Wooden Crates", "wf:small-props/handmade-wooden-crates"),
                             V("Galvanised Tub", "wf:small-props/vintage-galvanished-tub"),
                             V("Demijohns", "wf:small-props/glass-demijohns", "wf:small-props/vintage-flagons-demijons"),
                             V("Wooden Shelving", "wf:small-props/vintage-wooden-shelving"),
                             V("Disco Balls", "wf:small-props/disco-balls", "wf:small-props/gold-disco-balls"),
-                            V("Mirrored Gold Trolley", "wf:small-props/mirrored-gold-metal-trolly")],
+                            V("Mirrored Gold Trolley", "wf:small-props/mirrored-gold-metal-trolly"),
+                            V("Twinkle Light Curtain", "wf:large-props/6m-twinkle-light-curtain")],
                   old=["log-slices", "handmade-wooden-crates", "vintage-galvanished-tub", "glass-demijohns",
                        "vintage-flagons-demijons", "vintage-wooden-shelving", "disco-balls", "gold-disco-balls",
                        "mirrored-gold-metal-trolly"]),
@@ -354,7 +357,8 @@ MAX_QTY = {
     "small-props/lanterns": {"Gold Geometric": 12, "Gold": 8, "Star": 5, "Moroccan": 12, "Handmade Wooden": 10,
                              "Black Square Cylinders": 30, "Floor-Standing Glass": 50},
     "small-props/other-props": {"Log Slices": 20, "Wooden Crates": 10, "Galvanised Tub": 1, "Demijohns": 5,
-                                "Wooden Shelving": 1, "Disco Balls": 5, "Mirrored Gold Trolley": 1},
+                                "Wooden Shelving": 1, "Disco Balls": 5, "Mirrored Gold Trolley": 1,
+                                "Twinkle Light Curtain": 1},
     "seating-areas/chairs": {"Peacock Chairs": 4, "Cane Armchair": 4, "*": 1},
     "seating-areas/tables": 1, "seating-areas/rugs-and-runners": 1,
 }

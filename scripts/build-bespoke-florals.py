@@ -987,8 +987,7 @@ write("netlify.toml", toml)
 print(f"built {len(HIRE_SECTIONS) + 1} hire collection pages and {hire_built} hire products; "
       f"{len(hire_redirects)} old product URLs redirect; removed {removed_files} old product pages")
 
-# the hire products and their options, for the wish list (js/wishlist.js), plus the Large Props pages (hidden from
-# the menu, built by scripts/build-webflow-content.py)
+# the hire products and their options, for the wish list (js/wishlist.js)
 hire_items = []
 for s in HIRE_SECTIONS:
     for p in s["products"]:
@@ -996,9 +995,6 @@ for s in HIRE_SECTIONS:
             label = WISH_LABEL.get(f'{s["slug"]}/{p["slug"]}', p["name"])
             hire_items.append(dict(id=v["id"], name=label + ("" if len(p["variants"]) == 1 else f': {v["name"]}'),
                                    section=s["name"], url=hire_url(s, p), max=hire_max(s["slug"], p["slug"], v["name"])))
-_wf = json.load(open(os.path.join(ROOT, "data", "webflow-content.json"), encoding="utf-8"))
-hire_items += [dict(id=f'hire-large-props-{i["slug"]}', name=i["name"].strip(), section="Large Props",
-                    url=f'/large-prop-collection/{i["slug"]}') for i in _wf["large-props"]]
 
 
 def quick_look(spec, tag, about):
