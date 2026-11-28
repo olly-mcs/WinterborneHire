@@ -30,6 +30,12 @@
   to = "/bespoke-florals/installations.html"
   status = 200
 
+# Wedding Venues We've Styled (test pages): the hub shares its name with the folder of venue pages
+[[redirects]]
+  from = "/wedding-venues"
+  to = "/wedding-venues.html"
+  status = 200
+
 # Hire collection changes (see CLAUDE.md, "Hire collection"): the section pages and the old product URLs are in
 # the hire-redirects block at the end of this file.
 

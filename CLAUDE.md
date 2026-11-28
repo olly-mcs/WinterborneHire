@@ -227,6 +227,18 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   spacing (rules at the end of `css/bespoke-florals.css`).
 - Titles about 60 characters and meta descriptions 70-160. Product pages get them from `seo_title` / `seo_description`
   in `scripts/build-webflow-content.py`; Bespoke Florals pages from `page()` / `meta_description` in its build script.
+- **Wedding Venues We've Styled (test pages, 2026-11-28):** `/wedding-venues` (illustrated map of Dorset plus a grid
+  of venues) and `/wedding-venues/<slug>` ("Wedding Styling at <venue>"). They carry a robots noindex, aren't in the
+  sitemap (`SKIP` in `scripts/build-sitemap.py`) and aren't linked from the menu.
+  - Content is in `scripts/venues_data.py`: copy, photos, address, map pin, drawing and where it sits on the map.
+    Addresses marked `check=True` need confirming with the venue before going live.
+  - Drawings and the map are in `scripts/venue_art.py`. Kingston Maurward and Abbots Court are drawn from photos.
+  - County outlines are in `data/dorset-map.json`, projected from the ceremonial counties boundaries
+    (evansd/uk-ceremonial-counties; OS data, Crown copyright, credited under the map).
+  - The Google map on each venue page loads only when clicked (`js/venues.js`), because Google Maps sets its own
+    cookies.
+  - Build with `python3 scripts/build-venues.py`. To publish: drop `NOINDEX` there, remove the sitemap skip, and add a
+    menu link.
 - Technical SEO pass (`scripts/seo_tech.py`, run last by `scripts/apply-page-meta.py` on every build, 2026-11-16):
   - **Structured data:** the full LocalBusiness block only on the homepage, Contact and Showroom. Every other page gets
     its own `page-data` block: WebPage plus BreadcrumbList, and a Service on florals, hire and styling pages, linked to

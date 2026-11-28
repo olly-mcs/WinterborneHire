@@ -1,0 +1,661 @@
+/* Wedding Venues We've Styled (scripts/build-venues.py): the illustrated map, the venue grid and each venue page */
+.vn {
+  --vn-ink: #3a3835;
+  --vn-muted: #66605a;
+  --vn-line: #e3d9d0;
+  --vn-cream: #faf6f0;
+  --vn-peach: #e59775;
+  --vn-sage: #898c6b;
+  display: block;
+  color: var(--vn-ink);
+  font-family: Raleway, sans-serif;
+}
+
+.vn-h1 {
+  margin: 0 0 14px;
+  font-family: Cinzel, serif;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.vn-h2 {
+  margin: 0 0 20px;
+  font-family: Cinzel, serif;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.vn p {
+  max-width: 68ch;
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.vn-lede {
+  color: #474747;
+  font-size: 17px;
+}
+
+/* ---------- hub ---------- */
+.vn-intro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 56px max(4vw, 20px) 28px;
+  text-align: center;
+}
+
+.vn-intro .vn-lede {
+  margin: 0 auto;
+}
+
+.vn-map {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 max(4vw, 20px);
+}
+
+.vn-map-scroll {
+  overflow: hidden;
+  border: 1px solid var(--vn-line);
+  border-radius: 4px;
+  background-color: #e4eef1;
+}
+
+.vm {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vm-county {
+  font: 600 15px Raleway, sans-serif;
+  letter-spacing: 0.4em;
+  fill: #b8b1a7;
+}
+
+.vm-town {
+  font: 600 8.5px Raleway, sans-serif;
+  letter-spacing: 0.14em;
+  fill: #7d766e;
+}
+
+.vm-showroom text {
+  font: 700 8.5px Raleway, sans-serif;
+  letter-spacing: 0.14em;
+  fill: #5d6046;
+}
+
+.vm-name {
+  font: 700 9.5px Raleway, sans-serif;
+  letter-spacing: 0.12em;
+  fill: #3a3835;
+  transition: fill 0.2s ease;
+}
+
+.vm-venue {
+  cursor: pointer;
+}
+
+.vm-art {
+  transition: transform 0.25s ease;
+}
+
+.vm-venue:hover .vm-art,
+.vm-venue:focus-visible .vm-art {
+  transform: translateY(-3px);
+}
+
+.vm-venue:hover .vm-name,
+.vm-venue:focus-visible .vm-name {
+  fill: #b5603f;
+}
+
+.vm-venue:hover .vm-pin,
+.vm-venue:focus-visible .vm-pin {
+  r: 6.5;
+}
+
+.vm-venue:focus {
+  outline: none;
+}
+
+.vm-venue:focus-visible .vm-name {
+  text-decoration: underline;
+}
+
+.vn-map-note {
+  margin: 10px 0 0 !important;
+  color: var(--vn-muted);
+  font-size: 12px !important;
+}
+
+/* phones: let the map be wide enough to read, and scroll it sideways */
+@media screen and (max-width: 767px) {
+  .vn-map-scroll {
+    overflow-x: auto;
+  }
+
+  .vm {
+    width: 760px;
+    max-width: none;
+  }
+}
+
+.vn-all {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 64px max(4vw, 20px) 24px;
+}
+
+.vn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vn-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--vn-line);
+  background-color: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.vn-card-link:hover,
+.vn-card-link:focus-visible {
+  box-shadow: 0 10px 28px rgba(30, 28, 24, 0.12);
+  transform: translateY(-2px);
+}
+
+.vn-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--vn-cream);
+}
+
+.vn-card-media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vn-card-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.vn-card-art .vn-art {
+  width: 62%;
+}
+
+.vn-card-badge {
+  position: absolute;
+  right: 12px;
+  bottom: -26px;
+  width: 74px;
+  height: 58px;
+  padding: 4px;
+  border: 1px solid var(--vn-line);
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.vn-badge-art {
+  width: 100%;
+  height: 100%;
+}
+
+.vn-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 22px 24px;
+}
+
+.vn-card-name {
+  margin: 0 72px 4px 0;
+  font-family: Cinzel, serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.vn-card-town {
+  margin: 0 0 12px !important;
+  color: var(--vn-muted);
+  font-size: 13px !important;
+  letter-spacing: 0.04em;
+}
+
+.vn-card-text {
+  flex: 1;
+  font-size: 15px !important;
+}
+
+.vn-card-more {
+  color: #8a5a44;
+  font-size: 13.5px;
+  text-decoration: underline;
+}
+
+.vn-cta {
+  margin-top: 56px;
+  padding: 64px max(4vw, 20px);
+  border-top: 1px solid var(--vn-line);
+  background-color: var(--vn-cream);
+  text-align: center;
+}
+
+.vn-cta-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.vn-cta p {
+  margin: 0 auto 22px;
+}
+
+.vn-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ---------- a venue ---------- */
+.vn-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px max(4vw, 20px) 56px;
+}
+
+.vn-where {
+  margin: 0 0 22px !important;
+  color: var(--vn-muted);
+  font-size: 13px !important;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.vn-hero-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.vn-hero-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--vn-line);
+  background-color: var(--vn-cream);
+}
+
+.vn-hero-art .vn-art {
+  width: 70%;
+}
+
+.vn-section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 56px max(4vw, 20px);
+}
+
+.vn-tint {
+  max-width: none;
+  background-color: var(--vn-cream);
+}
+
+.vn-tint > * {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.vn-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.vn-quote {
+  margin: 0;
+  padding: 26px 28px;
+  border-left: 3px solid var(--vn-peach);
+  background-color: var(--vn-cream);
+}
+
+.vn-quote blockquote {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.vn-quote blockquote p {
+  margin: 0;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.vn-quote figcaption {
+  font-family: Cinzel, serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.vn-quote figcaption a {
+  color: inherit;
+}
+
+.vn-weds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vn-wed-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.vn-wed-media {
+  aspect-ratio: 4 / 5;
+  margin-bottom: 12px;
+  overflow: hidden;
+  background-color: var(--vn-cream);
+}
+
+.vn-wed-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.vn-wed-link:hover .vn-wed-media img {
+  transform: scale(1.03);
+}
+
+.vn-wed-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #d9c6b9;
+}
+
+.vn-wed-art .vn-art {
+  width: 70%;
+}
+
+.vn-wed-title {
+  margin: 0 0 2px !important;
+  font-family: Cinzel, serif;
+  font-size: 15px !important;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.vn-wed-text {
+  margin: 0 !important;
+  color: var(--vn-muted);
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.vn-cons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vn-con {
+  padding: 24px;
+  border: 1px solid var(--vn-line);
+  background-color: #fff;
+}
+
+.vn-con-title {
+  margin: 0 0 10px;
+  font-family: Cinzel, serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vn-con p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.vn-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.vn-about-art {
+  width: 200px;
+  margin-bottom: 14px;
+}
+
+.vn-details {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.vn-details dt {
+  color: var(--vn-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vn-details dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.vn-mapbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 340px;
+  padding: 24px;
+  border: 1px solid var(--vn-line);
+  background-color: #eef3f4;
+  text-align: center;
+}
+
+.vn-mapbox.is-loaded {
+  padding: 0;
+}
+
+.vn-mapbox iframe {
+  width: 100%;
+  height: 380px;
+  border: 0;
+}
+
+.vn-mapbox-text {
+  margin: 0 !important;
+  font-family: Cinzel, serif;
+  font-size: 17px !important;
+}
+
+.vn-mapbox-note {
+  margin: 0 !important;
+  color: var(--vn-muted);
+  font-size: 13px !important;
+}
+
+.vn-mapbox-note a,
+.vn-back {
+  color: #8a5a44;
+}
+
+.vn-plan .vn-buttons {
+  justify-content: flex-start;
+}
+
+.vn-more-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.vn-more-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--vn-line);
+  color: inherit;
+  font-family: Cinzel, serif;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.vn-more-link:hover,
+.vn-more-link:focus-visible {
+  border-color: var(--vn-peach);
+}
+
+.vn-more-art {
+  flex: none;
+  width: 64px;
+  height: 50px;
+}
+
+.vn-back {
+  font-size: 15px;
+}
+
+.vn :focus-visible {
+  outline: 2px solid var(--vn-peach);
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 991px) {
+  .vn-hero,
+  .vn-cols,
+  .vn-about {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .vn-weds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .vn-weds {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-art,
+  .vn-card-link,
+  .vn-wed-media img {
+    transition: none;
+  }
+}
+
+/* layout fixes: crop photos to their frames; text reads left (the site's base styles centre it) */
+.vn-card-media,
+.vn-wed-media,
+.vn-hero-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.vn-card-media > img,
+.vn-wed-media img {
+  position: absolute;
+  inset: 0;
+}
+
+.vn-section,
+.vn-hero,
+.vn-card-body,
+.vn-con,
+.vn-about,
+.vn-quote,
+.vn-wed {
+  text-align: left;
+}
+
+.vn-section p,
+.vn-hero p {
+  margin-left: 0;
+}
+
+.vm-venue,
+.vm-venue text {
+  text-decoration: none;
+}
+
+.vn p,
+.vn h1,
+.vn h2,
+.vn h3,
+.vn dl {
+  text-align: inherit;
+}
+
+.vn-intro,
+.vn-cta {
+  text-align: center;
+}
