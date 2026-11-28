@@ -111,7 +111,9 @@ def card(v):
 
 
 def hub():
-    venues = sorted(VENUES, key=lambda v: v["name"].replace("The ", ""))
+    order = lambda v: v["name"].replace("The ", "")
+    venues = sorted((v for v in VENUES if not v.get("further")), key=order)
+    further = sorted((v for v in VENUES if v.get("further")), key=order)
     body = f'''  <main class="vn">
   <section class="vn-intro">
     <h1 class="vn-h1">{e(HUB_NAME)}</h1>
@@ -126,6 +128,12 @@ def hub():
   <section class="vn-all" aria-labelledby="vn-all-title">
     <h2 id="vn-all-title" class="vn-h2">All the venues we've styled</h2>
     <ul class="vn-grid" role="list">{"".join(card(v) for v in venues)}</ul>
+  </section>
+  <section class="vn-all vn-further" aria-labelledby="vn-further-title">
+    <h2 id="vn-further-title" class="vn-h2">Further afield</h2>
+    <p>We style weddings across Dorset and the surrounding counties. These are venues a little further away that we'd
+      love to style.</p>
+    <ul class="vn-grid" role="list">{"".join(card(v) for v in further)}</ul>
   </section>
 {cta("Planning a wedding at one of these venues?", "Come and see our florals and hire pieces at the showroom near Dorchester, and we'll talk through how we'd style your venue.")}  </main>
 '''
@@ -153,13 +161,19 @@ def venue(v, others):
         cite = f'<a href="{link}">{e(who)}</a>' if link else e(who)
         quote = f'<figure class="vn-quote"><blockquote><p>{e(q)}</p></blockquote><figcaption>{cite}</figcaption></figure>'
     weddings = [wedding_card(w) for w in v["weddings"][:4]]
-    if len(weddings) < 4:
+    if weddings and len(weddings) < 4:
         weddings.append(f'<li class="vn-wed vn-wed-next"><a href="/showroom" class="vn-wed-link"><div class="vn-wed-media vn-wed-art">'
                         f'{venue_art.illustration(v["icon"])}</div><p class="vn-wed-title">Your wedding at {e(v["short"])}?</p>'
                         f'<p class="vn-wed-text">Book a showroom visit and we\'ll start planning.</p></a></li>')
     considerations = "".join(f'<li class="vn-con"><h3 class="vn-con-title">{e(t)}</h3><p>{e(p)}</p></li>' for t, p in v["considerations"])
     details = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in [("Address", v["address"])] + v["details"])
     q = quote_plus(v["map_query"])
+    # photos of weddings at the venue, when the site has some
+    weddings_section = (f'''  <section class="vn-section" aria-labelledby="vn-weds">
+    <h2 id="vn-weds" class="vn-h2">Weddings at {e(name)}</h2>
+    <ul class="vn-weds" role="list">{"".join(weddings)}</ul>
+  </section>
+''' if weddings else "")
     more = "".join(f'<li><a href="{url(o)}" class="vn-more-link">{venue_art.illustration(o["icon"], cls="vn-more-art")}'
                    f'<span>{e(o["name"])}</span></a></li>' for o in others)
     body = f'''  <main class="vn">
@@ -175,17 +189,13 @@ def venue(v, others):
   <section class="vn-section vn-experience" aria-labelledby="vn-exp">
     <div class="vn-cols">
       <div>
-        <h2 id="vn-exp" class="vn-h2">Our experience at {e(name)}</h2>
+        <h2 id="vn-exp" class="vn-h2">{"Styling a wedding at" if v.get("further") else "Our experience at"} {e(name)}</h2>
         {"".join(f"<p>{e(p)}</p>" for p in v["experience"])}
       </div>
       {quote}
     </div>
   </section>
-  <section class="vn-section" aria-labelledby="vn-weds">
-    <h2 id="vn-weds" class="vn-h2">Weddings at {e(name)}</h2>
-    <ul class="vn-weds" role="list">{"".join(weddings)}</ul>
-  </section>
-  <section class="vn-section vn-tint" aria-labelledby="vn-cons">
+{weddings_section}  <section class="vn-section vn-tint" aria-labelledby="vn-cons">
     <h2 id="vn-cons" class="vn-h2">Styling considerations</h2>
     <ul class="vn-cons" role="list">{considerations}</ul>
   </section>

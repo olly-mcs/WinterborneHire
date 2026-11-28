@@ -233,6 +233,12 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   - Content is in `scripts/venues_data.py`: copy, photos, address, map pin, drawing and where it sits on the map.
     Addresses marked `check=True` need confirming with the venue before going live.
   - Drawings and the map are in `scripts/venue_art.py`. Kingston Maurward and Abbots Court are drawn from photos.
+  - 20 venues. Larmer Tree Gardens and Orchardleigh are `further=True`: an outlined pin on the map and a separate
+    "Further afield" group on the hub. Venues with no photos yet use their drawing as the hero and skip the weddings grid.
+  - Map labels: each venue's `label=(x, y)` places its drawing and name. The dotted lines are drawn first, under
+    everything, and stop short of their own drawing and name (`leader()` / `label_box()`); trees keep off them. When
+    moving a label, keep every line clear of other drawings, names, pins and town labels (town label sides are the
+    last field in `TOWNS`).
   - County outlines are in `data/dorset-map.json`, projected from the ceremonial counties boundaries
     (evansd/uk-ceremonial-counties; OS data, Crown copyright, credited under the map).
   - The Google map on each venue page loads only when clicked (`js/venues.js`), because Google Maps sets its own

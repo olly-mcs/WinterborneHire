@@ -5,6 +5,7 @@ filter (defs below) wobbles the lines so they read as hand drawn. Kingston Maurw
 photos of the houses; the others are simpler impressions of each venue.
 """
 import json
+import re
 import math
 import os
 import random
@@ -189,8 +190,139 @@ def manor():
             + tree(6, 86, .8) + tree(116, 86, .8, "#5f8452"))
 
 
+def mapperton():
+    # a Jacobean manor in honey stone: three gables with finials, mullioned windows, a terraced garden in front
+    stone, roof = "#e3cd98", "#8f8478"
+    gable = lambda x: (f'<polygon points="{x - 13},40 {x},20 {x + 13},40" fill="{stone}" {LINE}/>'
+                       f'<line x1="{x}" y1="20" x2="{x}" y2="14" {LINE}/><circle cx="{x}" cy="13" r="1.6" fill="{INK}"/>')
+    return (ground(58)
+            + f'<rect x="12" y="38" width="96" height="47" fill="{stone}" {LINE}/>'
+            + f'<polygon points="10,40 18,30 102,30 110,40" fill="{roof}" {LINE}/>'
+            + gable(30) + gable(60) + gable(90)
+            + windows([30, 60, 90], 28, 6, 8, sash=False)
+            + "".join(f'<rect x="{x - 8}" y="{y}" width="16" height="10" fill="#4e5862" stroke="#f4efe4" stroke-width="1"/>'
+                      f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y + 10}" stroke="#f4efe4" stroke-width="1"/>'
+                      for x in (30, 90) for y in (46, 64))
+            + f'<path d="M54,85 V68 a6,6 0 0 1 12,0 V85 Z" fill="#7d5a44" {LINE}/>'
+            + f'<rect x="4" y="82" width="112" height="4" fill="#b7c98a" {LINE}/>'
+            + "".join(f'<path d="M{x},82 q-3,-9 0,-14 q3,5 0,14 Z" fill="#4f7a4a"/>' for x in (8, 112)))
+
+
+def farmhouse():
+    # Hope Farm: a stone farmhouse with a timber barn beside it
+    return (ground(58)
+            + f'<rect x="10" y="44" width="50" height="41" fill="#ddcfb2" {LINE}/>'
+            + f'<polygon points="6,46 35,24 64,46" fill="#7b6a58" {LINE}/>'
+            + f'<rect x="44" y="16" width="7" height="20" fill="#ddcfb2" {LINE}/>'
+            + windows([22, 48], 52, 7, 9) + windows([22, 48], 68, 7, 9)
+            + f'<path d="M30,85 V66 h10 V85 Z" fill="#6f8f5a" {LINE}/>'
+            + f'<rect x="64" y="52" width="46" height="33" fill="#9a6b45" {LINE}/>'
+            + f'<polygon points="60,54 87,36 114,54" fill="#5d5a57" {LINE}/>'
+            + "".join(f'<line x1="{x}" y1="54" x2="{x}" y2="85" stroke="{INK}" stroke-width=".7"/>' for x in (72, 80, 94, 102))
+            + f'<rect x="80" y="62" width="14" height="23" fill="#c9a77d" {LINE}/>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="1.4" fill="#f2c14e"/>' for x, y in ((64, 52), (72, 49), (80, 46), (88, 44), (96, 46), (104, 49))))
+
+
+def townhouse():
+    # Upwey House: a classic stone house with a porch, sash windows and a garden wall
+    stone = "#eae1cc"
+    return (ground(56)
+            + f'<rect x="22" y="30" width="76" height="55" fill="{stone}" {LINE}/>'
+            + f'<polygon points="18,32 32,18 88,18 102,32" fill="#6d6a69" {LINE}/>'
+            + f'<rect x="30" y="8" width="7" height="14" fill="{stone}" {LINE}/><rect x="83" y="8" width="7" height="14" fill="{stone}" {LINE}/>'
+            + windows([36, 60, 84], 38, 8, 14) + windows([36, 84], 60, 8, 16)
+            + f'<polygon points="50,62 60,54 70,62" fill="{stone}" {LINE}/>'
+            + f'<rect x="54" y="62" width="12" height="23" fill="#5f7686" {LINE}/>'
+            + f'<rect x="4" y="74" width="18" height="11" fill="#d9cbb0" {LINE}/><rect x="98" y="74" width="18" height="11" fill="#d9cbb0" {LINE}/>'
+            + "".join(f'<circle cx="{x}" cy="72" r="4" fill="#6f8f5a" {LINE}/>' for x in (10, 110)))
+
+
+def villa():
+    # The Italian Villa: terracotta roofs, a belvedere tower, arched windows and cypress trees
+    render, tile = "#f1e4c8", "#c06a45"
+    cypress = lambda x, h: f'<path d="M{x},86 C{x - 6},{86 - h / 2} {x - 2},{86 - h} {x},{86 - h - 4} C{x + 2},{86 - h} {x + 6},{86 - h / 2} {x},86 Z" fill="#4f6e45" {LINE}/>'
+    arch = lambda x, y, w, h: f'<path d="M{x - w / 2},{y + h} V{y + w / 2} a{w / 2},{w / 2} 0 0 1 {w},0 V{y + h} Z" fill="#5f7686"/>'
+    return (ground(58)
+            + f'<rect x="18" y="44" width="84" height="41" fill="{render}" {LINE}/>'
+            + f'<polygon points="14,46 24,38 96,38 106,46" fill="{tile}" {LINE}/>'
+            + f'<rect x="46" y="16" width="22" height="30" fill="{render}" {LINE}/>'
+            + f'<polygon points="42,18 57,9 72,18" fill="{tile}" {LINE}/>'
+            + arch(52, 22, 4, 12) + arch(62, 22, 4, 12)
+            + "".join(arch(x, 52, 7, 13) for x in (28, 40, 80, 92))
+            + f'<path d="M50,85 V66 h20 V85" fill="none" {LINE}/>' + "".join(arch(x, 66, 5, 19) for x in (55, 65))
+            + cypress(8, 46) + cypress(112, 52))
+
+
+def courtyard():
+    # Kingston Country Courtyard: Purbeck stone barns around a courtyard, with the sea beyond
+    stone, roof = "#d9cfbd", "#7b746c"
+    return (f'<path d="M0,40 Q30,36 60,40 T120,38 V50 H0 Z" fill="#c9dbe0"/>'
+            + ground(58)
+            + f'<rect x="6" y="50" width="40" height="35" fill="{stone}" {LINE}/><polygon points="2,52 26,38 50,52" fill="{roof}" {LINE}/>'
+            + f'<rect x="74" y="50" width="40" height="35" fill="{stone}" {LINE}/><polygon points="70,52 94,38 118,52" fill="{roof}" {LINE}/>'
+            + f'<rect x="38" y="60" width="44" height="25" fill="{stone}" {LINE}/><polygon points="34,62 60,48 86,62" fill="{roof}" {LINE}/>'
+            + windows([16, 36, 84, 104], 60, 6, 8, sash=False)
+            + f'<path d="M52,85 V72 a8,8 0 0 1 16,0 V85 Z" fill="#7d5a44" {LINE}/>'
+            + "".join(f'<circle cx="{x}" cy="84" r="3" fill="{c}"/>' for x, c in ((44, "#e59775"), (76, "#f2c14e"))))
+
+
+def pavilion():
+    # Larmer Tree Gardens: an ornate garden pavilion among trees
+    wood, roof = "#d9b984", "#3f6a5a"
+    return (ground(58) + tree(14, 86, 1.1, "#5f8452") + tree(106, 86, 1.2)
+            + f'<path d="M30,44 Q60,10 90,44 Z" fill="{roof}" {LINE}/>'
+            + f'<line x1="60" y1="24" x2="60" y2="12" {LINE}/><circle cx="60" cy="11" r="2" fill="#e5b84b" {LINE}/>'
+            + f'<rect x="28" y="44" width="64" height="6" fill="{wood}" {LINE}/>'
+            + "".join(f'<rect x="{x}" y="50" width="4" height="35" fill="{wood}" {LINE}/>' for x in (32, 50, 66, 84))
+            + "".join(f'<path d="M{a},50 q{(b - a) / 2},10 {b - a},0" fill="none" stroke="{wood}" stroke-width="2"/>' for a, b in ((36, 50), (54, 66), (70, 84)))
+            + f'<rect x="26" y="83" width="68" height="3" fill="{wood}" {LINE}/>')
+
+
+def almer():
+    # Almer Manor: a country manor with the little village church beside it
+    stone, roof = "#e7dcc4", "#6d6a69"
+    return (ground(58)
+            + f'<rect x="8" y="36" width="20" height="49" fill="#d6cbb4" {LINE}/>' + crenels(7, 29, 32, "#d6cbb4", 4.4, 4)
+            + f'<path d="M14,56 V48 l4,-4 l4,4 V56 Z" fill="#4e5862"/>'
+            + f'<rect x="32" y="40" width="80" height="45" fill="{stone}" {LINE}/>'
+            + f'<polygon points="28,42 42,24 102,24 116,42" fill="{roof}" {LINE}/>'
+            + f'<rect x="44" y="12" width="7" height="16" fill="{stone}" {LINE}/><rect x="93" y="12" width="7" height="16" fill="{stone}" {LINE}/>'
+            + windows([44, 60, 88, 104], 48, 7, 12) + windows([44, 60, 88, 104], 66, 7, 13)
+            + f'<polygon points="66,62 74,55 82,62" fill="{stone}" {LINE}/><rect x="69" y="62" width="10" height="23" fill="#5f7686" {LINE}/>')
+
+
+def lake():
+    # Morden Lake: a timber boathouse and jetty on the lake, with reeds and trees
+    return (ground(58)
+            + f'<ellipse cx="66" cy="80" rx="50" ry="9" fill="#b9d3da" {LINE}/>'
+            + f'<rect x="20" y="46" width="44" height="30" fill="#b98a5e" {LINE}/>'
+            + f'<polygon points="16,48 42,28 68,48" fill="#5d5a57" {LINE}/>'
+            + "".join(f'<line x1="{x}" y1="48" x2="{x}" y2="76" stroke="{INK}" stroke-width=".7"/>' for x in (28, 36, 48, 56))
+            + f'<rect x="34" y="56" width="16" height="20" fill="#f1e4c8" {LINE}/>'
+            + f'<rect x="64" y="72" width="34" height="4" fill="#a77a52" {LINE}/>'
+            + "".join(f'<line x1="{x}" y1="76" x2="{x}" y2="83" stroke="{INK}" stroke-width="1"/>' for x in (68, 80, 94))
+            + "".join(f'<path d="M{x},84 q-2,-8 0,-13" fill="none" stroke="#4f7a4a" stroke-width="1.6"/>' for x in (104, 108, 112))
+            + tree(108, 70, .9) + tree(10, 86, .8, "#5f8452"))
+
+
+def orchardleigh():
+    # Orchardleigh: a grand Victorian house with a tall tower and steep roofs
+    stone, roof = "#e6dcc6", "#6d6a69"
+    return (ground(58)
+            + f'<rect x="10" y="44" width="74" height="41" fill="{stone}" {LINE}/>'
+            + f'<polygon points="6,46 24,28 42,46" fill="{roof}" {LINE}/><polygon points="40,46 62,26 86,46" fill="{roof}" {LINE}/>'
+            + f'<rect x="82" y="16" width="26" height="69" fill="{stone}" {LINE}/>'
+            + f'<polygon points="80,18 95,4 110,18" fill="{roof}" {LINE}/>'
+            + windows([18, 30, 52, 70], 52, 6, 11) + windows([18, 30, 52, 70], 68, 6, 12)
+            + windows([95], 26, 7, 10) + windows([95], 44, 7, 12)
+            + f'<path d="M90,85 V68 a5,5 0 0 1 10,0 V85 Z" fill="#7d5a44" {LINE}/>'
+            + f'<ellipse cx="40" cy="88" rx="26" ry="3" fill="#b9d3da"/>')
+
+
 ART = {"kingston": kingston, "abbots": abbots, "castle": lulworth, "gothic": gothic, "farm": farm, "hotel": hotel,
-       "garden": garden, "well": well, "barn": barn, "manor": manor}
+       "garden": garden, "well": well, "barn": barn, "manor": manor, "mapperton": mapperton, "farmhouse": farmhouse,
+       "townhouse": townhouse, "villa": villa, "courtyard": courtyard, "pavilion": pavilion, "orchardleigh": orchardleigh,
+       "almer": almer, "lake": lake}
 
 DEFS = ('<filter id="vm-sketch" x="-5%" y="-5%" width="110%" height="110%">'
         '<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="n"/>'
@@ -210,13 +342,13 @@ def illustration(icon, title=None, cls="vn-art"):
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # towns for orientation; "end" puts the name to the left of the dot, clear of a venue's line
 TOWNS = [("Sherborne", -2.517, 50.947, "start"), ("Shaftesbury", -2.1956, 51.0059, "start"),
-         ("Blandford Forum", -2.164, 50.856, "start"), ("Bridport", -2.758, 50.7336, "below"),
-         ("Lyme Regis", -2.936, 50.725, "start"), ("Dorchester", -2.4369, 50.7154, "end"), ("Weymouth", -2.456, 50.614, "start"),
-         ("Poole", -1.987, 50.715, "start"), ("Bournemouth", -1.88, 50.72, "start"), ("Swanage", -1.958, 50.609, "start"),
-         ("Wareham", -2.112, 50.687, "start")]
+         ("Bridport", -2.758, 50.7336, "end"),
+         ("Lyme Regis", -2.936, 50.725, "below"), ("Dorchester", -2.4369, 50.7154, "end"), ("Weymouth", -2.456, 50.614, "below"),
+         ("Poole", -1.987, 50.715, "end"), ("Bournemouth", -1.88, 50.72, "start"),
+         ("Wareham", -2.112, 50.687, "end")]
 COUNTY_LABELS = [("Somerset", 360, 92), ("Devon", 222, 432), ("Wiltshire", 700, 82), ("Hampshire", 905, 232)]
 # the part of the projected map that's shown: Dorset with a margin of its neighbours
-VIEW = (176, 46, 812, 562)
+VIEW = (176, -64, 812, 672)
 SHOWROOM = ("Our showroom", -2.508, 50.706)
 
 
@@ -241,6 +373,43 @@ def inside(pt, rings):
 
 def rings_of(d):
     return [[tuple(map(float, p.split(","))) for p in part.strip("MZ ").split()] for part in d.split("Z") if part.strip()]
+
+
+def name_lines(v):
+    return v["short"].upper().split(" ", 1) if len(v["short"]) > 14 else [v["short"].upper()]
+
+
+def label_box(lx, ly, lines):
+    """The area a venue's drawing and name take up on the map (names are about 7.3 units a letter)."""
+    half = max(42, max(len(t) for t in lines) * 3.65 + 4)
+    return lx - half, ly - 50, lx + half, ly + (30 if len(lines) > 1 else 20)
+
+
+def town_box(m, name, lon, lat, anchor):
+    x, y = project(m, lon, lat)
+    w = len(name) * 6.7
+    tx, ty = {"start": (x + 5, y - 4), "end": (x - 5 - w, y - 4), "below": (x - w / 2, y + 13)}[anchor]
+    return tx - 2, ty - 10, tx + w + 2, ty + 3
+
+
+def leader(px, py, box, gap=4):
+    """The dotted line from a venue's pin towards its drawing, stopping short of the drawing and its name (none when
+    the pin sits right by them)."""
+    x0, y0, x1, y1 = box
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    dx, dy = cx - px, cy - py
+    if x0 - gap <= px <= x1 + gap and y0 - gap <= py <= y1 + gap:
+        return ""
+    # where the line from the pin to the middle of the box first meets the box
+    ts = [((lo - p0) / d, (hi - p0) / d) for lo, hi, p0, d in ((x0, x1, px, dx), (y0, y1, py, dy)) if d]
+    t_enter = max(min(a, b) for a, b in ts)
+    length = math.hypot(dx, dy) or 1
+    t_end = max(t_enter - gap / length, 0)
+    ex, ey = px + dx * t_end, py + dy * t_end
+    if math.hypot(ex - px, ey - py) < 8:
+        return ""
+    return (f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#8a8178" stroke-width="1.2" '
+            f'stroke-dasharray="2 3" pointer-events="none"/>')
 
 
 def venue_map(venues, url_of):
@@ -274,11 +443,19 @@ def venue_map(venues, url_of):
         x, y = project(m, lon, lat)
         n = len(name) * 3.2
         keep += [(x + (n if anchor == "start" else -n if anchor == "end" else 0) * k, y) for k in (0, .5, 1)]
+    # and off the dotted lines
+    on_lines = []
+    for v in venues:
+        l = leader(*project(m, v["lon"], v["lat"]), label_box(*v["label"], name_lines(v)))
+        if l:
+            x1, y1, x2, y2 = (float(n) for n in re.search(r'x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"', l).groups())
+            on_lines += [(x1 + (x2 - x1) * k / 20, y1 + (y2 - y1) * k / 20) for k in range(21)]
     trng = random.Random(5)
     trees = []
     for _ in range(900):
         x, y = trng.uniform(230, 860), trng.uniform(80, 520)
-        if inside((x, y), rings) and all(math.hypot(x - a, y - b) > 52 for a, b in keep) and all(math.hypot(x - a, y - b) > 26 for a, b in trees):
+        if inside((x, y), rings) and all(math.hypot(x - a, y - b) > 52 for a, b in keep) and all(math.hypot(x - a, y - b) > 26 for a, b in trees) \
+                and all(math.hypot(x - a, y - 7 - b) > 13 for a, b in on_lines):
             trees.append((x, y))
         if len(trees) >= 34:
             break
@@ -297,19 +474,24 @@ def venue_map(venues, url_of):
                f'<text x="{sx + 8:.1f}" y="{sy + 15:.1f}">OUR SHOWROOM</text></g>')
     # a boat
     out.append('<g transform="translate(790 520)"><path d="M0,0 L22,0 L18,6 L4,6 Z" fill="#8a6a4f"/><path d="M11,-1 V-22 L22,-3 Z" fill="#fff" stroke="#bcd3da"/></g>')
-    # venues: a pin at the real place, a dashed line to the drawing, the drawing and its name
+    # venues: a pin at the real place, a dashed line to the drawing, the drawing and its name. The lines go in
+    # first, under every drawing and name, and each stops short of its own drawing and name
+    out.append('<g class="vm-leaders">' + "".join(
+        leader(*project(m, v["lon"], v["lat"]), label_box(*v["label"], name_lines(v))) for v in venues) + "</g>")
     for v in venues:
         px, py = project(m, v["lon"], v["lat"])
         lx, ly = v["label"]
-        name_lines = v["short"].upper().split(" ", 1) if len(v["short"]) > 14 else [v["short"].upper()]
-        text = "".join(f'<tspan x="{lx}" dy="{0 if i == 0 else 11}">{t}</tspan>' for i, t in enumerate(name_lines))
+        lines = name_lines(v)
+        text = "".join(f'<tspan x="{lx}" dy="{0 if i == 0 else 11}">{t}</tspan>' for i, t in enumerate(lines))
         out.append(
             f'<a class="vm-venue" href="{url_of(v)}" aria-label="Wedding styling at {v["name"]}">'
-            f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{lx}" y2="{ly + 4}" stroke="#8a8178" stroke-width="1.2" stroke-dasharray="2 3"/>'
-            f'<circle class="vm-pin" cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="#e59775" stroke="#fff" stroke-width="2" pointer-events="none"/>'
+            # venues we've styled get a solid peach pin; "further afield" ones an outlined pin
+            + (f'<circle class="vm-pin" cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="#fff" stroke="#e59775" stroke-width="2.2" pointer-events="none"/>'
+               if v.get("further") else
+               f'<circle class="vm-pin" cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="#e59775" stroke="#fff" stroke-width="2" pointer-events="none"/>')
             # a still, invisible hit area over the drawing and its name, so the lift on hover can't move the
             # target out from under the pointer; the drawing is placed by the outer group and lifted by the inner one
-            f'<rect class="vm-hit" x="{lx - 40}" y="{ly - 50}" width="80" height="{80 if len(name_lines) > 1 else 70}" rx="6" fill="transparent" pointer-events="all"/>'
+            + f'<rect class="vm-hit" x="{lx - 40}" y="{ly - 50}" width="80" height="{80 if len(lines) > 1 else 70}" rx="6" fill="transparent" pointer-events="all"/>'
             f'<g transform="translate({lx - 33} {ly - 46}) scale(.55)" pointer-events="none"><g class="vm-art"><g filter="url(#vm-sketch)">{ART[v["icon"]]()}</g></g></g>'
             f'<text class="vm-name" x="{lx}" y="{ly + 16}" text-anchor="middle" pointer-events="none">{text}</text></a>')
     out.append("</svg>")
