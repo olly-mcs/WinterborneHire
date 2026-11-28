@@ -241,6 +241,8 @@ or description there, not in the build scripts. Keep titles to about 60 characte
     last field in `TOWNS`).
   - County outlines are in `data/dorset-map.json`, projected from the ceremonial counties boundaries
     (evansd/uk-ceremonial-counties; OS data, Crown copyright, credited under the map).
+  - Each venue page ends with "Nearby wedding venues we've styled": the 3 closest venues by map pin (`nearby()`;
+    further-afield venues are never suggested).
   - Each venue page shows its Google map straight away (an embed, lazy-loaded), with an "Open in Google Maps" link.
   - Hub cards lead with a wedding photo, with the venue's drawing inset bottom right; venues with no photos show the
     drawing alone.

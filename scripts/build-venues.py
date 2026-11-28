@@ -10,6 +10,7 @@ Run:  python3 scripts/build-venues.py   (it then runs scripts/apply-page-meta.py
 """
 import hashlib
 import html
+import math
 import os
 import re
 import subprocess
@@ -220,7 +221,7 @@ def venue(v, others):
     <div class="vn-buttons"><a href="/showroom" class="hp-button">Book a showroom visit</a><a href="/contact-us" class="hp-button hp-button-outline">Ask us a question</a></div>
   </section>
   <section class="vn-section vn-more" aria-labelledby="vn-more">
-    <h2 id="vn-more" class="vn-h2">More venues we've styled</h2>
+    <h2 id="vn-more" class="vn-h2">Nearby wedding venues we've styled</h2>
     <ul class="vn-more-list" role="list">{more}</ul>
     <p><a href="{HUB}" class="vn-back">Back to {e(HUB_NAME)}</a></p>
   </section>
@@ -230,10 +231,21 @@ def venue(v, others):
     write(f"wedding-venues/{v['slug']}.html", page(f"Wedding Styling at {name} | Winterborne", desc, url(v), body))
 
 
+def km(a, b):
+    """Straight-line distance between two venues."""
+    la1, lo1, la2, lo2 = map(math.radians, (a["lat"], a["lon"], b["lat"], b["lon"]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def nearby(v, n=3):
+    """The venues we've styled closest to this one ("further afield" venues aren't ones we've styled)."""
+    return sorted((o for o in VENUES if o is not v and not o.get("further")), key=lambda o: km(v, o))[:n]
+
+
 if __name__ == "__main__":
     hub()
-    for i, v in enumerate(VENUES):
-        others = [VENUES[(i + k) % len(VENUES)] for k in (1, 2, 3)]
-        venue(v, others)
+    for v in VENUES:
+        venue(v, nearby(v))
     print(f"built {HUB}.html and {len(VENUES)} venue pages")
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "apply-page-meta.py")], check=True)
