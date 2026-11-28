@@ -401,8 +401,29 @@ def nearby(v, n=3):
     return sorted((o for o in VENUES if o is not v and not o.get("further")), key=lambda o: km(v, o))[:n]
 
 
+def homepage_peel():
+    """The peeling corner on the homepage hero that opens the venues map (css/venue-peel.css, js/venue-peel.js)."""
+    path = os.path.join(ROOT, "index.html")
+    page = open(path, encoding="utf-8").read()
+    page = re.sub(r"\s*<!-- venue-peel:start -->.*?<!-- venue-peel:end -->", "", page, flags=re.S)
+    teaser = venue_art.illustration("kingston")
+    block = (f'\n    <!-- venue-peel:start --><div class="peel" data-peel data-css="/css/venues.css?v={version("css/venues.css")}">'
+             f'<div class="peel-under"><div class="peel-teaser" aria-hidden="true">{teaser}</div><div class="peel-map"></div>'
+             f'<div class="peel-bar"><p class="peel-title">{e(HUB_NAME)}</p><a href="{HUB}" class="peel-link">See every venue &rarr;</a></div>'
+             f'<button type="button" class="peel-close" aria-label="Close the map">&times;</button></div>'
+             f'<button type="button" class="peel-flap" aria-label="Peel back the corner to see the wedding venues we\'ve styled" '
+             f'aria-expanded="false"><span class="peel-paper"></span><span class="peel-hint">Venues we\'ve styled</span></button></div>'
+             f'<link href="/css/venue-peel.css?v={version("css/venue-peel.css")}" rel="stylesheet" type="text/css">'
+             f'<script src="/js/venue-peel.js?v={version("js/venue-peel.js")}" defer></script><!-- venue-peel:end -->')
+    hero = page.index('<section class="hero"')
+    end = page.index("</section>", hero)
+    page = page[:end].rstrip() + block + "\n  " + page[end:]
+    write("index.html", page)
+
+
 if __name__ == "__main__":
     hub()
+    homepage_peel()
     for v in VENUES:
         venue(v, nearby(v))
     print(f"built {HUB}.html and {len(VENUES)} venue pages")

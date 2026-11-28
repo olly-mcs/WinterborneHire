@@ -1,0 +1,222 @@
+/* Homepage hero: the top-right corner peels back to show the map of venues we've styled (js/venue-peel.js) */
+@property --peel {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 96px;
+}
+
+.peel {
+  --peel: 96px;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  transition: --peel 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.peel.is-dragging {
+  transition: none;
+}
+
+.peel:not(.is-open):hover,
+.peel.is-hover {
+  --peel: 128px;
+  transition-duration: 0.35s;
+}
+
+/* what's under the page: the map, shown through the peeled corner */
+.peel-under {
+  position: absolute;
+  inset: 0;
+  background-color: #e4eef1;
+  clip-path: polygon(100% 0, 100% var(--peel), calc(100% - var(--peel)) 0);
+}
+
+.peel.is-open .peel-under {
+  pointer-events: auto;
+}
+
+.peel-map {
+  position: absolute;
+  inset: 0 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.2s;
+}
+
+.peel.is-open .peel-map {
+  opacity: 1;
+}
+
+.peel-map svg {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+/* a peek of a venue in the corner before it's opened */
+.peel-teaser {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  width: 58px;
+  transition: opacity 0.3s ease;
+}
+
+.peel-teaser svg {
+  display: block;
+  width: 100%;
+}
+
+.peel.is-open .peel-teaser {
+  opacity: 0;
+}
+
+.peel-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  height: 56px;
+  background-color: #faf6f0;
+  border-top: 1px solid #e3d9d0;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.3s;
+}
+
+.peel.is-open .peel-bar {
+  opacity: 1;
+}
+
+.peel-title {
+  margin: 0 !important;
+  color: #3a3835;
+  font-family: Cinzel, serif;
+  font-size: 17px !important;
+  letter-spacing: 0.06em;
+}
+
+.peel-link {
+  color: #8a5a44;
+  font-size: 15px;
+}
+
+.peel-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e3d9d0;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #3a3835;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease 0.3s;
+}
+
+.peel.is-open .peel-close {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* the folded-back corner of the photo: the back of the page, lit along the fold */
+.peel-flap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--peel);
+  height: var(--peel);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  filter: drop-shadow(-4px 5px 6px rgba(30, 28, 24, 0.35));
+}
+
+.peel.is-dragging .peel-flap {
+  cursor: grabbing;
+}
+
+.peel.is-open .peel-flap {
+  pointer-events: none;
+}
+
+.peel-paper {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom left, #fffdf9 50%, #f1e8dc 62%, #ded1bf 86%, #cfc0aa 100%);
+}
+
+.peel-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  color: #8a5a44;
+  font-family: Cinzel, serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) translate(-14%, 14%) rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.peel:not(.is-open):hover .peel-hint,
+.peel.is-hover .peel-hint,
+.peel-flap:focus-visible .peel-hint {
+  opacity: 1;
+}
+
+.peel-flap:focus-visible {
+  outline: 2px solid #e59775;
+  outline-offset: -4px;
+}
+
+@media screen and (max-width: 767px) {
+  .peel {
+    --peel: 76px;
+  }
+
+  .peel:not(.is-open):hover {
+    --peel: 76px;
+  }
+
+  .peel-teaser {
+    width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peel,
+  .peel-map,
+  .peel-bar,
+  .peel-close {
+    transition: none;
+  }
+}
+
+/* while the corner is being dragged, the map shows through as it's uncovered */
+.peel.is-dragging .peel-map {
+  opacity: 1;
+  transition: none;
+}

@@ -234,6 +234,10 @@ or description there, not in the build scripts. Keep titles to about 60 characte
     Addresses marked `check=True` need confirming with the venue before going live (the rest were checked against the
     venue's own site or Dorset Council's listing, Nov 2026). `website` is the venue's own site, shown under the address.
   - Drawings and the map are in `scripts/venue_art.py`. Kingston Maurward and Abbots Court are drawn from photos.
+  - **Homepage peel:** the top-right corner of the homepage hero peels back (hover lifts it; click or drag opens it)
+    to show the venues map, fetched from `/wedding-venues` on first touch. On phones it turns the corner and then
+    opens `/wedding-venues`. Inserted by `homepage_peel()` in `scripts/build-venues.py` between `venue-peel` markers;
+    `css/venue-peel.css`, `js/venue-peel.js`.
   - Each venue page has a testimonial and a "<Venue> Gallery", both pulled from the rest of the site at build time
     (`testimonial()` / `gallery()` in `scripts/build-venues.py`): the couple's featured story on
     `our-testimonials.html` (else a "More kind words" review there), and every photo whose file name, alt text or
