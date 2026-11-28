@@ -552,8 +552,8 @@ VENUES = [
         hero=None,
         intro=["Larmer Tree Gardens are Victorian pleasure gardens at Tollard Royal, right on the border of Dorset and "
                "Wiltshire, with ornate pavilions and woodland walks."],
-        experience=["We'd love to style weddings here. We cover venues across Dorset and the surrounding counties, and "
-                    "the gardens' colourful, whimsical spaces would suit our florals beautifully."],
+        experience=["We've styled weddings here for many couples. The gardens' colourful, whimsical spaces suit our "
+                    "florals beautifully."],
         quote=None, weddings=[],
         considerations=[
             ("Whimsical gardens", "Colourful florals and playful styling suit the pavilions and gardens."),
@@ -573,8 +573,8 @@ VENUES = [
         card="A Victorian country estate near Frome, in Somerset.",
         hero=None,
         intro=["Orchardleigh is a Victorian country estate near Frome in Somerset, with a grand house set in parkland."],
-        experience=["We'd love to style weddings here. We cover venues across Dorset and the surrounding counties, and "
-                    "the house and grounds would make a wonderful setting for statement florals."],
+        experience=["We've styled weddings here for many couples. The house and grounds make a wonderful setting for "
+                    "statement florals."],
         quote=None, weddings=[],
         considerations=[
             ("Grand rooms", "Statement pieces such as urns on plinths and floral backdrops hold their own in large "

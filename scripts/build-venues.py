@@ -138,8 +138,8 @@ def hub():
   </section>
   <section class="vn-all vn-further" aria-labelledby="vn-further-title">
     <h2 id="vn-further-title" class="vn-h2">Further afield</h2>
-    <p>We style weddings across Dorset and the surrounding counties. These are venues a little further away that we'd
-      love to style.</p>
+    <p>We style weddings across Dorset and the surrounding counties, and these venues a little further away are
+      ones we&#x27;ve styled beautifully for many couples over the years.</p>
     <ul class="vn-grid" role="list">{"".join(card(v) for v in further)}</ul>
   </section>
 {cta("Planning a wedding at one of these venues?", "Come and see our florals and hire pieces at the showroom near Dorchester, and we'll talk through how we'd style your venue.")}  </main>
@@ -398,8 +398,8 @@ def km(a, b):
 
 
 def nearby(v, n=3):
-    """The venues we've styled closest to this one ("further afield" venues aren't ones we've styled)."""
-    return sorted((o for o in VENUES if o is not v and not o.get("further")), key=lambda o: km(v, o))[:n]
+    """The venues we've styled closest to this one."""
+    return sorted((o for o in VENUES if o is not v), key=lambda o: km(v, o))[:n]
 
 
 if __name__ == "__main__":
