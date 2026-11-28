@@ -17,7 +17,13 @@ FOOTER_ANCHOR = '<a href="/who-we-are" class="footer-link">Who we are</a>'
 FOOTER_LINK = '<a href="/wedding-venues" class="footer-link">Venues we&#x27;ve styled</a>'
 
 # page (path without .html) -> the markup the banner goes in front of
-BANNER_PAGES = {"dorset-wedding-styling": '<div class="badgesection">'}
+BADGES = '<div class="badgesection">'
+BANNER_PAGES = {p: BADGES for p in (
+    "dorset-wedding-styling",
+    "bespoke-florals/the-ceremony", "bespoke-florals/the-reception", "bespoke-florals/your-florals",
+    "bespoke-florals/installations",
+    "table-decor", "signage", "small-props", "seating-areas",
+)}
 
 TITLE = "Wedding Venues We&#x27;ve Styled"
 SYNOPSIS = ("From Minterne House to Pennsylvania Castle, explore our illustrated map of the Dorset venues where "
