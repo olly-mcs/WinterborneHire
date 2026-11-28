@@ -99,11 +99,14 @@ def cta(heading, text):
 # ---------------- the hub ----------------
 
 def card(v):
-    # every card leads with the venue's drawing; venues we have photos from get a small one in the corner
-    thumb = (f'<span class="vn-card-thumb">{photo(v["hero"][0], v["hero"][1], "120px", width=600)}</span>'
-             if v.get("hero") else "")
+    # a photo from a wedding there, with the venue's drawing inset in the corner; the drawing alone until we have one
+    if v.get("hero"):
+        media = (photo(v["hero"][0], v["hero"][1], "(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw")
+                 + f'<span class="vn-card-thumb">{venue_art.illustration(v["icon"])}</span>')
+    else:
+        media = f'<div class="vn-card-art">{venue_art.illustration(v["icon"])}</div>'
     return (f'<li class="vn-card"><a href="{url(v)}" class="vn-card-link">'
-            f'<div class="vn-card-media"><div class="vn-card-art">{venue_art.illustration(v["icon"])}</div>{thumb}</div>'
+            f'<div class="vn-card-media">{media}</div>'
             f'<div class="vn-card-body"><h3 class="vn-card-name">{e(v["name"])}</h3>'
             f'<p class="vn-card-town">{e(v["town"])}, {e(v["county"])}</p>'
             f'<p class="vn-card-text">{e(v["card"])}</p>'

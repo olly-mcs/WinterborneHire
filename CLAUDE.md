@@ -242,7 +242,8 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   - County outlines are in `data/dorset-map.json`, projected from the ceremonial counties boundaries
     (evansd/uk-ceremonial-counties; OS data, Crown copyright, credited under the map).
   - Each venue page shows its Google map straight away (an embed, lazy-loaded), with an "Open in Google Maps" link.
-  - Hub cards all lead with the venue's drawing; venues with photos get a small photo thumbnail in the corner.
+  - Hub cards lead with a wedding photo, with the venue's drawing inset bottom right; venues with no photos show the
+    drawing alone.
   - Build with `python3 scripts/build-venues.py`. To publish: drop `NOINDEX` there, remove the sitemap skip, and add a
     menu link.
 - Technical SEO pass (`scripts/seo_tech.py`, run last by `scripts/apply-page-meta.py` on every build, 2026-11-16):
