@@ -4,7 +4,8 @@ the footer's contact numbers and social links. Every step is idempotent: running
 
 - Business details: one main phone number (01305 889656) first in the footer, the mobiles under it; the footer's
   old Instagram and Facebook links point at the current accounts; the "Site by DT1" credit is removed.
-- Structured data: the full LocalBusiness block stays on the homepage, Contact and Showroom only. Every other page
+- Structured data: every page's WebPage carries dateModified, the day its own content last changed (the same date
+  as its sitemap lastmod). The full LocalBusiness block stays on the homepage, Contact and Showroom only. Every other page
   gets its own block instead: a WebPage with its BreadcrumbList, and a Service for florals, hire and styling pages,
   each linked to the business by its @id.
 - Alt text for photos that had an empty alt, from the page's subject and the photo's file name (hover duplicates of
@@ -15,9 +16,11 @@ the footer's contact numbers and social links. Every step is idempotent: running
   gets fetchpriority="high" or a preload, page scripts are deferred, and Cinzel loads only the weights in use.
 """
 import html as H
+import importlib.util
 import json
 import os
 import re
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.winterbornehireandstyling.co.uk"
@@ -47,6 +50,21 @@ PRELOAD_MARK = "<!-- preload:main-image -->"
 
 # the Showroom booking form runs inline jQuery (date pickers) as the page loads, so its scripts stay as they are
 NO_DEFER = {"showroom"}
+
+# when each page's own content last changed: the same record the sitemap's lastmod comes from (scripts/build-sitemap.py)
+_spec = importlib.util.spec_from_file_location("build_sitemap", os.path.join(ROOT, "scripts", "build-sitemap.py"))
+_sitemap = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_sitemap)
+_DATES_FILE = os.path.join(ROOT, "data", "page-dates.json")
+_DATES = json.load(open(_DATES_FILE, encoding="utf-8")) if os.path.exists(_DATES_FILE) else {}
+
+
+def modified(page, rel):
+    """The page's last content change; today if it has changed since the dates were last recorded (the sitemap step
+    that runs straight after records it the same way)."""
+    stored = _DATES.get(rel, {})
+    return stored["date"] if stored.get("key") == _sitemap.content_key(page) else date.today().isoformat()
+
 
 HIRE_SECTIONS = ("table-decor", "signage", "small-props", "seating-areas", "large-prop-collection")
 
@@ -127,7 +145,8 @@ def page_data(page, rel):
     graph = [{"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title(page), "description": desc,
               "isPartOf": {"@type": "WebSite", "url": SITE + "/", "name": "Winterborne Hire & Styling"},
               "publisher": BUSINESS,
-              "primaryImageOfPage": {"@type": "ImageObject", "url": main_image(page)}, "inLanguage": "en-GB"}]
+              "primaryImageOfPage": {"@type": "ImageObject", "url": main_image(page)}, "inLanguage": "en-GB",
+              "dateModified": modified(page, rel)}]
     # the homepage has no trail; a "breadcrumb" pointing at a list that isn't there reads to Google as an empty
     # BreadcrumbList ("Missing field itemListElement", Search Console, 2026-11-17)
     if rel != "index":
