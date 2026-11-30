@@ -249,11 +249,24 @@ FAQ = [("What does a wedding stylist do on the day?",
         "deposit.")]
 
 
+def styling_price(item_id):
+    """A styling service's "from" price, read from the price list (js/quote-data.js) so the page follows it."""
+    js = open(os.path.join(ROOT, "js", "quote-data.js"), encoding="utf-8").read()
+    m = re.search(r'id: "' + item_id + r'"[^\n]*?price: ([\d.]+)', js)
+    if not m:
+        raise SystemExit(f"price list has no {item_id}")
+    p = float(m.group(1))
+    return f"£{p:,.0f}" if p == int(p) else f"£{p:,.2f}"
+
+
 def venue_styling():
     link = lambda name, slug: f'<a href="/wedding-venues/{slug}" class="sv-inline-link">{e(name)}</a>'
     recommended = ", ".join(link(n, sl) for n, sl in VENUE_LINKS[:3]) + " and " + link(*VENUE_LINKS[3])
     includes = "".join(f"<li><strong>{e(t)}:</strong> {e(x)}</li>" for t, x in INCLUDES)
-    faq = "".join(f'<div class="sv-faq-item"><h3 class="sv-faq-q">{e(q)}</h3><p>{e(a)}</p></div>' for q, a in FAQ)
+    def answer(a):
+        # the first mention of the showroom links to it, in the page's link style
+        return e(a).replace("our showroom", 'our <a href="/showroom" class="sv-inline-link">showroom</a>', 1)
+    faq = "".join(f'<div class="sv-faq-item"><h3 class="sv-faq-q">{e(q)}</h3><p>{answer(a)}</p></div>' for q, a in FAQ)
     data = {"@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     return f'''  <section class="sv-more" aria-labelledby="sv-includes-title">
@@ -269,6 +282,12 @@ def venue_styling():
           recommended suppliers for {recommended}, and we’ve styled weddings at country houses, castles, barns and gardens
           from {link(*VENUE_LINKS[4])} to {link(*VENUE_LINKS[5])}.</p>
         <p><a href="/wedding-venues" class="sv-inline-link">See the wedding venues we’ve styled</a></p>
+      </div>
+      <div class="sv-more-block sv-prices">
+        <h2 class="sv-more-title">Prices</h2>
+        <p>Full wedding styling and set-up starts from <strong>{styling_price("full-styling")}</strong>. An outdoor ceremony
+          set-up starts from <strong>{styling_price("outdoor-ceremony")}</strong>. Florals, hire pieces and signage are priced
+          on top, so you only pay for what you choose.</p>
       </div>
     </div>
   </section>
