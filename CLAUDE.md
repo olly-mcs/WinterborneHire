@@ -276,8 +276,11 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   quick answers to cost questions, the full price tables, an FAQ, and OfferCatalog/FAQPage structured data. Made for
   search engines and AI assistants: indexable, in the sitemap and llms.txt, but deliberately not linked from the site.
   Rebuild it whenever the price list changes.
-- **Photo credits** in the footer's left column, on every page: `PHOTOGRAPHERS` in `scripts/footer_credits.py`
-  (name and website; no website shows the name unlinked), styles in `css/footer-credits.css`.
+- **Photo credits:** a small "Site Photography Credits (i)" button in the footer's left column, on every page, opens
+  the photographers in a dialog (`js/footer-credits.js`). The list is `PHOTOGRAPHERS` in `scripts/footer_credits.py`
+  (name and link; no link shows the name unlinked), styles in `css/footer-credits.css`.
+- **Site by Studio DT1:** a slim strip at the very bottom of every page with the Studio DT1 logo
+  (`images/studio-dt1-logo-{24,48}.webp`), linking to studiodt1.co.uk in a new tab (same script and stylesheet).
 - Technical SEO pass (`scripts/seo_tech.py`, run last by `scripts/apply-page-meta.py` on every build, 2026-11-16):
   - **Structured data:** the full LocalBusiness block only on the homepage, Contact and Showroom. Every other page gets
     its own `page-data` block: WebPage plus BreadcrumbList, and a Service on florals, hire and styling pages, linked to

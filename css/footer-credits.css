@@ -1,56 +1,166 @@
-/* Photo credits in the footer's left column (scripts/footer_credits.py): small and quiet, in two columns */
+/* Footer: "Site Photography Credits (i)" button, and the credits dialog it opens (scripts/footer_credits.py) */
 .footer-credits {
-  margin-top: 18px;
-  color: #f6f3ee;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.footer-credits .footer-credits-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(246, 243, 238, 0.75);
+  font-family: Raleway, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-credits .footer-credits-open:hover,
+.footer-credits .footer-credits-open:focus-visible {
+  color: #e59775;
+}
+
+.footer-credits-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.credits-dialog {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 32px 32px 28px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #faf6f0;
+  color: #3a3835;
   font-family: Raleway, sans-serif;
   text-align: left;
-  opacity: 0.75;
+  box-shadow: 0 20px 50px rgba(30, 28, 24, 0.3);
 }
 
-.footer-credits .footer-credits-title,
-.footer-credits .footer-credits-thanks,
-.footer-credits .footer-credits-list {
+.credits-dialog::backdrop {
+  background-color: rgba(30, 28, 24, 0.55);
+}
+
+.credits-dialog .credits-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #3a3835;
+  cursor: pointer;
+}
+
+.credits-dialog .credits-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.credits-dialog .credits-close:hover,
+.credits-dialog .credits-close:focus-visible {
+  background-color: #efe6dc;
+}
+
+.credits-dialog .credits-title {
+  margin: 0 36px 6px 0;
+  color: #3a3835;
+  font-family: Cinzel, serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
   text-align: left;
 }
 
-.footer-credits .footer-credits-title {
-  margin: 0 0 2px;
-  color: #e59775;
-  font-family: Cinzel, serif;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.credits-dialog .credits-thanks {
+  margin: 0 0 16px;
+  color: #66605a;
+  font-size: 14px;
+  text-align: left;
 }
 
-.footer-credits .footer-credits-thanks {
-  margin: 0 0 6px;
-  font-size: 8.5px;
-  line-height: 1.5;
-}
-
-.footer-credits .footer-credits-list {
+.credits-dialog .credits-list {
   margin: 0;
   padding: 0;
   list-style: none;
   columns: 2;
-  column-gap: 14px;
-  font-size: 8.5px;
-  line-height: 1.7;
+  column-gap: 20px;
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
-.footer-credits .footer-credits-list li {
+.credits-dialog .credits-list li {
+  margin-bottom: 8px;
   break-inside: avoid;
 }
 
-.footer-credits .footer-credits-list a {
-  color: #f6f3ee;
+.credits-dialog .credits-list a {
+  color: #8a5a44;
+  text-decoration: underline;
+  text-decoration-color: #e59775;
+  text-underline-offset: 3px;
+}
+
+.credits-dialog .credits-list a:hover,
+.credits-dialog .credits-list a:focus-visible {
+  color: #b5603f;
+}
+
+@media screen and (max-width: 479px) {
+  .credits-dialog {
+    padding: 28px 22px 22px;
+  }
+
+  .credits-dialog .credits-list {
+    columns: 1;
+  }
+}
+
+/* "Site by Studio DT1" strip at the very bottom of every page */
+.site-by {
+  padding: 12px max(4vw, 20px) 16px;
+  border-top: 1px solid rgba(246, 243, 238, 0.12);
+  background-color: #3d3b2f;
+  text-align: center;
+}
+
+.site-by .site-by-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(246, 243, 238, 0.7);
+  font-family: Raleway, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.footer-credits .footer-credits-list a:hover,
-.footer-credits .footer-credits-list a:focus-visible {
+.site-by .site-by-link img {
+  display: block;
+  width: 55px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.site-by .site-by-link:hover,
+.site-by .site-by-link:focus-visible {
   color: #e59775;
+}
+
+.site-by .site-by-link:hover .site-by-url,
+.site-by .site-by-link:focus-visible .site-by-url {
   text-decoration: underline;
 }

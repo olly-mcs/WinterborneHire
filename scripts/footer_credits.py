@@ -1,6 +1,8 @@
 """Photo credits in the footer (Olly, 2026-11-28): under the contact details in the footer's left column, on every
 page. Run by scripts/apply-page-meta.py, so it holds whatever a build script writes. Idempotent.
 
+Also the "Site by Studio DT1" strip at the very bottom of every page, linking to studiodt1.co.uk in a new tab.
+
 To add or change a photographer, edit PHOTOGRAPHERS (name, website or None). Styles: css/footer-credits.css, linked
 from the block itself so it is styled on every page.
 """
@@ -30,19 +32,44 @@ PHOTOGRAPHERS = [
 ]
 
 
+def version(path):
+    return hashlib.sha1(open(os.path.join(ROOT, path), "rb").read()).hexdigest()[:8]
+
+
 def block():
-    v = hashlib.sha1(open(os.path.join(ROOT, "css", "footer-credits.css"), "rb").read()).hexdigest()[:8]
+    """A small "Site Photography Credits (i)" button in the footer; the credits open in a little dialog, so they don't
+    make the footer taller (js/footer-credits.js)."""
     items = "".join(
         f'<li><a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{html.escape(name)}</a></li>' if url
         else f"<li>{html.escape(name)}</li>" for name, url in PHOTOGRAPHERS)
-    return (f'<!-- photo-credits:start --><link href="/css/footer-credits.css?v={v}" rel="stylesheet" type="text/css">'
-            '<div class="footer-credits"><p class="footer-credits-title">Photo credits</p>'
-            '<p class="footer-credits-thanks">With thanks to these wonderful photographers</p>'
-            f'<ul class="footer-credits-list" role="list">{items}</ul></div><!-- photo-credits:end -->')
+    info = ('<svg class="footer-credits-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">'
+            '<circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/>'
+            '<path d="M10 9v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+            '<circle cx="10" cy="6.2" r="1" fill="currentColor"/></svg>')
+    return (f'<!-- photo-credits:start --><link href="/css/footer-credits.css?v={version("css/footer-credits.css")}" rel="stylesheet" type="text/css">'
+            f'<div class="footer-credits"><button type="button" class="footer-credits-open" aria-haspopup="dialog" '
+            f'aria-controls="credits-dialog">Site Photography Credits {info}</button></div>'
+            '<dialog class="credits-dialog" id="credits-dialog" aria-labelledby="credits-title">'
+            '<button type="button" class="credits-close" aria-label="Close" data-credits-close>'
+            '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" '
+            'stroke-width="1.6" stroke-linecap="round"/></svg></button>'
+            '<h2 class="credits-title" id="credits-title">Site photography credits</h2>'
+            '<p class="credits-thanks">With thanks to these wonderful photographers</p>'
+            f'<ul class="credits-list" role="list">{items}</ul></dialog>'
+            f'<script src="/js/footer-credits.js?v={version("js/footer-credits.js")}" defer></script><!-- photo-credits:end -->')
+
+
+SITE_BY = ('  <!-- site-by:start --><div class="site-by"><a href="https://studiodt1.co.uk" target="_blank" rel="noopener" '
+           'class="site-by-link"><span>Site by</span><img src="/images/studio-dt1-logo-24.webp" '
+           'srcset="/images/studio-dt1-logo-24.webp 1x, /images/studio-dt1-logo-48.webp 2x" width="55" height="24" '
+           'alt="Studio DT1"><span class="site-by-url">studiodt1.co.uk</span></a></div><!-- site-by:end -->\n')
 
 
 def process(page):
     page = re.sub(r"\s*<!-- photo-credits:start -->.*?<!-- photo-credits:end -->", "", page, flags=re.S)
+    page = re.sub(r"  <!-- site-by:start -->.*?<!-- site-by:end -->\n", "", page, flags=re.S)
     if ANCHOR in page:
         page = page.replace(ANCHOR, ANCHOR + "\n        " + block(), 1)
+        # the strip goes after the footer and any page scripts, at the very end of the page
+        page = page.replace("</body>", SITE_BY + "</body>", 1)
     return page
