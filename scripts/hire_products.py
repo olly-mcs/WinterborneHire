@@ -23,9 +23,9 @@ OVERVIEW = dict(
     title="Hire Collection",
     meta="Wedding prop hire in Dorset: table decor, signage, small props, chairs, rugs and more to complete your venue. See it all at our showroom near Dorchester.",
     tag="All the finishing touches for your wedding day.",
-    body=["From statement backdrops and aisle decor to table styling, candles and signage, our hirable collection has "
-          "everything you need to bring your vision to life. Carefully chosen pieces to complement your florals and "
-          "complete your venue, so every detail feels considered and beautifully cohesive."],
+    body=["From aisle decor and table styling to candles, signage and furniture, our wedding prop hire collection has "
+          "everything you need to bring your vision to life. Every piece is chosen to complement your florals and "
+          "complete your venue, and you can see it all at our showroom near Dorchester before you book."],
     img=("/images/hire-collection/minterne-reception", "Reception at Minterne House from above: round tables with gold "
          "chairs, white florals along the top table and a floral mantelpiece", "50% 45%"),
 )
@@ -34,7 +34,7 @@ SECTIONS = [
     dict(slug="table-decor", meta="Wedding table decor hire in Dorset: coloured napkins, charger plates, gold cutlery, candlesticks, bud vases and tea light holders to finish every table.",
          name="Table Decor", tag="Everything you need to style your tables beautifully.",
          body=[
-               "The finishing touches can make all the difference. Our curated collection of table decor has everything you need to create a beautifully styled table, from elegant charger plates and candlelight to those little details that bring the whole look together.",
+               "The finishing touches can make all the difference. Our wedding table decor hire collection has everything you need for a beautifully styled table, from elegant charger plates and candlelight to the little details that bring the whole look together, for weddings across Dorset and surrounding counties.",
                "Whether you’re styling a long wedding breakfast table, a collection of round tables or your top table, choose the pieces that work with your colour palette and style, and create a table that feels considered from every angle.",
                "Choose your pieces. Add your florals. Create your look."
                ],
@@ -145,8 +145,8 @@ SECTIONS = [
 
     dict(slug="signage", meta="Wedding signage hire in Dorset: table plans, welcome signs, order of the day, menus, name cards and neon signs, designed in your colours and fonts.",
          name="Signage", tag="Beautiful details to guide your day.",
-         body=["From welcome signs and seating plans to table numbers and personalised details, our hirable signage "
-               "collection adds the perfect finishing touch to your wedding.",
+         body=["From welcome signs and seating plans to table numbers and personalised details, our wedding signage hire "
+               "collection adds the perfect finishing touch, designed in your colours and fonts.",
                "We have a range of frames, stands and styles to suit every setting, whether you’re looking for something "
                "modern and minimal or bold and colourful. Pair with our faux florals, ribbons and props to create a "
                "cohesive look that ties everything together."],
@@ -208,7 +208,7 @@ SECTIONS = [
     dict(slug="small-props", meta="Wedding prop hire in Dorset: cake stands, card boxes, lanterns, disco balls and finishing touches to style your venue, from welcome table to dance floor.",
          name="Small Props", tag="The little details that make your wedding yours.",
          body=[
-               "It’s often the smaller details that bring a wedding together. Our curated collection of small props makes it easy to add personality, style and those finishing touches throughout your day.",
+               "It’s often the smaller details that bring a wedding together. Our small prop hire collection makes it easy to add personality, style and finishing touches throughout your day, with card boxes, cake stands, lanterns and disco balls to hire for your Dorset wedding.",
                "Choose from card boxes, cake stands, lanterns and decorative pieces, carefully selected to complement our florals and wider hire collection.",
                "Whether you’re looking for something beautiful for your cake table, a stylish place for your cards or a few extra details to fill your venue, choose the pieces that work with your wedding and make them your own."
                ],
@@ -271,7 +271,7 @@ SECTIONS = [
     dict(slug="seating-areas", meta="Wedding furniture hire in Dorset: peacock chairs, cane armchairs, boho side tables, and vintage rugs and runners for lounge areas, top tables and aisles.",
          name="Seating Areas", tag="Create a space your guests will want to linger in.",
          body=[
-               "Give your guests somewhere beautiful to sit, relax and catch up between the celebrations. Our seating collection brings together stylish pieces that add comfort, character and another layer of detail to your wedding.",
+               "Give your guests somewhere beautiful to sit, relax and catch up between the celebrations. Our wedding furniture hire collection brings together peacock chairs, cane armchairs, side tables and vintage rugs that add comfort, character and another layer of detail to your day.",
                "Choose from decorative chairs, coffee tables and vintage rugs, or combine several pieces to create a relaxed lounge area that feels completely at home within your wedding styling.",
                "Perfect for creating a dedicated space away from the main tables, adding interest to your reception or giving guests somewhere to enjoy a drink and take a moment.",
                "Choose your pieces. Create your space. Make yourself at home."

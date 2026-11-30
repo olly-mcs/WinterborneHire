@@ -5,20 +5,21 @@ of working with us (Full Wedding Styling, Partial Wedding Styling and DIY Weddin
 Edit the copy below, then run:  python3 scripts/build-services.py
 The page keeps its own <head>, menu and footer; this rewrites the content between the services markers.
 """
-import html, os, re
+import html
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "dorset-wedding-styling.html")
 e = html.escape
 
 HERO = dict(
-    title="Our Services",
+    title="Wedding & venue styling in Dorset",
     tag="Beautiful spaces, made simple.",
-    body=["However you choose to style your wedding, we’re here to help.",
-          "From full styling and setup, taking the stress away entirely, to hiring everything you need to style the venue "
-          "yourself, or simply adding a few finishing touches, our services are designed to work around you.",
-          "With a beautiful collection of hire items and bespoke florals, we help you create a cohesive, thoughtfully "
-          "styled day from start to finish."],
+    body=["However you’d like your venue styled, we’re here to help. As Dorset wedding stylists, we can take care of "
+          "everything, from full venue styling and set-up on the day to a few finishing touches, or you can hire "
+          "everything you need and style the venue yourself.",
+          "With our wedding prop hire collection and bespoke faux florals, we create a cohesive, thoughtfully styled day "
+          "at venues across Dorset and the surrounding counties, from country houses and castles to barns and gardens."],
     img="/images/services/castle-reception",
     alt="Round reception tables with white florals and tall candles in a grand stone hall with tall arched windows",
 )
@@ -223,6 +224,64 @@ def process():
 '''
 
 
+# What venue styling includes, where we work and common questions (approved SEO copy, 2026-11-30). The questions are
+# also marked up as an FAQ for search engines and AI assistants.
+INCLUDES = [("Your design", "we plan your colours, florals and hire pieces with you at our showroom near Dorchester, "
+             "where you can see your arrangements mocked up before the day."),
+            ("On the day", "our two-person team sets up your ceremony and reception, from floral backdrops and aisle "
+             "meadows to table decor, signage and lounge areas."),
+            ("Through the day", "your ceremony florals can move to the reception, so they work twice."),
+            ("Afterwards", "we come back the next day to pack everything down.")]
+VENUE_LINKS = [("Abbots Court", "abbots-court"), ("Abbotsbury Subtropical Gardens", "abbotsbury-subtropical-gardens"),
+               ("Gorwell Farm", "gorwell-farm"), ("Kingston Maurward", "kingston-maurward"),
+               ("Minterne House", "minterne-house"), ("Pennsylvania Castle", "pennsylvania-castle")]
+FAQ = [("What does a wedding stylist do on the day?",
+        "Our two-person team sets up your ceremony and reception, so everything is in place before your guests arrive, "
+        "then packs it all down the next day."),
+       ("Can we style the venue ourselves?",
+        "Yes. You can hire everything you need and style the venue yourself, collecting from our showroom or having it "
+        "delivered, or ask us for partial styling and a few finishing touches."),
+       ("Do you style weddings at our venue?",
+        "We style weddings across Dorset and the surrounding counties. See the venues we’ve styled, or tell us where "
+        "you’re getting married."),
+       ("How do we book?",
+        "Book a visit to our showroom, or send us your wish list from the website. Your date is secured with a holding "
+        "deposit.")]
+
+
+def venue_styling():
+    link = lambda name, slug: f'<a href="/wedding-venues/{slug}" class="sv-inline-link">{e(name)}</a>'
+    recommended = ", ".join(link(n, sl) for n, sl in VENUE_LINKS[:3]) + " and " + link(*VENUE_LINKS[3])
+    includes = "".join(f"<li><strong>{e(t)}:</strong> {e(x)}</li>" for t, x in INCLUDES)
+    faq = "".join(f'<div class="sv-faq-item"><h3 class="sv-faq-q">{e(q)}</h3><p>{e(a)}</p></div>' for q, a in FAQ)
+    data = {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    return f'''  <section class="sv-more" aria-labelledby="sv-includes-title">
+    <div class="sv-more-inner">
+      <div class="sv-more-block">
+        <h2 id="sv-includes-title" class="sv-more-title">What venue styling includes</h2>
+        <p>With full venue styling, we take care of everything from the first idea to the last box packed away.</p>
+        <ul class="sv-includes" role="list">{includes}</ul>
+      </div>
+      <div class="sv-more-block">
+        <h2 class="sv-more-title">Where we style weddings</h2>
+        <p>We’re based near Dorchester and style weddings at venues across Dorset and the surrounding counties. We’re
+          recommended suppliers for {recommended}, and we’ve styled weddings at country houses, castles, barns and gardens
+          from {link(*VENUE_LINKS[4])} to {link(*VENUE_LINKS[5])}.</p>
+        <p><a href="/wedding-venues" class="sv-inline-link">See the wedding venues we’ve styled</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="sv-faq" aria-labelledby="sv-faq-title">
+    <div class="sv-more-inner">
+      <h2 id="sv-faq-title" class="sv-more-title">Wedding styling questions</h2>
+      <div class="sv-faq-list">{faq}</div>
+    </div>
+    <script type="application/ld+json" id="services-faq">{json.dumps(data, ensure_ascii=False)}</script>
+  </section>
+'''
+
+
 START, END = "  <!-- services:start -->\n", "  <!-- services:end -->\n"
 BF_CSS = '  <link href="/css/bespoke-florals.css" rel="stylesheet" type="text/css">\n'
 CSS = ('  <link href="/css/site.css" rel="stylesheet" type="text/css">\n' + BF_CSS +
@@ -232,7 +291,7 @@ DESC = "Wedding styling services in Dorset: full styling and setup, partial styl
 
 if __name__ == "__main__":
     s = open(PAGE, encoding="utf-8").read()
-    body = START + hero() + subnav() + services() + process() + END
+    body = START + hero() + subnav() + services() + process() + venue_styling() + END
     if START in s:
         s = s[:s.index(START)] + body + s[s.index(END) + len(END):]
     else:  # first run: replace everything between the menu and the footer badges

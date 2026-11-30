@@ -165,8 +165,8 @@ def hub():
 {cta("Planning a wedding at one of these venues?", "Come and see our florals and hire pieces at the showroom near Dorchester, and we'll talk through how we'd style your venue.")}  </main>
 '''
     write("wedding-venues.html", page(f"{HUB_NAME} | Winterborne Hire & Styling",
-                                      "The Dorset wedding venues we've styled with bespoke faux florals and prop hire, "
-                                      "from country houses and castles to farms and gardens.", HUB, body))
+                                      "The Dorset wedding venues we've styled, from country houses and castles to farms "
+                                      "and gardens: venue styling with bespoke faux florals and prop hire.", HUB, body))
 
 
 # ---------------- photos and testimonials from the rest of the site ----------------
@@ -301,7 +301,10 @@ def page_title(link):
     for f in (path + ".html", path + "/index.html"):
         f = os.path.join(ROOT, f)
         if os.path.exists(f):
-            m = re.search(r"<h1\b[^>]*>(.*?)</h1>", open(f, encoding="utf-8").read(), re.S)
+            text = open(f, encoding="utf-8").read()
+            # the page's short name: its breadcrumb's last item, else its main heading
+            m = (re.search(r'<span aria-current="page">(.*?)</span></nav>', text, re.S)
+                 or re.search(r"<h1\b[^>]*>(.*?)</h1>", text, re.S))
             if m:
                 t = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).split())
                 return t[:1].upper() + t[1:].lower() if t.isupper() else t

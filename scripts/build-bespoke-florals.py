@@ -562,9 +562,9 @@ CTA = '''  <section class="ff-cta" aria-labelledby="bf-cta-title">
 main_body = f'''  <section class="bf-hero" aria-labelledby="bf-hero-title">
     <img class="bf-hero-image" src="/images/bespoke-florals/hero/gazebo-lavender-kiss-1200.webp" srcset="/images/bespoke-florals/hero/gazebo-lavender-kiss-600.webp 600w, /images/bespoke-florals/hero/gazebo-lavender-kiss-1200.webp 1200w, /images/bespoke-florals/hero/originals/gazebo-lavender-kiss.jpg 2000w" sizes="(max-width: 991px) 100vw, 62vw" alt="Couple kissing beneath a wrought iron gazebo framed by lilac, white and green floral pillars, with lavender lining the aisle" fetchpriority="high">
     <div class="bf-hero-text">
-      <h1 id="bf-hero-title" class="bf-hero-title">Bespoke wedding florals</h1>
+      <h1 id="bf-hero-title" class="bf-hero-title">Bespoke faux wedding florals</h1>
       <p class="bf-script bf-hero-script">Designed in your colours, from the aisle to the last dance.</p>
-      <p class="bf-body">From the ceremony backdrop to the reception tables, your bouquet and statement installations, every piece is designed with bespoke faux florals in your chosen colours, made from a mix of high-quality silk and real-touch flowers, so it works perfectly with your venue and your wedding style.</p>
+      <p class="bf-body">From the ceremony backdrop to the reception tables, your bouquet and statement installations, every piece is a bespoke faux floral design in your chosen colours. We make them from a mix of high-quality silk and real-touch flowers, artificial wedding flowers that look and feel real, so they work perfectly with your venue and your wedding style.</p>
       <a href="#bf-collection" class="bf-button bf-button-dark">Explore the collection</a>
     </div>
   </section>
@@ -582,6 +582,28 @@ write("bespoke-florals/index.html", page(
     "Bespoke faux wedding florals in your colours: ceremony pillars and moongates, reception table florals, bouquets and "
     "installations. Designed in Dorset.", "/bespoke-florals", main_body, "overview", slide=True))
 
+# Main headings that name what people search for (approved SEO copy, 2026-11-30). Menu labels, breadcrumbs, cards and
+# the wish list keep the short names; a page missing here keeps its name as its heading.
+H1_SECTIONS = {"the-ceremony": "Ceremony florals", "the-reception": "Reception florals",
+               "installations": "Floral installations"}
+H1_PRODUCTS = {"Aisle Meadows": "Aisle meadow florals", "Moongates": "Floral moongates", "Pillars": "Floral pillars",
+               "Urns & Plinths": "Floral urns & plinths", "Bud Vases": "Bud vase florals",
+               "Footed Bowls": "Footed bowl centrepieces", "Podiums": "Podium centrepieces", "Top Table": "Top table florals",
+               "Bridal Bouquets": "Faux bridal bouquets", "Bridesmaids' Bouquets": "Faux bridesmaids' bouquets",
+               "Buttonholes": "Faux buttonholes", "Arbors": "Floral arbors", "Chandeliers": "Floral chandeliers",
+               "Ladders": "Floral ladders"}
+H1_HIRE = {"Hire Collection": "Wedding prop hire", "table-decor": "Table decor hire", "signage": "Wedding signage hire",
+           "small-props": "Small prop hire"}
+H1_HIRE_PRODUCTS = {"Coloured Napkins": "Coloured napkin hire", "Charger Plates": "Charger plate hire",
+                    "Gold Cutlery": "Gold cutlery hire", "Candlesticks": "Candlestick hire", "Bud Vases": "Bud vase hire",
+                    "Tea Light Holders": "Tea light holder hire", "Chair Drapes": "Chair drape hire",
+                    "Table Plans": "Table plan hire", "Welcome Signs": "Welcome sign hire",
+                    "Order of the Day": "Order of the day sign hire", "Menus": "Menu hire", "Name Cards": "Name card hire",
+                    "Neon Signs": "Neon sign hire", "Cake Stands": "Cake stand hire", "Card Boxes": "Card box hire",
+                    "Lanterns": "Lantern hire", "Other Props": "Other prop hire", "Chairs": "Chair hire",
+                    "Tables": "Side table hire", "Rugs & Runners": "Rug & runner hire"}
+
+
 # ---------- section pages ----------
 for s in SECTIONS:
     src, alt, pos = s["img"]
@@ -589,7 +611,7 @@ for s in SECTIONS:
     {img(src, alt, "(max-width: 991px) 100vw, 62vw", attrs=f' class="bf-hero-image" style="object-position: {pos}" fetchpriority="high"')}
     <div class="bf-hero-text">
       <p class="bf-crumb-line"><a href="/bespoke-florals" class="bf-crumb">Bespoke florals</a></p>
-      <h1 id="bf-title" class="bf-hero-title">{e(s["name"])}</h1>
+      <h1 id="bf-title" class="bf-hero-title">{e(H1_SECTIONS.get(s["slug"], s["name"]))}</h1>
       <p class="bf-script bf-hero-script">{e(s["tag"])}</p>
       {"".join(f'<p class="bf-body">{e(p)}</p>' for p in s["body"])}
       <a href="#{s["types"][0]["slug"]}" class="bf-button bf-button-dark">See the designs</a>
@@ -717,7 +739,7 @@ def product_body(s, t):
   <section class="pd-main" aria-labelledby="pd-title">
     {gallery(t)}
     <div class="pd-info">
-      <h1 id="pd-title" class="pd-title">{e(t["name"])}</h1>
+      <h1 id="pd-title" class="pd-title">{e(H1_PRODUCTS.get(t["name"], t["name"]))}</h1>
       <p class="bf-script pd-tag">{e(t.get("page_tag", t["tag"]))}</p>
       {"".join(f'<h2 class="pd-subhead">{e(p[3:])}</h2>' if p.startswith("## ") else f'<p class="pd-body">{e(p)}</p>' for p in t["about"])}
       <div class="pd-buttons">
@@ -821,7 +843,7 @@ def hire_hero(x, title, crumb, button):
     crumb_html = f'      <p class="bf-crumb-line"><a href="{HIRE_OVERVIEW}" class="bf-crumb">Hire collection</a></p>\n' if crumb else ""
     paras = "".join(f'<p class="bf-body">{e(t)}</p>' for t in x["body"])
     return (f'  <section class="bf-hero" aria-labelledby="bf-title">\n    {pic}\n    <div class="bf-hero-text">\n{crumb_html}'
-            f'      <h1 id="bf-title" class="bf-hero-title">{e(title)}</h1>\n'
+            f'      <h1 id="bf-title" class="bf-hero-title">{e(H1_HIRE.get(x.get("slug", title), title))}</h1>\n'
             f'      <p class="bf-script bf-hero-script">{e(x["tag"])}</p>\n      {paras}\n'
             f'      <a href="{button}" class="bf-button bf-button-dark">Explore the collection</a>\n    </div>\n  </section>\n')
 
@@ -903,7 +925,7 @@ def hire_product_body(sec, p):
     return (f'  <nav class="pd-crumbs" aria-label="Breadcrumb"><a href="{HIRE_OVERVIEW}">Hire Collection</a><span aria-hidden="true">/</span>'
             f'<a href="{hire_url(sec)}">{e(sec["name"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(p["name"])}</span></nav>\n'
             f'  <section class="pd-main" aria-labelledby="pd-title">\n    {hire_gallery(p)}\n    <div class="pd-info">\n'
-            f'      <h1 id="pd-title" class="pd-title">{e(p["name"])}</h1>\n'
+            f'      <h1 id="pd-title" class="pd-title">{e(H1_HIRE_PRODUCTS.get(p["name"], p["name"]))}</h1>\n'
             f'      <p class="bf-script pd-tag">{e(p["tag"])}</p>\n      {paras}\n      {hire_options(p)}\n'
             f'      <div class="pd-buttons">\n'
             f'        <button type="button" class="ff-button ff-button-primary" data-wish-add="{first}"'

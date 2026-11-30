@@ -457,3 +457,110 @@ html {
   height: 94%;
   object-fit: contain;
 }
+
+/* What venue styling includes, where we style weddings, and questions (scripts/build-services.py, venue_styling) */
+.sv-more,
+.sv-faq {
+  padding: 72px max(4vw, 20px);
+  background-color: #f6f3ee;
+  color: #3a3835;
+  font-family: Raleway, sans-serif;
+}
+
+.sv-faq {
+  padding-top: 0;
+}
+
+.sv-more-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.sv-more .sv-more-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 64px;
+}
+
+.sv-more-title {
+  margin: 0 0 16px;
+  font-family: Cinzel, serif;
+  font-size: var(--fs-h2, 30px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+.sv-more p,
+.sv-faq p {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.75;
+  text-align: left;
+}
+
+.sv-includes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-includes li {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.sv-includes li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e59775;
+}
+
+.sv-inline-link {
+  color: #8a5a44;
+  text-decoration: underline;
+  text-decoration-color: #e59775;
+  text-underline-offset: 3px;
+}
+
+.sv-faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 64px;
+}
+
+.sv-faq-q {
+  margin: 0 0 6px;
+  font-family: Cinzel, serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+}
+
+@media screen and (max-width: 767px) {
+  .sv-more .sv-more-inner,
+  .sv-faq-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sv-more,
+  .sv-faq {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .sv-faq {
+    padding-top: 0;
+  }
+}

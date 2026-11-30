@@ -272,6 +272,12 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   - Hub cards lead with a wedding photo, with the venue's drawing inset bottom right; venues with no photos show the
     drawing alone.
   - Build with `python3 scripts/build-venues.py`. To hide the pages again, see the note at the top of that script.
+- **Main headings (H1) name what people search for** (approved SEO copy, 2026-11-30): "Wedding & venue styling in
+  Dorset", "Wedding prop hire", "Floral pillars", "Table decor hire" and so on, while menus, breadcrumbs, cards and the
+  wish list keep the short names. Maps: `H1_SECTIONS`, `H1_PRODUCTS`, `H1_HIRE`, `H1_HIRE_PRODUCTS` in
+  `scripts/build-bespoke-florals.py`; Our Services in `scripts/build-services.py`; the homepage and Showroom headings are
+  in their pages. Your Florals and Seating Areas keep their names. The Our Services page also has "What venue styling
+  includes", "Where we style weddings" and an FAQ (with FAQPage data), `venue_styling()` in `scripts/build-services.py`.
 - **Prices page** `/wedding-prices` (built by `scripts/build-prices.py` from `js/quote-data.js`, the 2027/28 price list):
   quick answers to cost questions, the full price tables, an FAQ, and OfferCatalog/FAQPage structured data. Made for
   search engines and AI assistants: indexable, in the sitemap and llms.txt, but deliberately not linked from the site.
