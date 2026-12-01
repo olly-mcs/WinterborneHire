@@ -1264,3 +1264,9 @@
   to = "/seating-areas"
   status = 301
 # hire-redirects:end
+
+# The prices page was unpublished (2026-12-01); Our Services shows the styling "from" prices.
+[[redirects]]
+  from = "/wedding-prices"
+  to = "/dorset-wedding-styling"
+  status = 301

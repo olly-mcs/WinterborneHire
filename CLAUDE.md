@@ -278,10 +278,9 @@ or description there, not in the build scripts. Keep titles to about 60 characte
   `scripts/build-bespoke-florals.py`; Our Services in `scripts/build-services.py`; the homepage and Showroom headings are
   in their pages. Your Florals and Seating Areas keep their names. The Our Services page also has "What venue styling
   includes", "Where we style weddings" and an FAQ (with FAQPage data), `venue_styling()` in `scripts/build-services.py`.
-- **Prices page** `/wedding-prices` (built by `scripts/build-prices.py` from `js/quote-data.js`, the 2027/28 price list):
-  quick answers to cost questions, the full price tables, an FAQ, and OfferCatalog/FAQPage structured data. Made for
-  search engines and AI assistants: indexable, in the sitemap and llms.txt, but deliberately not linked from the site.
-  Rebuild it whenever the price list changes.
+- **Prices page** `/wedding-prices` is **unpublished** (2026-12-01): `PUBLISHED = False` in `scripts/build-prices.py`, so
+  the page isn't built, and `/wedding-prices` 301s to Our Services (`netlify.toml`). To bring it back, set it True, remove
+  that redirect, and add it back to llms.txt (the sitemap picks it up on its own).
 - **Photo credits:** a small "Site Photography Credits (i)" button in the footer's left column, on every page, opens
   the photographers in a dialog (`js/footer-credits.js`). The list is `PHOTOGRAPHERS` in `scripts/footer_credits.py`
   (name and link; no link shows the name unlinked), styles in `css/footer-credits.css`.

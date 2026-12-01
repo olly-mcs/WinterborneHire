@@ -18,6 +18,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.winterbornehireandstyling.co.uk"
 SLUG = "wedding-prices"
+# Unpublished at Olly's request (2026-12-01): the page is not built, /wedding-prices redirects to Our Services
+# (netlify.toml), and it is out of the sitemap and llms.txt. Set True to bring it back (and undo those).
+PUBLISHED = False
 
 # the venue pages' template, styles and helpers (scripts/build-venues.py)
 _spec = importlib.util.spec_from_file_location("build_venues", os.path.join(ROOT, "scripts", "build-venues.py"))
@@ -143,5 +146,9 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    if PUBLISHED:
+        build()
+    elif os.path.exists(os.path.join(ROOT, SLUG + ".html")):
+        os.remove(os.path.join(ROOT, SLUG + ".html"))
+        print(f"removed {SLUG}.html (unpublished)")
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "apply-page-meta.py")], check=True)
