@@ -12,7 +12,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ANCHOR = '<div class="copyrightsml"><strong>Steven&#x27;s farm, Dorchester DT2 9JR</strong></div>'
+ANCHOR = '<div class="copyrightsml"><strong>Steven&#x27;s Farm, Martinstown,<br>Dorchester DT2 9JR</strong><br>Mon to Sat, 9am to 6pm. Visits by appointment.</div>'
 
 # (name, link): the photographer's own website, else their directory listing (Bridebook, Rock My Wedding, UKBride)
 # until we have their site. None shows the name without a link.

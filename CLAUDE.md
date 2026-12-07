@@ -352,3 +352,14 @@ rebuild (`python3 scripts/build-bespoke-florals.py`). The old per-product `testi
 - Keep the Webflow class names and `data-w-id` / `data-wf-page` attributes. `js/webflow.js` uses them.
 - Link pages as `/page-name` and assets as `/images/...` (root-relative), so the 404 page works at any URL.
 - Commit to `main` with a clear message. Netlify deploys it within about a minute.
+
+## Local search (2026-12-07, from Whitespark's 2026 Local Search Ranking Factors)
+- **Address and hours** match the Google Business Profile exactly: "Steven's Farm, Martinstown, Dorchester DT2 9JR",
+  Monday to Saturday 9am to 6pm, visits by appointment. They appear in every page's footer (the footer line is also
+  `ANCHOR` in `scripts/footer_credits.py`, so change both together), the Contact page, the homepage "Visit our
+  showroom" block (with a Google map) and FAQ, the LocalBusiness data (`openingHoursSpecification`) on Home, Contact
+  and Showroom, and llms.txt.
+- **/review** (and /reviews) 302 to the Google "write a review" form (`netlify.toml`); use it on cards and in emails.
+- **Venue pages** show "Nearby towns" (`NEAR` in `scripts/build-venues.py`) and "How we can help", linking to
+  Bespoke Florals, the hire collection and Our Services (`HELP_LINKS`).
+- Still open: the AggregateRating (5 from 101) in the LocalBusiness data; remove it if those are Google/Hitched reviews.

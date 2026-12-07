@@ -30,6 +30,37 @@ HUB_NAME = "Wedding Venues We've Styled"
 NOINDEX = ""
 
 
+
+# Nearest towns, shown in each venue page's details panel (local search: town names couples search with, Olly
+# 2026-12-07). Keep to three, nearest first.
+NEAR = {
+    "minterne-house": "Cerne Abbas, Dorchester and Sherborne",
+    "kingston-maurward": "Dorchester, Puddletown and Weymouth",
+    "lulworth-castle": "Wool, Wareham and Swanage",
+    "pennsylvania-castle": "Portland, Weymouth and Chickerell",
+    "rudge-farm": "Bridport, West Bay and Burton Bradstock",
+    "the-shrubbery-hotel": "Ilminster, Chard and Crewkerne",
+    "abbotsbury-subtropical-gardens": "Abbotsbury, Weymouth and Bridport",
+    "upwey-wishing-well": "Weymouth, Dorchester and Chickerell",
+    "gorwell-farm": "Abbotsbury, Dorchester and Bridport",
+    "abbots-court": "Bere Regis, Blandford Forum and Wimborne Minster",
+    "mapperton": "Beaminster, Bridport and Crewkerne",
+    "hope-farm": "Beaminster, Bridport and Crewkerne",
+    "symondsbury-tithe-barn": "Bridport, West Bay and Lyme Regis",
+    "upwey-house": "Weymouth, Dorchester and Chickerell",
+    "the-italian-villa": "Poole, Sandbanks and Bournemouth",
+    "kingston-country-courtyard": "Corfe Castle, Swanage and Wareham",
+    "moor-farm-barn": "Chickerell, Weymouth and Portland",
+    "larmer-tree-gardens": "Shaftesbury, Blandford Forum and Salisbury",
+    "orchardleigh": "Frome, Warminster and Bath",
+    "almer-manor": "Wimborne Minster, Blandford Forum and Bere Regis",
+}
+
+# Links from every venue page back to the main service pages, with the words people search for.
+HELP_LINKS = ('<a href="/bespoke-florals">Bespoke faux florals</a>, '
+              '<a href="/wedding-prop-hire-collection">wedding prop hire</a> and '
+              '<a href="/dorset-wedding-styling">full venue styling</a>')
+
 def version(path):
     """A short hash of a file, added to its link so browsers fetch it again whenever it changes (/css and /js are
     cached for an hour, netlify.toml)."""
@@ -363,7 +394,9 @@ def venue(v, others):
         f'{" and from its wedding fairs" if fairs else ""}, with our florals and styling just as they looked on the day.</p>\n'
         f'    <ul class="vn-gal" role="list">{items}</ul>\n  </section>\n') if pics else ""
     considerations = "".join(f'<li class="vn-con"><h3 class="vn-con-title">{e(t)}</h3><p>{e(p)}</p></li>' for t, p in v["considerations"])
-    details = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in [("Venue address", v["address"])] + v["details"])
+    rows = [("Venue address", v["address"])] + ([("Nearby towns", NEAR[v["slug"]])] if v["slug"] in NEAR else []) + v["details"]
+    details = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in rows)
+    details += f'<div><dt>How we can help</dt><dd>{HELP_LINKS}</dd></div>'
     if v.get("website"):
         host = re.sub(r"^https?://(www\.)?", "", v["website"]).split("/")[0]
         details += (f'<div><dt>Venue website</dt><dd><a href="{e(v["website"])}" target="_blank" rel="noopener">{e(host)}</a></dd></div>')

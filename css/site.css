@@ -2209,3 +2209,63 @@ button.hp-fact-link {
 .hp-why .hp-body .hp-inline-link:focus-visible {
   color: #e59775;
 }
+
+/* Homepage "Visit our showroom": address, hours and phone beside a map (local search: the page the Google profile
+   links to shows the same name, address, phone and hours). */
+.hp-findus-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hp-findus-text,
+.hp-findus-text .hp-heading,
+.hp-findus-text .hp-body {
+  text-align: left;
+}
+
+.hp-cta .hp-findus-text .hp-body {
+  max-width: none;
+  margin: 0 0 18px;
+}
+
+.hp-cta .hp-findus-text .hp-findus-details {
+  margin-bottom: 30px;
+}
+
+.hp-findus-details a {
+  color: #8a5a44;
+  text-decoration: underline;
+  text-decoration-color: #e59775;
+  text-underline-offset: 3px;
+}
+
+.hp-findus-map iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border: 0;
+}
+
+.hp-faq .hp-inline-link {
+  color: #8a5a44;
+  text-decoration: underline;
+  text-decoration-color: #e59775;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.hp-faq .hp-inline-link:hover,
+.hp-faq .hp-inline-link:focus-visible {
+  color: #3a3835;
+}
+
+@media screen and (max-width: 767px) {
+  .hp-findus-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

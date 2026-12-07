@@ -1270,3 +1270,16 @@
   from = "/wedding-prices"
   to = "/dorset-wedding-styling"
   status = 301
+
+# Short link for review requests (cards, texts, emails): opens Google's "write a review" form.
+[[redirects]]
+  from = "/review"
+  to = "https://g.page/r/CQAk1R-Ma0GCEAE/review"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/reviews"
+  to = "https://g.page/r/CQAk1R-Ma0GCEAE/review"
+  status = 302
+  force = true
