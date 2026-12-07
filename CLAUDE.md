@@ -362,4 +362,4 @@ rebuild (`python3 scripts/build-bespoke-florals.py`). The old per-product `testi
 - **/review** (and /reviews) 302 to the Google "write a review" form (`netlify.toml`); use it on cards and in emails.
 - **Venue pages** show "Nearby towns" (`NEAR` in `scripts/build-venues.py`) and "How we can help", linking to
   Bespoke Florals, the hire collection and Our Services (`HELP_LINKS`).
-- Still open: the AggregateRating (5 from 101) in the LocalBusiness data; remove it if those are Google/Hitched reviews.
+- The AggregateRating (5 from 101 Google reviews) stays in the LocalBusiness data for now, at Olly's request (2026-12-07). Don't remove it without asking.
