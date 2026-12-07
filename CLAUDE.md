@@ -328,6 +328,7 @@ width: tighter spacing and type steps at 1440, 1280, 1200 and 1050px (end of `cs
 menu-bar tab drops its "UK-wide delivery" line below 1200px. The About us dropdown (Who we are, The Wedding Blog,
 Testimonials) stays hidden.
 
+- **Who we are** (`who-we-are.html`, hand-edited): a large photo of Dawn and Christine at work (`images/dawn-and-christine-{600,800,1200}.webp`) beside the H1, their names, the intro and a "Book your showroom visit" button, in `css/who-we-are.css` (Showroom-page styles; versioned by apply-page-meta). Then the reviews and badges.
 Founders: Dawn Morley-Norris and Christine Mooney (in the LocalBusiness data on Home, Contact and Showroom, the homepage
 "Why couples choose" copy, Who we are and llms.txt). Testimonials and friendly sign-offs keep first names. To bring it back, swap the Testimonials link in every page's menu (marked with an
 "About us dropdown ... hidden for now" comment) for the dropdown markup from git history.
