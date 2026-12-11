@@ -362,4 +362,11 @@ rebuild (`python3 scripts/build-bespoke-florals.py`). The old per-product `testi
 - **/review** (and /reviews) 302 to the Google "write a review" form (`netlify.toml`); use it on cards and in emails.
 - **Venue pages** show "Nearby towns" (`NEAR` in `scripts/build-venues.py`) and "How we can help", linking to
   Bespoke Florals, the hire collection and Our Services (`HELP_LINKS`).
+- **Area pages** (2026-12-11): /wedding-styling-dorchester, /wedding-styling-weymouth, /wedding-styling-bridport and
+  /wedding-styling-east-dorset. Wording is in `scripts/areas_data.py` (approved by Olly; changes need his OK); built by
+  `scripts/build-areas.py`, which pulls the venue cards, the featured venue's testimonial (unchanged) and photos from
+  the venue pages. Linked from the footer "Areas we cover" line (`AREAS_LINE` in `scripts/footer_credits.py`), each
+  area venue's "Local area" row, the "Where we style weddings" block on Our Services (`scripts/build-services.py`)
+  and llms.txt. Full rebuild order: build-webflow-content, build-bespoke-florals, build-shop, build-services,
+  build-venues, build-areas, build-prices, apply-page-meta.
 - The AggregateRating (5 from 101 Google reviews) stays in the LocalBusiness data for now, at Olly's request (2026-12-07). Don't remove it without asking.

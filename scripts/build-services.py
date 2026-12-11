@@ -281,6 +281,10 @@ def venue_styling():
         <p>We’re based near Dorchester and style weddings at venues across Dorset and the surrounding counties. We’re
           recommended suppliers for {recommended}, and we’ve styled weddings at country houses, castles, barns and gardens
           from {link(*VENUE_LINKS[4])} to {link(*VENUE_LINKS[5])}.</p>
+        <p>Find out more about our wedding styling in <a href="/wedding-styling-dorchester" class="sv-inline-link">Dorchester</a>,
+          <a href="/wedding-styling-weymouth" class="sv-inline-link">Weymouth &amp; Portland</a>,
+          <a href="/wedding-styling-bridport" class="sv-inline-link">Bridport &amp; West Dorset</a> and
+          <a href="/wedding-styling-east-dorset" class="sv-inline-link">Blandford, Purbeck &amp; Poole</a>.</p>
         <p><a href="/wedding-venues" class="sv-inline-link">See the wedding venues we’ve styled</a></p>
       </div>
       <div class="sv-more-block sv-prices">

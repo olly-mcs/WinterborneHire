@@ -59,7 +59,14 @@ def block():
             f'<script src="/js/footer-credits.js?v={version("js/footer-credits.js")}" defer></script><!-- photo-credits:end -->')
 
 
-SITE_BY = ('  <!-- site-by:start --><div class="site-by"><a href="https://studiodt1.co.uk" target="_blank" rel="noopener" '
+# Local area pages (scripts/build-areas.py), linked from every page's footer
+AREAS_LINE = ('<div class="footer-areas"><span class="footer-areas-label">Areas we cover:</span> '
+              '<a href="/wedding-styling-dorchester">Dorchester</a><span aria-hidden="true"> · </span>'
+              '<a href="/wedding-styling-weymouth">Weymouth &amp; Portland</a><span aria-hidden="true"> · </span>'
+              '<a href="/wedding-styling-bridport">Bridport &amp; West Dorset</a><span aria-hidden="true"> · </span>'
+              '<a href="/wedding-styling-east-dorset">Blandford, Purbeck &amp; Poole</a></div>')
+
+SITE_BY = ('  <!-- site-by:start -->' + AREAS_LINE + '<div class="site-by"><a href="https://studiodt1.co.uk" target="_blank" rel="noopener" '
            'class="site-by-link"><span>Site by</span><img src="/images/studio-dt1-logo-24.webp" '
            'srcset="/images/studio-dt1-logo-24.webp 1x, /images/studio-dt1-logo-48.webp 2x" width="55" height="24" '
            'alt="Studio DT1"><span class="site-by-url">studiodt1.co.uk</span></a></div><!-- site-by:end -->\n')

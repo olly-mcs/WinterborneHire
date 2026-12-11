@@ -92,8 +92,8 @@
   "key": "221d46dab6b885b69613bc2770780c30528d9621"
  },
  "dorset-wedding-styling": {
-  "date": "2026-11-30",
-  "key": "1acf512795f7606413a75a59c956f367af7ef3dc"
+  "date": "2026-12-11",
+  "key": "e82d1c3de1b9524db1fd8f39f7cfbae34cf29f3a"
  },
  "hire-terms-conditions": {
   "date": "2026-10-13",
@@ -223,89 +223,105 @@
   "date": "2026-11-30",
   "key": "66b73befaf3c920a28eea8aad279af4304ddc465"
  },
+ "wedding-styling-bridport": {
+  "date": "2026-12-11",
+  "key": "b9b039ff1938144b6321fd7dd06d6ea6bce59a39"
+ },
+ "wedding-styling-dorchester": {
+  "date": "2026-12-11",
+  "key": "d2478a58f623a3d3270caaca91ec2dad35198ef5"
+ },
+ "wedding-styling-east-dorset": {
+  "date": "2026-12-11",
+  "key": "082c92cc9beec49506b7d3c3e888b5aed4207445"
+ },
+ "wedding-styling-weymouth": {
+  "date": "2026-12-11",
+  "key": "4d579029a695be761f3c873aafcb6a3ff3920d21"
+ },
  "wedding-venues": {
   "date": "2026-11-28",
   "key": "74a83deef70e475f044b41e6093a904005d1b901"
  },
  "wedding-venues/abbots-court": {
-  "date": "2026-12-07",
-  "key": "21c5da7768b916fa8cfc0f06243a45b09a134f97"
+  "date": "2026-12-11",
+  "key": "306a325f85ee31a222233fc880a6400d94bdba64"
  },
  "wedding-venues/abbotsbury-subtropical-gardens": {
-  "date": "2026-12-07",
-  "key": "4bb11afb4e49b0a40e71d5fb305b8308caab8f1f"
+  "date": "2026-12-11",
+  "key": "e4419eebcbbd52d42542c310dc9054764441c03f"
  },
  "wedding-venues/almer-manor": {
-  "date": "2026-12-07",
-  "key": "cccbf366f5f6f3532eae37d646d62e5d03c88477"
+  "date": "2026-12-11",
+  "key": "94149f9c57c4a67af41e9613a428fcaeec8848a1"
  },
  "wedding-venues/gorwell-farm": {
-  "date": "2026-12-07",
-  "key": "ff481955c4085344496449de5fb947be0a4d3600"
+  "date": "2026-12-11",
+  "key": "03de61bd7d566663dba98344b193c85e03f212bd"
  },
  "wedding-venues/hope-farm": {
-  "date": "2026-12-07",
-  "key": "5c7e86ad7e5303c95e67fc967e7f0e04d80a671a"
+  "date": "2026-12-11",
+  "key": "306e80734d69e1f153862cbc11b209566529cdba"
  },
  "wedding-venues/kingston-country-courtyard": {
-  "date": "2026-12-07",
-  "key": "0d1c5c1550164ca8c7848e7d92a3c65259ac5d59"
+  "date": "2026-12-11",
+  "key": "b5e27e8ad64243341a2531d6ea18a3f604a8055c"
  },
  "wedding-venues/kingston-maurward": {
-  "date": "2026-12-07",
-  "key": "7b40f8eecfaa73c5a0e1b29440bdd54d8f3fbb94"
+  "date": "2026-12-11",
+  "key": "2fca733b521520bb949e994297412fe785f4b854"
  },
  "wedding-venues/larmer-tree-gardens": {
-  "date": "2026-12-07",
-  "key": "171015416420fd685dc7b9293aff5f2c71a2d7bf"
+  "date": "2026-12-11",
+  "key": "b83ee033c927e301c6c7ad4d951184c8aec77b6a"
  },
  "wedding-venues/lulworth-castle": {
-  "date": "2026-12-07",
-  "key": "5991a86395bce5b43a06a722cbd6fcdf154047d8"
+  "date": "2026-12-11",
+  "key": "b01b92b38fa4b36d3d72292b900ef1af7fa2d2e9"
  },
  "wedding-venues/mapperton": {
-  "date": "2026-12-07",
-  "key": "548eb08352eac106520e7dcb82598420297ad80a"
+  "date": "2026-12-11",
+  "key": "befade7066f6e1f26fa5b2bd1337e28664a2fe3c"
  },
  "wedding-venues/minterne-house": {
-  "date": "2026-12-07",
-  "key": "ac6cea14679070eb485b13e053fc2cf392849e15"
+  "date": "2026-12-11",
+  "key": "3b7b054d98afe2376fa8ad340c4740b4709d9284"
  },
  "wedding-venues/moor-farm-barn": {
-  "date": "2026-12-07",
-  "key": "de17dc9a6de5ede455df97f26ade96dc95169211"
+  "date": "2026-12-11",
+  "key": "8e901a5bfd1b579724e407dc9ba740c354888b1c"
  },
  "wedding-venues/orchardleigh": {
   "date": "2026-12-07",
   "key": "79f27c1e19bf2506d1392c0d1da08351fa318efa"
  },
  "wedding-venues/pennsylvania-castle": {
-  "date": "2026-12-07",
-  "key": "e79d47eb824c076d9994170aa2ae78788c470beb"
+  "date": "2026-12-11",
+  "key": "8b13c48d5185f760914bce9d1d14079c8b1616d7"
  },
  "wedding-venues/rudge-farm": {
-  "date": "2026-12-07",
-  "key": "e849d99ec91fb56e1d88df226b7854685975d3d6"
+  "date": "2026-12-11",
+  "key": "e2050b3755a64d127535aff4173cb6134416dd26"
  },
  "wedding-venues/symondsbury-tithe-barn": {
-  "date": "2026-12-07",
-  "key": "1854048b689e57fb25f9d6b917e1822509cc0b72"
+  "date": "2026-12-11",
+  "key": "53f15b3cf828eb4791f68b02d21ddc68e04738c4"
  },
  "wedding-venues/the-italian-villa": {
-  "date": "2026-12-07",
-  "key": "212a8a7a8e1b0666cc2e0ad5236c05c09e0eb6ae"
+  "date": "2026-12-11",
+  "key": "8ea74eb5654d26bf8e5db12949f4c77b75ff49f7"
  },
  "wedding-venues/the-shrubbery-hotel": {
   "date": "2026-12-07",
   "key": "421a3dff150014c6fe2b3ba123e5cf3d054404b4"
  },
  "wedding-venues/upwey-house": {
-  "date": "2026-12-07",
-  "key": "f05731ad41eb4115abefc77e4185be5ceff77bb0"
+  "date": "2026-12-11",
+  "key": "10da2818366492e0e29cf112c375f97a69bff34e"
  },
  "wedding-venues/upwey-wishing-well": {
-  "date": "2026-12-07",
-  "key": "0af57331d8e3070bf0586c25deed661455ed3e75"
+  "date": "2026-12-11",
+  "key": "d3c95b51a57f7fc0a0d0305534f4caef9302464f"
  },
  "who-we-are": {
   "date": "2026-12-07",

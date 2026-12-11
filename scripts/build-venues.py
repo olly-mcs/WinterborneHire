@@ -20,6 +20,7 @@ from urllib.parse import quote_plus
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from venues_data import VENUES  # noqa: E402
+from areas_data import AREA_OF  # noqa: E402
 import venue_art  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -396,6 +397,13 @@ def venue(v, others):
     considerations = "".join(f'<li class="vn-con"><h3 class="vn-con-title">{e(t)}</h3><p>{e(p)}</p></li>' for t, p in v["considerations"])
     rows = [("Venue address", v["address"])] + ([("Nearby towns", NEAR[v["slug"]])] if v["slug"] in NEAR else []) + v["details"]
     details = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in rows)
+    if v["slug"] in AREA_OF:
+        # the venue's local area page (scripts/build-areas.py), straight after "Nearby towns"
+        ar = AREA_OF[v["slug"]]
+        row = f'<div><dt>Local area</dt><dd><a href="/{ar["slug"]}">Wedding styling in {e(ar["name"])}</a></dd></div>'
+        at = details.index("</dd></div>", details.index("<dt>Nearby towns</dt>")) + len("</dd></div>") if v["slug"] in NEAR \
+            else details.index("</dd></div>") + len("</dd></div>")
+        details = details[:at] + row + details[at:]
     details += f'<div><dt>How we can help</dt><dd>{HELP_LINKS}</dd></div>'
     if v.get("website"):
         host = re.sub(r"^https?://(www\.)?", "", v["website"]).split("/")[0]

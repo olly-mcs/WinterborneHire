@@ -164,3 +164,30 @@
 .site-by .site-by-link:focus-visible .site-by-url {
   text-decoration: underline;
 }
+
+/* "Areas we cover" links to the local area pages (scripts/footer_credits.py AREAS_LINE) */
+.footer-areas {
+  padding: 14px max(4vw, 20px);
+  border-top: 1px solid rgba(246, 243, 238, 0.12);
+  background-color: #3d3b2f;
+  color: rgba(246, 243, 238, 0.7);
+  font-family: Raleway, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.footer-areas a {
+  color: rgba(246, 243, 238, 0.9);
+  text-decoration: none;
+}
+
+.footer-areas a:hover,
+.footer-areas a:focus-visible {
+  color: #e59775;
+  text-decoration: underline;
+}
+
+.footer-areas-label {
+  font-weight: 600;
+}
