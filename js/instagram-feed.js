@@ -56,6 +56,9 @@
     grid.innerHTML = "";
     grid.appendChild(fragment);
     grid.classList.remove("is-loading");
+    // 6 posts (or 3, 9) sit 3 across so the rows stay full; 8 sit 4 across
+    var n = grid.children.length;
+    if (n % 4 !== 0 && n % 3 === 0) grid.classList.add("is-three-across");
   }
 
   fetch("https://feeds.behold.so/" + encodeURIComponent(feed))
