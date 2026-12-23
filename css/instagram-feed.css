@@ -136,3 +136,20 @@
     letter-spacing: 0.12em;
   }
 }
+
+/* Homepage section, after "Visit our showroom" */
+.hp-insta {
+  padding: 88px 0 72px;
+  text-align: center;
+}
+
+.hp-insta .hp-heading {
+  margin-bottom: 32px;
+  padding: 0 16px;
+}
+
+@media screen and (max-width: 767px) {
+  .hp-insta {
+    padding: 56px 0 48px;
+  }
+}

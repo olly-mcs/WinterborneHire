@@ -70,7 +70,7 @@ def ensure_analytics(text):
 # stylesheets linked with a short hash of their contents, so a change reaches visitors straight away (/css is cached
 # for an hour, netlify.toml)
 # (not css/bespoke-florals.css: the build scripts find pages' stylesheet links by its exact plain tag)
-VERSIONED_CSS = ["css/site.css", "css/services.css", "css/who-we-are.css"]
+VERSIONED_CSS = ["css/site.css", "css/services.css", "css/who-we-are.css", "css/instagram-feed.css"]
 UNVERSIONED = ["css/bespoke-florals.css"]
 
 # pages kept out of search results: the bouquet shop mock-up and the quote builder (prototypes; the quote builder is
@@ -86,7 +86,7 @@ def ensure_page_robots(text, rel):
     return text
 
 
-VERSIONED_JS = ["js/bespoke-gallery.js"]
+VERSIONED_JS = ["js/bespoke-gallery.js", "js/instagram-feed.js"]
 
 
 def ensure_css_versions(text):

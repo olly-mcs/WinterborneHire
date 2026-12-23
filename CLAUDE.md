@@ -41,15 +41,17 @@ The forms use **Netlify Forms**. Submissions appear in the Netlify dashboard und
 
 ## Instagram feed
 
-Pages with the "Instagram" section show a grid of the latest posts, straight from Instagram's API (no LightWidget):
+The homepage ends with a "Follow us on Instagram" grid of the latest 8 posts (6 on tablets and phones), from Olly's
+Behold feed (behold.so, 2026-12-23). Behold keeps the Instagram connection and token up to date.
 
-- `netlify/functions/instagram.mjs` serves `/api/instagram`: the latest 12 posts as JSON, cached by Netlify for an hour.
-- `netlify/functions/instagram-refresh.mjs` runs weekly and renews the access token (they expire after 60 days).
-  The renewed token is kept in Netlify Blobs; `netlify/lib/instagram-token.mjs` reads and saves it.
-- `js/instagram-feed.js` and `css/instagram-feed.css` draw the grid. If the feed can't load, only the
-  "Follow @winterbornehireandstyling" button shows.
-- The token lives in the Netlify environment variable `INSTAGRAM_ACCESS_TOKEN`, never in the code. Pasting a new token
-  there (then redeploying) always takes over from the renewed one.
+- The section is in `index.html` (`hp-insta`, after "Visit our showroom"). Its `data-behold-feed` holds the feed ID
+  (`Q1hGboMyowT4yBt8gPuX`) and `data-count` the number of posts.
+- `js/instagram-feed.js` fetches `https://feeds.behold.so/<feed ID>` in the browser and draws the grid with Behold's
+  square image copies; `css/instagram-feed.css` styles it. If the feed can't load, only the
+  "Follow @winterbornehireandstyling" button shows. To change which posts appear, use the Behold dashboard.
+- To add the grid to another page, copy the section and link the CSS and JS (apply-page-meta.py versions them).
+- `netlify/functions/instagram*.mjs` are the older direct Instagram API feed (needs `INSTAGRAM_ACCESS_TOKEN`); nothing
+  uses them now.
 
 ## Hire collection (menu and structure)
 
