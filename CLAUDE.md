@@ -41,7 +41,7 @@ The forms use **Netlify Forms**. Submissions appear in the Netlify dashboard und
 
 ## Instagram feed
 
-The homepage ends with a "Follow us on Instagram" grid of the latest 8 posts (6 on tablets and phones), from Olly's
+The homepage ends with a "Follow us on Instagram" grid of the latest 8 posts (4 across, 2 across on phones), from Olly's
 Behold feed (behold.so, 2026-12-23). Behold keeps the Instagram connection and token up to date.
 
 - The section is in `index.html` (`hp-insta`, after "Visit our showroom"). Its `data-behold-feed` holds the feed ID

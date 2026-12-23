@@ -109,13 +109,10 @@
   color: #fff;
 }
 
+/* All 8 posts at every width: 4 across on tablets (2 rows), 2 across on phones (4 rows) */
 @media screen and (max-width: 991px) {
   .instagram-feed {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .instagram-feed-item:nth-child(n + 7) {
-    display: none;
+    gap: 6px;
   }
 }
 
